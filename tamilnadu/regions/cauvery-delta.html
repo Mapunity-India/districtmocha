@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<!-- cauvery-delta | built 2026-11-07 20:55 IST -->
+
+<!-- koraput-plateau | built 2026-11-07 19:54 IST -->
+<!-- mahanadi-delta | built 2026-11-06 21:22 IST -->
+<html lang="en">
+<head>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>The Cauvery Delta</title>
+<style>
+:root {
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+
+  --bg: #faf9f7;
+  --surface: #ffffff;
+  --surface-warm: #f5f0ec;
+  --border: rgba(0, 0, 0, 0.09);
+  --border-bright: rgba(0, 0, 0, 0.18);
+  --text: #1c1917;
+  --text-dim: #78716c;
+  --text-bright: #0c0a09;
+
+  --accent: #b05529;
+  --accent-dim: rgba(194, 65, 12, 0.09);
+  --sage: #65a30d;
+  --sage-dim: rgba(101, 163, 13, 0.1);
+  --amber: #d97706;
+  --amber-dim: rgba(217, 119, 6, 0.1);
+  --red: #dc2626;
+  --red-dim: rgba(220, 38, 38, 0.08);
+
+  --max-w: 1190px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+.page {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+/* ---------- HERO ---------- */
+.hero { padding: 20px 0 21px;
+  border-bottom: 1px solid rgba(0,0,0,0.16);
+  margin-bottom: 20px;
+  position: relative;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 28px;
+}
+.hero__logo { height: 83px; width: auto; margin: 0; mix-blend-mode: multiply; flex-shrink: 0; position: relative; top: -2px; }
+.hero__text { min-width: 0; }
+@media (max-width: 640px) { .hero { flex-direction: column-reverse; align-items: flex-start; gap: 12px; } .hero__logo { width: 84px; } }
+
+/* no tint behind the hero: the page background shows through */
+.hero::before{content:none !important}
+.hero__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.5px;
+  color: var(--text-bright);
+  margin-bottom: 2px;
+}
+.hero__sub {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--text-dim);
+  margin-bottom: 0;
+}
+.hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+.hero__meta span::before {
+  content: '—';
+  color: var(--accent);
+  margin-right: 6px;
+}
+
+/* ---------- SECTIONS ---------- */
+.section {
+  margin-bottom: 32px;
+}
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.section-label::before {
+  content: '';
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--text-bright);
+  margin-bottom: 4px;
+  letter-spacing: -0.3px;
+}
+.section-intro {
+  font-size: 13px;
+  color: var(--text-dim);
+  max-width: 820px;
+  margin-bottom: 14px;
+}
+
+/* ---------- KPI CARDS ---------- */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+}
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 18px;
+  animation: fadeScale 0.4s ease-out both;
+  animation-delay: calc(var(--i, 0) * 0.07s);
+}
+.kpi--hero {
+  background: linear-gradient(135deg, var(--surface) 92%, var(--accent-dim));
+  border-color: rgba(194,65,12,0.25);
+}
+.kpi__value {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-bright);
+}
+.kpi__value small { font-size: 18px; font-weight: 500; margin-left: 5px; }
+.kpi__label {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-dim);
+  margin-top: 7px;
+}
+.kpi__delta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  margin-top: 4px;
+  color: var(--red);
+}
+.kpi__delta--good { color: var(--sage); }
+
+/* ---------- GAP PANEL ---------- */
+.gap-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.gap-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 26px;
+}
+.gap-card h4 {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-dim);
+  margin-bottom: 18px;
+}
+.chart-row {
+  display: grid;
+  grid-template-columns: 90px 1fr 62px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.chart-label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text);
+}
+.chart-track {
+  height: 18px;
+  background: var(--surface-warm);
+  border-radius: 4px;
+  position: relative;
+  overflow: visible;
+}
+.chart-fill {
+  height: 100%;
+  border-radius: 4px;
+  animation: growBar 0.8s ease-out both;
+  transform-origin: left;
+}
+.chart-marker {
+  position: absolute;
+  top: -3px; bottom: -3px;
+  width: 2px;
+  background: var(--text-dim);
+  border-radius: 1px;
+  opacity: 0.6;
+}
+.chart-marker::after {
+  content: 'state avg';
+  position: absolute;
+  top: -14px; left: -18px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--text-dim);
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+}
+.chart-row:first-of-type .chart-marker::after { display: block; }
+.chart-marker::after { display: none; }
+.chart-val {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: right;
+  color: var(--text-bright);
+}
+.chart-row--empty .chart-track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px dashed var(--border);
+}
+.chart-row--empty .chart-track span {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.dim { color: var(--text-dim); }
+
+/* ---------- TABLE ---------- */
+.table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.data-table th {
+  background: var(--surface-warm);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--text-dim);
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 2px solid var(--border-bright);
+  white-space: nowrap;
+}
+.data-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  color: var(--text);
+}
+.data-table td.num {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.data-table .dist-name {
+  font-weight: 600;
+  color: var(--text-bright);
+  white-space: nowrap;
+}
+.data-table .sector { font-size: 12px; color: var(--text-dim); min-width: 140px; }
+.data-table tbody tr:last-child td { border-bottom: none; }
+.data-table tbody tr { transition: background 0.15s ease; }
+.data-table tbody tr:hover { background: var(--accent-dim); }
+.pci-val { font-weight: 700; color: var(--text-bright); }
+.mini-bar {
+  width: 70px;
+  height: 4px;
+  background: var(--surface-warm);
+  border-radius: 2px;
+  margin-top: 4px;
+  margin-left: auto;
+  margin-right: auto;
+  overflow: hidden;
+}
+.mini-bar-fill { height: 100%; border-radius: 2px; }
+
+/* ---------- BADGES ---------- */
+.badge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.badge--full { background: var(--sage-dim); color: var(--sage); }
+.badge--new { background: rgba(8,145,178,0.1); color: #0891b2; }
+.badge--basic { background: var(--amber-dim); color: var(--amber); }
+.badge--split { background: var(--red-dim); color: var(--red); }
+
+/* ---------- VE CARDS (value chains) ---------- */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+.ve-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+  position: relative;
+  animation: fadeUp 0.45s ease-out both;
+  animation-delay: calc(var(--i, 0) * 0.06s);
+  min-width: 0;
+}
+.ve-card__label {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+  color: var(--accent);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.ve-card__label::before {
+  content: '';
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.vc-card h3, .corridor-card h3, .challenge-card h3 {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 400;
+  color: var(--text-bright);
+  margin-bottom: 8px;
+  letter-spacing: -0.2px;
+}
+.vc-card p, .corridor-card p, .challenge-card p {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.65;
+}
+.vc-districts {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--amber);
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+.vc-leverage {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-dim);
+}
+.vc-leverage span {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--sage);
+  display: block;
+  margin-bottom: 3px;
+}
+
+/* ---------- CORRIDORS ---------- */
+.corridor-card { border-top: 3px solid var(--amber); }
+.corridor-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.corridor-dists { display: flex; gap: 5px; flex-wrap: wrap; }
+.tag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--amber-dim);
+  color: var(--amber);
+  letter-spacing: 0.5px;
+}
+.corridor-status {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text);
+  margin: 10px 0 8px;
+  padding-left: 10px;
+  border-left: 2px solid var(--sage);
+  line-height: 1.5;
+}
+.corridor-impact { color: var(--text-dim); font-size: 12.5px; }
+
+/* ---------- CHALLENGES ---------- */
+.challenge-card { border-left: 3px solid var(--border-bright); }
+.challenge-card--critical { border-left-color: var(--red); background: linear-gradient(180deg, var(--red-dim), var(--surface) 40%); }
+.challenge-card--high { border-left-color: var(--amber); }
+.challenge-card--medium { border-left-color: var(--border-bright); }
+.challenge-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.sev-badge {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.sev--critical { background: var(--red-dim); color: var(--red); }
+.sev--high { background: var(--amber-dim); color: var(--amber); }
+.sev--medium { background: rgba(0,0,0,0.05); color: var(--text-dim); }
+.ch-stat {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--red);
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+
+/* ---------- FUND ALLOCATION ---------- */
+.fund-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+}
+.fund-row {
+  display: grid;
+  grid-template-columns: 220px 1fr 56px;
+  gap: 14px;
+  align-items: start;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.fund-row:last-child { border-bottom: none; }
+.fund-label {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--text-bright);
+  line-height: 1.4;
+}
+.fund-bar-zone {
+  height: 22px;
+  background: var(--surface-warm);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.fund-bar {
+  height: 100%;
+  border-radius: 5px;
+  animation: growBar 0.8s ease-out both;
+}
+.fund-bar--accent { background: var(--accent); }
+.fund-bar--amber { background: var(--amber); }
+.fund-bar--sage { background: var(--sage); }
+.fund-pct {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-bright);
+  text-align: right;
+}
+.fund-reason {
+  grid-column: 2 / 4;
+  font-size: 12px;
+  color: var(--text-dim);
+  line-height: 1.5;
+  margin-top: -6px;
+}
+
+/* ---------- DISTRICT CARDS ---------- */
+.dc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+.dc-card { border-top: 3px solid var(--sage); }
+.dc-card--new { border-top: 3px solid #0891b2; }
+.dc-card--basic { border-top-color: var(--amber); }
+.dc-card--split { border-top-color: var(--red); }
+.dc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.dc-header__link { width:16px; height:16px; opacity:0.35; flex-shrink:0; }
+.dc-header h3 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--text-bright);
+}
+.dc-sector {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.dc-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.dc-metrics span {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--surface-warm);
+  color: var(--text);
+  white-space: nowrap;
+}
+.dc-note {
+  font-size: 12.5px;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+/* ---------- CALLOUT ---------- */
+.callout {
+  padding: 20px 24px;
+  border-radius: 10px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-dim);
+  margin: 24px 0 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--text);
+}
+.callout strong { color: var(--accent); }
+
+/* ---------- FOOTER ---------- */
+.footer{position:relative; 
+  margin-top: 60px;
+  padding-top:32px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-dim);
+  line-height: 1.8;max-width:640px;margin-left:auto;margin-right:auto}
+.footer::before { content:''; position:absolute; top:0; left:-24px; right:-24px; height:4px; border-top:2px solid #E88B1A; background:#ffffff; border-bottom:2px solid #1F7A33; }
+.footer strong { color: var(--text); }
+
+/* ---------- ANIMATIONS ---------- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeScale {
+  from { opacity: 0; transform: scale(0.93); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes growBar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 800px) {
+  .gap-panel, .grid-2 { grid-template-columns: 1fr; }
+  .fund-row { grid-template-columns: 1fr 56px; }
+  .fund-bar-zone { grid-column: 1 / 3; order: 2; }
+  .fund-reason { grid-column: 1 / 3; }
+  .chart-row { grid-template-columns: 72px 1fr 56px; }
+  body { padding: 0 4px; }
+}
+html,body{overflow-x:hidden}
+/* ---- Karnataka state colours ---- */
+.hero { border-bottom: none; }
+
+
+  /* ---- doorway row: map, districts, cities (standard across region pages) ---- */
+  .ihome{margin:26px 0 32px;display:grid;
+    grid-template-columns:calc((100% - 56px) / 5 * 2 + 14px) minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch;
+    grid-auto-rows:minmax(0,430px)}
+  .panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;
+    display:flex;flex-direction:column;height:100%}
+  .panel__head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+    padding:12px 16px;border-bottom:1px solid var(--border)}
+  .panel__title{font-family:var(--font-mono);font-size:12.5px;letter-spacing:.8px;
+    text-transform:uppercase;color:#8a3d1c;font-weight:700}
+  .panel__body{flex:1 1 auto;min-height:0;overflow-y:auto;position:relative}
+  .panel--map .panel__body{overflow:hidden}
+  .rows .row{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:0 6px 0 16px;border-bottom:1px solid var(--border)}
+  .rows .row:hover{background:var(--surface-warm)}
+  .rows .row .nm{flex:1;padding:9px 0;font-size:13.5px;color:var(--text)}
+  .row .open{flex:none;display:inline-flex;align-items:center;justify-content:center;
+    width:26px;height:26px;border-radius:6px;opacity:.8;transition:opacity .12s,background .12s}
+  .row .open:hover{opacity:1;background:#e9e2d6}
+  .row .open .ico{width:15px;height:15px;display:block;color:var(--text)}
+  .imap__svg{width:100%;height:100%;display:block}
+  .inset{position:absolute;right:20px;bottom:20px;width:96px;height:110px;
+    background:#fff;border:1px solid #cccccc;border-radius:8px;
+    box-shadow:0 3px 10px rgba(0,0,0,.14);padding:5px}
+  .inset__svg{width:100%;height:100%;display:block}
+  @media (max-width:900px){ .ihome{grid-template-columns:1fr;grid-auto-rows:auto} }
+
+  /* summary band: the five numbers read as the region's totals, the cards below as its members */
+  .kpi{background:var(--surface-warm);border-color:rgba(0,0,0,.12)}
+  .kpi--hero{background:var(--surface-warm)}
+
+  /* section rhythm: a hairline above each section, more air above it than below */
+  .section{border-top:1px solid rgba(0,0,0,.10);padding-top:26px;margin-top:38px;margin-bottom:38px}
+  .section:first-of-type{border-top:none;padding-top:0;margin-top:0}
+  .dcard__list{list-style:none;margin:6px 0 0;padding:0;font-size:12px;line-height:1.45;color:var(--text-dim)}
+  .dcard__list li{position:relative;padding-left:11px;margin-bottom:1px}
+  .dcard__list li::before{content:'';position:absolute;left:0;top:.55em;width:3px;height:3px;border-radius:50%;background:#c2410c;opacity:.55}
+  .dcard__figs{font-size:25px;font-weight:700;letter-spacing:-.5px;color:var(--text-bright);margin-top:5px;white-space:nowrap}
+  .dcard__figs small{font-size:15px;font-weight:500;margin-left:2px}
+  .dcard__figs .slash{font-weight:400;color:#a8a29e;margin:0 4px}
+  .dcard__list{font-size:13.5px}
+  .vc-meta{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+  .vc-tag{font-family:var(--font-mono);font-size:9.5px;letter-spacing:1.4px;text-transform:uppercase;
+    color:#8a3d1c;background:rgba(194,65,12,.09);padding:2px 7px;border-radius:3px}
+  .vc-meta .vc-districts{margin:0;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.6px;color:#a8551f}
+
+  /* ---- layout carried over from the Malnad page ---- */
+  .section{border-top:1px solid rgba(0,0,0,.10);padding-top:26px;margin-top:38px;margin-bottom:38px}
+  .section:first-of-type{border-top:none;padding-top:0;margin-top:0}
+  .section-label--lg{font-size:18px;letter-spacing:2px;margin-bottom:14px}
+  .kpi{background:var(--surface-warm);border-color:rgba(0,0,0,.12)}
+  .kpi--hero{background:var(--surface-warm)}
+  .gap-panel{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .grid-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .dc-grid,.grid-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .ve-card .dc-note,.ve-card p{font-size:14.5px;line-height:1.65;color:#2b2620}
+  .ve-card h3,.gap-card h4,.fund-head h4{font-family:var(--font-display);font-size:23px;
+    font-weight:400 !important;font-style:normal;letter-spacing:0;text-transform:none;color:#0c0a09;
+    line-height:1.2;margin:0 0 10px;-webkit-font-smoothing:antialiased;font-synthesis:none}
+  .ihome--table{grid-template-columns:calc((100% - 56px) / 5 * 2 + 14px) minmax(0,1fr);gap:14px;grid-auto-rows:auto}
+  .panel__body--table{padding:0;overflow-x:auto;background:var(--surface-warm)}
+  .panel__body--table .data-table{font-size:12.5px}
+  .panel__body--table .data-table td{background:var(--surface)}
+  .panel__body--table .data-table th{font-family:var(--font-mono);font-size:12.5px;letter-spacing:.8px;
+    color:#8a3d1c;font-weight:700;padding-top:13px;padding-bottom:12px;text-align:center}
+  .panel__body--table .data-table th:first-child{text-align:left;padding-left:18px}
+  .panel__body--table .data-table td:first-child{padding-left:18px}
+  .panel__body--table .data-table th:last-child,.panel__body--table .data-table td:last-child{padding-right:18px}
+  .data-table th:first-child,.data-table td:first-child{width:20.5%;max-width:20.5%}
+  .data-table td:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .data-table tr.row-avg td{background:var(--surface);border-top:1px solid rgba(0,0,0,.16);
+    border-bottom:1px solid rgba(0,0,0,.16);font-weight:600;color:var(--text-dim)}
+  .data-table tr.row-avg .row-avg__label{color:var(--accent)}
+  .hero__brandline{font-size:13px;color:var(--text-dim);margin-top:10px;max-width:62ch;line-height:1.6}
+  .nature-strip{display:grid;grid-template-columns:repeat(4,max-content);justify-content:space-between;gap:0 28px;padding:16px 22px;border:1px solid rgba(31,122,51,.28);border-radius:6px;background:rgba(31,122,51,.055)}
+  .nature-item{display:flex;flex-direction:column;gap:3px}
+  .nature-k{font-family:var(--font-mono);font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:#1F7A33;font-weight:700}
+  .nature-v{font-family:var(--font-body);font-size:13.5px;color:#2b2620;line-height:1.4}
+  @media (max-width:760px){.nature-strip{grid-template-columns:repeat(2,max-content);gap:14px 28px}}
+  .sys-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .sys-card{background:rgba(31,122,51,.055);border-color:rgba(31,122,51,.28)}
+  .city-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .city-card{display:block;text-decoration:none;color:inherit;position:relative;padding-right:64px}
+  .city-card__mark{position:absolute;top:18px;right:18px;height:44px;width:auto;opacity:.85}
+  .city-card h3{display:flex;align-items:center;gap:7px}
+  .city-card__link{width:13px;height:13px;opacity:.55}
+  .city-card p{font-size:14.5px;line-height:1.65;color:#2b2620}
+  @media (max-width:760px){.city-grid{grid-template-columns:1fr}}
+  .city-card[data-city="bhubaneswar"]{background:#EDE4D6;border-color:#C9B79B}
+  .city-card[data-city="cuttack"]{background:#E7E9DC;border-color:#B9C2A2}
+  .city-card[data-city="puri"]{background:#F2E2D6;border-color:#D9AE92}
+  .city-card[data-city="paradip"]{background:#E1E6EA;border-color:#A8B6C2}
+  .city-card .dc-sector{color:#7a3b1d}
+  .city-card:hover{transform:translateY(-2px)}
+  /* districts as cards, and the map card matching their height (same rule as the Karnataka regions) */
+  .ihome--table{--h:auto;align-items:stretch}
+  .ihome--table .panel{height:var(--h)}
+  .panel--map .panel__body{display:flex;align-items:center;justify-content:center;padding:8px;background:#f7f3ec}
+  .panel--map .imap__svg{height:100%;width:100%;max-height:100%;max-width:none}
+  .panel--table.is-cards thead{display:none}
+  .panel--table.is-cards .panel__body{padding:12px}
+  .panel--table.is-cards tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .panel--table.is-cards tbody tr{display:block;border:1px solid var(--border);border-radius:10px;
+    background:var(--surface);padding:10px 12px}
+  .panel--table.is-cards tbody tr.t-state{grid-column:1/-1;background:var(--surface-warm);
+    display:flex;flex-wrap:wrap;align-items:center;gap:26px;padding:14px 18px;line-height:1.25}
+  .panel--table.is-cards tbody td{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    border:none;padding:2px 0;font-size:12.5px;background:transparent}
+  .panel--table.is-cards tbody td.dist-name{display:block;font-size:14.5px;font-weight:600;color:var(--text-bright);
+    border-bottom:1px solid var(--border);margin:0 0 6px;padding:0 0 6px;white-space:normal;overflow:visible;
+    text-overflow:clip;width:auto;max-width:none}
+  .panel--table.is-cards tbody td.dist-name a{white-space:normal}
+  .panel--table.is-cards tbody td[data-label]::before{content:attr(data-label);font-family:var(--font-mono);
+    font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim)}
+  .panel--table.is-cards tbody .mini-bar{display:none}
+  .panel--table.is-cards tbody td.num{text-align:right;font-family:var(--font-body);font-size:12.5px}
+  .panel--table.is-cards tbody tr.t-state td{display:inline-flex;gap:6px;border:none;padding:0 4px;background:none}
+  .panel--table.is-cards tbody tr.t-state td.dist-name{display:inline-block;border:none;margin:0;padding:0 4px;
+    font-size:13px;white-space:nowrap}
+  .panel--table.is-cards tbody tr.row-avg{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;
+    gap:26px;padding:14px 18px;line-height:1.25;background:var(--surface-warm)}
+  .panel--table.is-cards tbody tr.row-avg td{display:inline-flex;align-items:center;gap:6px;border:none;padding:0 4px;background:none}
+  .panel--table.is-cards tbody tr.row-avg td.dist-name{display:inline-block;border:none;margin:0;padding:0 4px;
+    font-size:13px;white-space:nowrap}
+  /* the state average sits in its own card, one line, centred vertically */
+  .panel--table.is-cards tbody tr.row-avg,
+  .panel--table.is-cards tbody tr.t-state{
+    grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;
+    gap:24px;background:#ffffff;border:1px solid var(--border);border-radius:10px;
+    padding:14px 14px;line-height:1.2;min-height:58px}
+  .panel--table.is-cards tbody tr.row-avg td,
+  .panel--table.is-cards tbody tr.t-state td{
+    display:inline-flex;align-items:center;gap:6px;border:none;padding:0;background:none;
+    box-shadow:none;font-size:12.5px;line-height:1.2}
+  .panel--table.is-cards tbody tr.row-avg td.dist-name,
+  .panel--table.is-cards tbody tr.t-state td.dist-name,
+  .panel--table.is-cards tbody tr.row-avg td.t-name,
+  .panel--table.is-cards tbody tr.t-state td.t-name{
+    display:inline-block;border:none;margin:0;padding:0;font-size:14px;font-weight:600;
+    color:var(--text-bright);white-space:nowrap}
+  .panel--table.is-cards tbody tr.row-avg{background:#ffffff !important}
+  .panel--table.is-cards tbody tr.t-state{background:#ffffff !important}
+  /* paint the average card with a pseudo-element: row backgrounds do not paint reliably here */
+  .panel--table.is-cards tbody tr.row-avg,
+  .panel--table.is-cards tbody tr.t-state{position:relative;background:none !important;border:none !important;
+    padding:10px 14px 18px;min-height:58px;display:flex;flex-wrap:wrap;align-items:center;gap:24px}
+  .panel--table.is-cards tbody tr.row-avg::before,
+  .panel--table.is-cards tbody tr.t-state::before{
+    content:'';position:absolute;inset:0;background:#ffffff;border:1px solid var(--border);
+    border-radius:10px;box-shadow:none;z-index:0}
+  .panel--table.is-cards tbody tr.row-avg > td,
+  .panel--table.is-cards tbody tr.t-state > td{position:relative;z-index:1}
+  .panel--table.is-cards tbody td:last-child,
+  .panel--table.is-cards tbody td:first-child{padding-right:0;padding-left:0}
+</style>
+<style>
+  .ihome--cards{grid-template-columns:minmax(0,3.4fr) minmax(0,6.6fr);grid-auto-rows:auto}
+  .dcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;align-content:start}
+  .dcard{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;
+    display:flex;flex-direction:column;gap:3px;text-decoration:none;color:inherit;
+    transition:border-color .12s,background .12s}
+  .dcard:hover{border-color:rgba(194,65,12,.35);background:var(--surface-warm)}
+  .dcard__top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .dcard__name{font-family:var(--font-display);font-size:19px;color:var(--text-bright);line-height:1.2}
+  .dcard__open{width:14px;height:14px;display:block;flex:none;color:#c2410c;opacity:.75}
+  .dcard__pci{font-size:23px;font-weight:700;letter-spacing:-.5px;color:var(--text-bright);margin-top:5px;white-space:nowrap}
+  .dcard__pci small{font-size:14px;font-weight:500;margin-left:4px}
+  .dcard__meta{font-family:var(--font-mono);font-size:10px;color:var(--text-dim);line-height:1.6;margin-top:2px}
+  .dcard__sector{font-size:11.5px;color:var(--text-dim);margin-top:auto;padding-top:8px;border-top:1px solid var(--border)}
+  .ucards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  @media (max-width:900px){ .ihome--cards{grid-template-columns:1fr} }
+
+/* hero text: one set of settings across the suite, from the Bengaluru South index */
+.hero .eyebrow,.hero .hero__eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.hero h1,.hero .hero__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.hero .hero__sub,.hero .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+.header .header__eyebrow,.header .eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.header h1,.header .header__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.header .header__sub,.header .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+
+/* the hero title in terracotta */
+.hero h1,.hero .hero__title,.header h1,.header .header__title{color:var(--accent,#b05529) !important}
+
+/* the first block under the hero starts 30px below it */
+.hero,.header{margin-bottom:30px !important}
+.hero + .grid,.header + .grid,.hero + .toprow,.header + .toprow,.hero + .toprow3,.header + .toprow3,.hero + .kpi-grid,.header + .kpi-grid,.hero + .camp-grid,.header + .camp-grid,.hero + .section,.header + .section,.hero + .tabbar,.header + .tabbar,.hero + .exportbar,.header + .exportbar,.hero + .panel,.header + .panel,.hero + .tablewrap,.header + .tablewrap,.hero + .wrap,.header + .wrap,.hero + .companions,.header + .companions,.hero + .reviewbar,.header + .reviewbar,.hero + .toolbar,.header + .toolbar,.hero + .ihome,.header + .ihome,.hero + .facts,.header + .facts,.hero + .cards,.header + .cards,.hero + .legend,.header + .legend,.hero + .note,.header + .note{padding-top:0 !important;margin-top:0 !important}
+
+/* logo heights: 104px for the two marks, 80px for Re Gen */
+.hero__logo,.header__logo{height:104px !important}
+
+/* the Re Gen mark sits a little smaller, bottom-aligned */
+.hero,.header{min-height:147px !important}
+.hero__logo,.header__logo{height:80px !important}
+/* the band matches the rest of the suite */
+.hero::after,.header::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;border-top:4px solid #E88B1A;border-bottom:4px solid #1F7A33;background:rgba(0,0,0,0.12)}
+
+/* no rule between sections: the headings carry the separation */
+.section{border-top:none !important;padding-top:0 !important;margin-top:34px !important;margin-bottom:34px !important}
+
+/* the footer carries the page width, so it does not run to the window edge */
+.footer{max-width:640px;margin:0 auto;padding:28px 24px 40px}
+</style>
+</head>
+<body data-biofocus="yes">
+<div class="page">
+<header class="hero">
+<div class="hero__text">
+<div class="hero__eyebrow">Re Gen · Strategic Development</div>
+<h1 class="hero__title">The Cauvery Delta</h1>
+<p class="hero__sub">Thanjavur, Thiruvarur, Nagapattinam and Mayiladuthurai: the rice bowl at the river mouth</p>
+</div>
+<img alt="Re Gen" class="hero__logo" src="../../logos/regen-mark.svg"/>
+</header>
+<section class="section">
+<div class="section-label section-label--lg">Baseline</div>
+<div class="kpi-grid"><div class="kpi kpi--hero" style="--i:0"><div class="kpi__value">₹2.08<small> L</small></div><div class="kpi__label">Weighted PCI</div><span class="kpi__delta">below the Tamil Nadu average</span></div><div class="kpi kpi--hero" style="--i:1"><div class="kpi__value">56.1<small> L</small></div><div class="kpi__label">Population</div><span class="kpi__delta">four districts</span></div><div class="kpi kpi--hero" style="--i:2"><div class="kpi__value">₹1,16,893<small> Cr</small></div><div class="kpi__label">Regional GDDP</div><span class="kpi__delta">district estimates</span></div><div class="kpi kpi--hero" style="--i:3"><div class="kpi__value">4<small></small></div><div class="kpi__label">Constituent districts</div><span class="kpi__delta">the notified delta</span></div></div> </section>
+<section class="section">
+<div class="section-label section-label--lg">Systems</div>
+<div class="sys-grid"><div class="ve-card sys-card" style="--i:0"><div class="dc-sector">River</div><h3>The Cauvery and its distributaries</h3><p>The Grand Anicut divides the river into the Vennar, the Kollidam and the canal network that has watered the delta for two thousand years.</p></div><div class="ve-card sys-card" style="--i:1"><div class="dc-sector">Coast</div><h3>The Palk Strait shore</h3><p>Point Calimere, the lagoons and the long shallow coast, with its salt pans and its birdlife.</p></div><div class="ve-card sys-card" style="--i:2"><div class="dc-sector">Agriculture</div><h3>Rice, and the discipline of the ayacut</h3><p>A single crop on a double-cropped plain, organised through ayacut associations that decide when each field is watered.</p></div><div class="ve-card sys-card" style="--i:3"><div class="dc-sector">Water</div><h3>The Mettur release</h3><p>The year turns on the water released at Mettur and the sharing arrangement with Karnataka.</p></div><div class="ve-card sys-card" style="--i:4"><div class="dc-sector">Culture</div><h3>Chola temples and the arts</h3><p>Brihadeeswarar at Thanjavur, the Chola bronzes, and a music and dance tradition that is still living.</p></div><div aria-hidden="true" class="ve-card sys-card sys-card--blank"></div></div> </section>
+<section class="section">
+<div class="section-label section-label--lg">Nature Value and Risk</div>
+<div class="nature-strip"><div class="nature-item"><span class="nature-k">Water</span><span class="nature-v">one river, three states</span></div><div class="nature-item"><span class="nature-k">Salinity</span><span class="nature-v">intrusion along the coast</span></div><div class="nature-item"><span class="nature-k">Shoreline</span><span class="nature-v">eroding in the south</span></div><div class="nature-item"><span class="nature-k">Outmigration</span><span class="nature-v">the young leave for Chennai and the Gulf</span></div></div> </section>
+<section class="section">
+<div class="section-label section-label--lg">Cities as Anchors</div>
+<div class="city-grid"><a class="ve-card city-card" data-city="thanjavur" href="../ulbs/thanjavur/index.html" style="--i:0"><img alt="City Latte" class="city-card__mark" src="../../logos/city-latte.png"/><div class="dc-sector">Thanjavur</div><h3>Thanjavur<img alt="" class="city-card__link" src="../../external-link.png"/></h3><p>The Chola capital, with the rice and temple economy around it.</p></a><a class="ve-card city-card" data-city="tiruvarur" href="../ulbs/tiruvarur/index.html" style="--i:1"><img alt="City Latte" class="city-card__mark" src="../../logos/city-latte.png"/><div class="dc-sector">Thiruvarur</div><h3>Thiruvarur<img alt="" class="city-card__link" src="../../external-link.png"/></h3><p>The temple town at the centre of the delta.</p></a><a class="ve-card city-card" data-city="nagapattinam" href="../ulbs/nagapattinam/index.html" style="--i:2"><img alt="City Latte" class="city-card__mark" src="../../logos/city-latte.png"/><div class="dc-sector">Nagapattinam</div><h3>Nagapattinam<img alt="" class="city-card__link" src="../../external-link.png"/></h3><p>The port town on the Palk Strait shore.</p></a><a class="ve-card city-card" data-city="mayiladuthurai" href="../ulbs/mayiladuthurai/index.html" style="--i:3"><img alt="City Latte" class="city-card__mark" src="../../logos/city-latte.png"/><div class="dc-sector">Mayiladuthurai</div><h3>Mayiladuthurai<img alt="" class="city-card__link" src="../../external-link.png"/></h3><p>The northern delta, where the Cauvery divides.</p></a></div>
+<div class="ihome ihome--table">
+<div class="panel panel--map">
+<div class="panel__head"><span class="panel__title">The districts</span></div>
+<div class="panel__body">
+<svg aria-label="The Koraput Plateau within Odisha" class="imap__svg" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 400 312"><path d="M131.2 528.1L128.9 530.0L129.5 532.6L128.2 534.0L105.3 529.7L83.9 513.1L88.2 509.5L92.2 510.1L90.8 508.2L91.5 506.7L89.5 507.0L89.3 504.2L92.3 503.1L94.7 498.3L96.8 498.1L94.3 492.8L95.4 491.7L97.9 493.2L100.0 492.3L102.2 488.4L94.1 476.5L94.7 475.0L91.1 469.4L93.3 469.1L93.8 466.8L96.9 465.2L100.1 459.6L99.5 456.2L93.3 451.4L93.7 448.7L88.8 442.1L90.9 439.9L93.8 439.7L95.2 434.5L100.5 429.4L99.0 425.9L102.0 423.2L102.1 414.9L103.7 414.0L103.8 411.5L106.2 411.5L108.6 401.3L110.2 399.5L112.8 399.6L114.7 394.7L113.5 392.9L112.1 393.7L110.1 392.2L108.7 389.1L109.7 385.6L107.6 388.5L105.5 385.6L100.8 388.5L97.4 387.7L94.9 384.6L90.7 384.6L94.7 376.7L94.4 374.0L96.4 373.2L96.2 367.6L98.6 366.6L96.2 364.2L97.7 361.4L95.2 358.9L95.8 356.2L98.6 351.7L101.1 350.4L99.2 345.7L100.1 344.0L94.2 336.6L97.8 334.3L100.6 335.1L103.2 325.4L101.9 323.9L99.8 324.5L100.2 321.3L96.7 316.2L97.5 312.7L91.8 312.0L78.8 319.3L79.5 321.4L72.9 325.5L66.0 324.0L62.3 320.0L62.2 317.9L59.9 319.2L58.1 317.4L59.9 311.1L56.7 305.7L59.3 294.6L58.8 288.9L56.1 286.2L56.5 285.1L63.1 284.7L61.7 279.3L64.2 276.7L65.5 270.8L64.9 268.4L59.8 267.2L60.4 265.3L57.9 262.1L49.4 260.2L41.4 256.4L46.5 245.8L51.9 246.8L55.2 244.4L53.0 245.5L49.9 244.3L50.1 236.4L48.2 236.9L44.4 234.1L45.4 231.9L48.2 231.0L48.5 228.6L45.2 226.3L38.6 230.7L35.7 229.5L29.2 230.5L27.0 229.0L23.3 229.3L21.9 231.3L20.0 230.2L21.4 226.3L28.1 223.2L30.4 220.4L30.6 214.7L26.7 215.1L27.7 213.5L22.3 211.9L17.7 208.5L18.0 206.6L16.0 207.3L10.6 204.1L9.0 205.5L5.0 202.6L1.4 204.0L0.5 198.4L1.8 197.3L0.0 194.1L4.4 191.1L6.7 194.0L10.0 191.6L11.8 192.3L15.1 188.3L19.4 188.2L20.5 186.6L19.3 184.8L21.9 184.9L27.0 181.0L30.9 184.0L31.8 189.0L33.4 189.8L50.9 189.4L59.7 191.7L60.8 189.8L58.6 185.9L63.7 178.2L65.6 172.2L70.1 172.5L71.7 174.0L72.8 170.6L75.8 170.3L78.4 172.3L77.4 174.2L80.7 172.7L80.1 174.7L82.4 178.0L86.0 179.4L85.4 174.3L97.8 172.3L98.9 170.5L103.2 170.9L107.2 174.5L110.1 172.7L113.0 172.9L116.1 175.6L120.0 167.2L119.5 162.0L121.9 163.2L122.7 157.7L126.9 158.9L140.3 157.0L142.3 150.7L150.0 140.8L145.4 134.6L134.0 132.2L122.5 133.1L120.5 132.0L121.5 129.9L120.5 128.0L122.0 125.0L128.2 123.9L134.6 116.4L136.3 104.8L135.5 104.0L133.7 106.0L131.4 105.7L134.5 102.7L131.7 102.2L131.0 98.6L132.1 92.4L133.6 91.1L132.8 87.3L138.8 85.7L140.4 86.1L140.6 88.0L143.1 87.9L143.8 85.8L146.6 86.8L146.1 84.7L148.9 84.2L149.9 81.8L148.7 80.7L151.7 79.5L150.3 77.5L153.1 74.9L153.4 71.3L151.7 70.3L155.9 67.6L161.2 67.6L165.0 65.6L166.2 67.7L163.9 71.4L166.1 72.1L166.0 69.2L167.2 68.9L171.4 73.8L173.3 73.1L172.2 72.0L174.7 70.0L174.2 68.9L177.1 69.2L184.9 76.2L194.3 78.2L195.3 81.2L191.9 83.5L192.3 85.5L198.2 83.7L201.2 87.5L208.0 91.2L217.1 91.5L217.4 86.5L220.5 86.5L220.8 82.6L222.4 82.9L219.4 80.1L222.1 81.8L222.5 80.6L222.9 82.7L224.8 83.1L223.4 83.2L224.0 85.1L225.9 84.1L225.9 78.7L229.5 76.1L233.5 61.6L235.8 61.6L232.3 55.8L235.6 53.5L235.7 51.9L240.5 53.5L241.4 48.3L245.0 49.6L249.1 48.5L251.0 46.3L253.8 47.3L258.6 45.5L258.6 51.7L263.0 52.0L259.8 50.3L261.7 47.1L268.6 46.5L275.3 49.8L277.0 52.4L280.3 51.1L285.0 53.0L287.9 50.4L286.7 50.2L287.8 49.5L286.5 49.2L287.8 48.4L286.7 46.8L291.9 44.7L291.8 41.4L289.6 40.5L292.0 38.3L293.0 41.5L294.2 39.3L296.4 40.1L296.8 43.0L299.5 42.7L297.8 44.3L299.0 44.7L302.3 41.6L302.7 43.1L304.2 42.9L303.8 38.9L306.1 39.1L305.1 38.1L306.9 37.7L305.5 36.5L311.8 36.6L313.2 31.8L311.0 32.6L311.7 31.3L309.8 31.3L308.9 29.1L311.3 28.2L312.5 25.6L310.0 26.8L306.3 25.0L311.5 20.7L313.5 22.0L317.7 21.1L317.5 22.6L321.4 22.0L321.1 28.1L325.5 29.9L327.1 27.2L330.6 28.7L331.6 26.7L333.9 27.8L335.5 26.2L336.8 28.8L335.1 29.5L335.7 31.2L338.5 31.1L337.5 33.3L339.0 33.9L340.9 31.9L343.1 34.8L346.4 32.9L346.4 31.4L340.5 26.8L342.8 26.2L343.1 24.0L346.2 26.4L347.8 24.1L353.1 24.1L358.2 19.9L360.4 20.4L362.8 16.9L360.0 14.4L363.8 13.1L363.7 9.3L367.1 8.4L368.0 6.5L370.9 6.9L371.1 5.1L366.5 3.8L366.3 2.1L372.0 2.7L374.3 1.4L374.0 7.4L380.0 5.9L380.5 7.1L387.3 7.2L389.9 9.1L392.6 0.0L398.1 12.0L400.0 27.7L395.4 41.6L395.1 45.9L396.6 44.4L394.3 48.7L391.6 61.3L391.2 76.1L381.7 106.7L369.7 122.9L354.1 148.2L351.8 147.3L350.9 151.0L352.5 151.7L350.9 156.6L348.2 154.4L347.5 156.8L345.5 156.2L343.1 157.8L343.3 159.2L342.1 160.1L341.6 155.7L339.5 154.5L343.1 153.3L341.8 151.5L336.4 157.0L338.3 158.8L338.2 157.2L339.3 157.6L338.9 159.2L341.2 161.5L338.3 162.9L337.9 160.7L339.0 160.2L336.9 160.1L336.8 162.5L334.7 162.8L334.7 163.9L338.2 163.1L339.1 166.6L341.1 165.4L342.3 167.0L343.5 164.3L343.9 168.0L345.2 166.3L347.8 167.3L346.7 169.4L344.1 169.5L340.8 167.4L340.7 170.8L338.4 172.6L342.6 174.2L343.6 172.5L346.6 173.1L342.8 195.5L351.1 215.5L352.2 251.2L350.9 249.5L348.5 249.2L346.7 251.3L342.0 249.3L343.5 253.5L340.3 252.5L339.1 253.8L340.8 253.8L339.7 256.5L343.4 258.0L342.7 260.1L345.9 258.5L345.4 260.5L349.7 260.9L348.1 261.3L349.4 262.8L347.7 263.7L349.7 264.2L350.0 266.4L352.1 266.4L352.1 280.8L350.9 281.1L352.1 281.1L354.8 317.3L352.8 319.4L348.6 320.1L348.3 318.8L348.3 320.1L345.0 320.4L345.3 318.1L342.0 316.3L344.8 319.2L343.8 320.5L320.8 316.8L322.1 315.3L319.0 316.5L307.6 315.9L298.2 321.3L295.2 324.3L296.1 326.2L292.6 328.9L291.4 336.5L290.8 336.6L290.5 336.0L290.5 335.9L290.4 336.0L291.2 339.8L293.3 340.0L292.4 341.3L295.0 343.1L282.6 354.6L283.4 355.6L281.3 356.3L281.2 358.3L280.7 357.6L280.0 357.4L280.9 361.0L277.4 363.0L278.3 363.5L274.8 369.1L272.0 370.2L270.7 373.0L270.7 372.2L270.4 371.8L265.2 382.9L262.7 385.3L260.9 395.7L259.2 396.6L263.2 404.8L275.9 415.5L289.7 416.7L295.0 415.8L299.3 412.4L301.2 413.1L299.8 416.9L300.7 418.6L309.6 426.1L311.5 428.3L311.5 428.8L298.3 420.2L290.6 419.2L289.5 416.8L277.0 418.8L267.1 417.5L255.6 419.4L243.1 423.6L241.6 425.8L236.4 425.4L234.3 427.3L235.8 428.9L228.1 431.5L223.5 430.8L211.7 433.4L192.8 447.6L190.0 451.7L187.2 464.0L190.1 467.2L191.2 464.9L191.1 467.5L187.7 469.4L184.1 476.9L185.3 484.6L183.7 491.4L184.6 493.2L178.1 500.9L177.4 504.7L178.4 505.3L152.7 518.2L150.6 522.0L147.0 524.4L131.2 528.1ZM191.8 459.7L192.8 459.6L193.2 460.4L191.8 459.7ZM193.6 456.6L193.8 457.3L193.4 456.7L193.6 456.6ZM198.3 450.1L198.1 449.8L198.5 449.7L198.3 450.1ZM196.5 448.9L196.4 448.5L196.7 448.6L196.5 448.9ZM219.8 435.8L219.5 435.2L220.1 435.4L219.8 435.8ZM224.2 434.3L224.2 433.9L224.3 434.0L224.2 434.3ZM228.2 433.3L228.3 434.4L227.4 434.4L228.2 433.3ZM239.6 429.5L239.5 429.2L239.6 429.1L239.6 429.5ZM243.0 429.4L242.7 429.3L243.0 429.1L243.0 429.4ZM245.0 429.0L245.1 429.1L244.9 429.1L245.0 429.0ZM239.8 428.8L239.8 428.9L239.8 428.9L239.8 428.8ZM251.6 428.2L251.5 428.6L251.3 428.7L251.6 428.2ZM252.5 427.7L252.0 428.1L252.5 427.4L252.5 427.7ZM263.6 426.0L262.4 426.6L261.4 426.4L259.1 426.8L263.6 426.0ZM240.4 426.3L240.3 426.2L240.4 426.3L240.4 426.3ZM265.9 426.0L266.0 426.2L265.9 426.4L265.9 426.0ZM260.4 426.2L260.4 426.1L260.4 426.2L260.4 426.2ZM275.9 423.8L277.6 425.6L274.7 425.0L275.9 423.8ZM281.0 423.3L282.2 423.2L281.7 423.5L281.0 423.3ZM282.8 423.5L282.7 423.5L282.9 423.4L282.8 423.5ZM286.7 419.9L290.9 420.2L288.5 421.9L286.6 421.1L286.7 419.9ZM292.1 420.6L292.1 420.9L291.8 420.6L292.1 420.6ZM316.7 432.7L317.3 432.1L317.5 432.2L316.7 432.7ZM316.7 431.9L316.6 431.8L316.7 431.8L316.7 431.9ZM316.0 431.6L316.0 431.6L315.8 431.6L316.0 431.6ZM316.0 431.4L316.2 431.2L316.1 431.4L316.0 431.4ZM315.1 430.7L314.9 430.8L314.8 430.7L315.1 430.7ZM314.4 430.3L314.6 430.3L314.7 430.6L314.4 430.3ZM313.3 430.1L313.3 430.2L313.3 430.3L313.3 430.1ZM313.4 430.0L313.5 429.9L313.5 430.0L313.4 430.0ZM313.3 429.9L312.9 429.9L313.1 429.7L313.3 429.9ZM312.4 429.4L312.5 429.5L312.4 429.6L312.4 429.4ZM312.5 429.0L312.3 429.0L312.4 428.9L312.5 429.0ZM344.1 259.2L343.8 259.5L343.7 259.3L344.1 259.2ZM343.5 258.2L343.8 259.2L343.3 259.2L343.5 258.2ZM344.0 161.8L346.6 162.0L346.2 164.3L344.9 165.6L344.0 161.8ZM351.4 23.1L351.8 23.5L351.1 23.6L351.4 23.1Z" fill="#efe9df" stroke="#cfc6b8" stroke-width="1"></path><path d="M283.9 303.0L284.0 302.9L284.0 302.9L283.9 303.0ZM285.0 302.6L285.0 302.7L284.9 302.7L285.0 302.6ZM284.6 302.5L284.7 302.7L284.6 302.6L284.6 302.5ZM283.9 301.6L284.1 301.7L283.9 301.7L283.9 301.6ZM284.3 301.6L284.4 301.5L284.3 301.6L284.3 301.6ZM284.4 301.2L284.5 301.4L284.4 301.3L284.4 301.2ZM284.5 301.0L284.6 300.9L284.6 301.0L284.5 301.0ZM282.5 297.8L282.6 297.5L282.6 297.5L282.5 297.8ZM282.3 297.7L282.2 297.5L282.4 297.5L282.3 297.7ZM282.2 297.3L282.2 297.4L282.1 297.3L282.2 297.3ZM283.2 296.5L283.2 296.7L283.1 296.7L283.2 296.5ZM283.6 295.9L283.5 295.9L283.6 295.9L283.6 295.9ZM283.3 295.8L283.3 295.7L283.4 295.8L283.3 295.8ZM283.5 295.4L283.6 295.5L283.6 295.5L283.5 295.4ZM285.4 301.9L285.5 301.8L285.5 301.9L285.4 301.9ZM286.0 301.7L286.1 301.8L286.0 301.8L286.0 301.7ZM285.8 301.6L285.8 301.7L285.8 301.6L285.8 301.6ZM286.1 301.4L286.1 301.5L286.0 301.5L286.1 301.4ZM286.5 301.3L286.5 301.5L286.5 301.4L286.5 301.3ZM286.2 301.3L286.3 301.2L286.2 301.4L286.2 301.3ZM285.8 294.1L285.6 294.2L285.6 294.1L285.8 294.1ZM286.9 291.7L287.1 291.9L286.9 291.8L286.9 291.7ZM339.6 255.3L343.4 258.0L342.7 260.1L345.9 258.5L345.4 260.5L349.7 260.9L348.1 261.3L349.4 262.8L347.7 262.7L347.7 263.7L349.7 264.2L350.0 266.4L352.1 266.4L352.1 280.8L350.9 281.1L352.1 281.1L352.6 301.0L354.9 315.6L354.2 318.4L348.6 320.1L348.3 318.8L348.3 320.1L345.0 320.4L345.3 318.1L342.0 316.3L342.0 317.7L344.8 319.2L344.8 320.4L343.6 320.5L320.8 316.8L322.6 316.0L322.1 315.3L319.0 316.5L306.9 316.0L295.7 323.7L295.1 324.7L296.2 326.0L292.6 328.9L291.1 333.6L289.2 333.6L288.2 331.3L283.9 331.4L284.8 329.5L284.0 327.8L287.6 327.4L286.8 325.9L283.8 325.9L283.2 323.9L280.4 324.2L282.0 321.1L281.0 317.2L282.3 315.9L280.3 315.0L284.0 312.9L283.2 309.7L284.0 307.9L281.3 304.5L282.8 303.2L286.3 303.3L285.3 302.6L288.1 301.6L285.8 300.1L283.9 300.6L281.7 298.7L284.2 296.2L283.9 295.1L287.1 294.6L287.7 290.7L286.5 291.3L286.4 289.8L283.0 289.9L281.5 285.0L279.3 287.1L278.9 285.7L275.9 284.6L275.8 281.0L270.8 280.7L272.0 278.4L269.5 276.6L268.5 276.7L267.9 280.8L266.2 281.2L265.6 283.5L263.3 280.5L260.2 281.6L256.0 276.8L257.6 271.3L255.6 268.8L256.4 266.6L247.4 265.9L261.7 262.6L265.3 259.9L274.0 260.5L277.4 256.7L290.8 254.8L297.4 248.2L307.9 243.1L311.1 237.8L315.1 233.9L327.3 228.4L329.1 224.7L332.1 225.3L332.4 220.5L339.6 215.9L343.0 215.3L343.5 212.4L346.1 213.4L347.3 212.5L348.2 208.5L351.1 215.5L350.3 218.3L352.5 232.9L352.2 251.2L350.9 249.5L348.5 249.2L346.7 251.3L345.6 249.9L341.8 249.3L343.5 253.5L339.1 252.7L339.3 254.3L340.8 253.8L339.6 255.3ZM344.1 259.2L343.7 259.5L343.7 259.3L344.1 259.2ZM343.4 258.8L343.3 259.2L343.5 258.2L343.4 258.8Z" fill="#e8c9a8" stroke="#b05529" stroke-width="1.2"></path></svg>
+</div>
+</div>
+<div class="panel">
+<div class="panel__head"><span class="panel__title">4 districts</span></div>
+<div class="panel__body">
+<table class="data-table">
+<thead><tr><th>District</th><th class="num">PCI</th><th class="num">GDDP</th><th class="num">Pop</th></tr></thead>
+<tbody><tr><td class="nm">Thanjavur</td><td class="num">₹2.25 L</td><td class="num">₹56,467 Cr</td><td class="num">25.7 L</td></tr><tr><td class="nm">Thiruvarur</td><td class="num">₹1.87 L</td><td class="num">₹24,043 Cr</td><td class="num">13.2 L</td></tr><tr><td class="nm">Nagapattinam</td><td class="num">₹2.45 L</td><td class="num">₹16,254 Cr</td><td class="num">6.8 L</td></tr><tr><td class="nm">Mayiladuthurai</td><td class="num">₹1.98 L</td><td class="num">₹20,129 Cr</td><td class="num">10.4 L</td></tr></tbody>
+</table>
+</div>
+</div>
+</div>
+<section class="section">
+<div class="section-label section-label--lg">Cross-District Value Chains</div>
+<div class="grid-3"><div class="ve-card ve-card--accent vc-card" style="--i:0"><div class="dc-sector">Rice</div><h3>Paddy to brand</h3><p>Rice leaves as commodity grain, milled here and priced elsewhere.</p></div><div class="ve-card ve-card--accent vc-card" style="--i:1"><div class="dc-sector">Temples</div><h3>Pilgrimage to circuit</h3><p>Brihadeeswarar and the Chola temples draw visitors who stay a night at most, with the circuit split across four districts.</p></div><div class="ve-card ve-card--accent vc-card" style="--i:2"><div class="dc-sector">Coconut and betel</div><h3>Garden to market</h3><p>Coconut, betel vine and banana, sold through wholesale markets with little processing.</p></div></div>
+</section>
+</section></div>
+<script></script>
+<script src="../../shared-footer-region.js"></script>
+</body>
+</html>

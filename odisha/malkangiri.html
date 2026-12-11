@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Malkangiri</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+  --bg: #faf9f7; --surface: #fff; --surface-warm: #f5f0ec;
+  --border: rgba(0,0,0,0.09); --border-bright: rgba(0,0,0,0.18);
+  --text: #1c1917; --text-dim: #78716c; --text-bright: #0c0a09;
+  --accent: #b05529; --accent-dim: rgba(194,65,12,0.09);
+  --sage: #65a30d; --sage-dim: rgba(101,163,13,0.1);
+  --amber: #d97706; --amber-dim: rgba(217,119,6,0.1);
+  --red: #dc2626; --red-dim: rgba(220,38,38,0.08);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: var(--font-body); background: var(--bg); color: var(--text);
+  line-height: 1.5; overflow-wrap: break-word;
+}
+
+/* ---- HEADER ---- */
+.header {
+  max-width: 1190px; margin: 0 auto; padding: 32px 24px 21px;
+  border-bottom: 1px solid rgba(0,0,0,0.16);
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 28px;
+}
+.header__logo { height: 104px; width: auto; margin: 0; mix-blend-mode: multiply; flex-shrink: 0;  position: relative; top: -2px;}
+.header__text { min-width: 0; }
+@media (max-width: 640px) { .header { flex-direction: column-reverse; align-items: flex-start; gap: 12px; } .header__logo { width: 88px; } }
+
+.header__eyebrow {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 2.5px; color: var(--accent);
+  margin-bottom: 8px;
+}
+.header__title {
+  font-family: var(--font-display); font-size: 38px; font-weight: 400;
+  line-height: 1.05; color: var(--text-bright); margin-bottom: 4px;
+}
+.header__sub {
+  font-family: var(--font-display); font-style: italic; font-size: 17px;
+  color: var(--text-dim);
+}
+
+/* ---- 8-CARD GRID ---- */
+.grid {
+  max-width: 1190px; margin: 0 auto; padding: 20px 24px 60px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
+
+/* Card spanning */
+.card--baseline { grid-column: 1 / -1; grid-row: 1; }
+.card--strengths { grid-column: 1 / 3; grid-row: 2; }
+.card--challenges { grid-column: 3 / 5; grid-row: 2; }
+.card--opportunities { grid-column: 5 / 7; grid-row: 2; }
+.card--goals { grid-column: 1 / 3; grid-row: 3; }
+.card--programs { grid-column: 3 / 5; grid-row: 3; }
+.card--industries { grid-column: 5 / 7; grid-row: 3; }
+.card--roles { grid-column: 1 / -1; grid-row: 4; }
+
+/* ---- CARD ---- */
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 0; overflow: hidden;
+  display: flex; flex-direction: column;
+  animation: fadeUp 0.4s ease-out both;
+  animation-delay: calc(var(--i, 0) * 0.08s);
+}
+.card__head {
+  padding: 14px 18px 10px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 8px;
+}
+.card__dot {
+  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+}
+.card__dot--sage { background: var(--sage); }
+.card__dot--red { background: var(--red); }
+.card__dot--accent { background: var(--accent); }
+.card__dot--amber { background: var(--amber); }
+.card__dot--neutral { background: var(--text-dim); }
+.card__title {
+  font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 2px; color: var(--text-bright);
+}
+.card__body {
+  padding: 14px 18px; flex: 1; overflow-y: auto;
+}
+.card--scroll .card__body { max-height: 380px; }
+
+/* ---- BASELINE ---- */
+.baseline-grid {
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px;
+}
+.baseline-item {
+  text-align: center; padding: 8px 4px;
+}
+.baseline-item__val {
+  font-size: 23px; font-weight: 700; color: var(--text-bright);
+  font-variant-numeric: tabular-nums; line-height: 1.1;
+}
+.baseline-item__val small { font-size: 14px; font-weight: 500; }
+.baseline-item__label {
+  font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim);
+  margin-top: 4px;
+}
+.baseline-item__year {
+  display: inline-block; font-family: var(--font-mono); font-size: 9px;
+  font-weight: 500; color: var(--accent); background: var(--accent-dim);
+  padding: 1px 5px; border-radius: 3px; margin-top: 3px;
+  letter-spacing: 0.3px;
+}
+.baseline-item__delta {
+  font-family: var(--font-mono); font-size: 10px; margin-top: 2px; color: var(--red);
+}
+.baseline-item__delta--good { color: var(--sage); }
+
+/* ---- LIST ITEMS ---- */
+.item {
+  padding: 8px 0; border-bottom: 1px solid var(--border);
+}
+.item:last-child { border-bottom: none; }
+.item__title {
+  font-size: 14px; font-weight: 600; color: var(--text-bright);
+  line-height: 1.3; margin-bottom: 2px;
+}
+.item__desc {
+  font-size: 13px; color: var(--text-dim); line-height: 1.45;
+}
+
+/* ---- GOALS ---- */
+.goal-row {
+  padding: 8px 0; border-bottom: 1px solid var(--border);
+}
+.goal-row:last-child { border-bottom: none; }
+.goal__headline {
+  font-family: var(--font-mono); font-size: 14px; font-weight: 700;
+  color: var(--red); line-height: 1.3;
+}
+.goal__headline .arrow { color: inherit; }
+.goal__headline .target { color: inherit; }
+.goal__desc { font-size: 13px; color: var(--text-dim); margin-top: 2px; line-height: 1.4; }
+
+/* ---- PROGRAMS ---- */
+.prog-row {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.prog-row:last-child { border-bottom: none; }
+.prog__name { font-size: 14px; font-weight: 600; color: var(--text-bright); line-height: 1.3; margin-bottom: 5px; }
+.prog__meta { display: flex; align-items: center; gap: 10px; }
+.prog__status {
+  font-family: var(--font-mono); font-size: 12px; color: var(--text-dim);
+  line-height: 1.35; white-space: normal;
+}
+.prog__bar {
+  width: 70px; height: 5px; background: var(--surface-warm);
+  border-radius: 3px; overflow: hidden; flex-shrink: 0;
+}
+.prog__bar-fill { height: 100%; border-radius: 3px; background: var(--accent); }
+.prog__bar-fill--high { background: var(--sage); }
+.prog__bar-fill--mid { background: var(--amber); }
+
+/* ---- INDUSTRIES ---- */
+.ind-row {
+  padding: 10px 0; border-bottom: 1px solid var(--border);
+}
+.ind-row:last-child { border-bottom: none; }
+.ind__top {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 4px;
+}
+.ind__name { font-size: 15px; font-weight: 700; color: var(--text-bright); }
+.ind__badge {
+  font-family: var(--font-mono); font-size: 9.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px; padding: 2px 7px;
+  border-radius: 4px;
+}
+.ind__badge--highest { background: var(--sage-dim); color: var(--sage); }
+.ind__badge--high { background: var(--accent-dim); color: var(--accent); }
+.ind__badge--med-high { background: var(--amber-dim); color: var(--amber); }
+.ind__stats { font-family: var(--font-mono); font-size: 12px; color: var(--text-dim); margin-bottom: 3px; }
+.ind__note { font-size: 12px; color: var(--text-dim); line-height: 1.4; }
+
+/* ---- ROLES ---- */
+.roles-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+}
+.role-item {
+  padding: 10px 12px; background: var(--surface-warm); border-radius: 8px;
+}
+.role__name {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.2px; color: var(--accent);
+  margin-bottom: 4px;
+}
+.role__action { font-size: 13px; color: var(--text); line-height: 1.4; }
+.role-item .role__action + .role__action { margin-top: 4px; }
+
+/* ---- FOOTER ---- */
+.footer { position:relative; 
+  max-width: 1190px; margin: 0 auto; padding: 28px 24px 40px;
+  font-family: var(--font-mono); font-size: 10px; color: var(--text-dim);
+  line-height: 1.7;
+}
+.footer::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; border-top:2px solid #E88B1A; border-bottom:2px solid #1F7A33; background:rgba(0,0,0,0.12); }
+
+/* ---- ANIMATION ---- */
+@keyframes fadeUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:.01ms !important; } }
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 1024px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .card--baseline { grid-column: 1 / -1; grid-row: auto; }
+  .card--strengths, .card--challenges, .card--opportunities,
+  .card--goals, .card--programs, .card--industries { grid-column: auto; grid-row: auto; }
+  .card--roles { grid-column: 1 / -1; grid-row: auto; }
+  .baseline-grid { grid-template-columns: repeat(3, 1fr); }
+  .roles-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+  .card--strengths, .card--challenges, .card--opportunities,
+  .card--goals, .card--programs, .card--industries,
+  .card--roles { grid-column: 1; grid-row: auto; }
+  .baseline-grid { grid-template-columns: 1fr 1fr; }
+  .roles-grid { grid-template-columns: 1fr; }
+}
+html,body{overflow-x:hidden}
+/* ---- India tricolour band (default for states without their own colours) ---- */
+.header { border-bottom: none; position: relative; }
+.header::after { content:''; position:absolute; left:0; right:0; bottom:0; height:2px; border-top:4px solid #E88B1A; border-bottom:4px solid #1F7A33; background:rgba(0,0,0,0.12); }
+  /* section rhythm: a hairline between card rows */
+  .rule-sep{grid-column:1 / -1;border-top:1px solid rgba(0,0,0,.10);margin:0;height:0;align-self:center}
+</style>
+<style>
+/* the City Latte card runs the full width, like Role-based Actions */
+.grid .card--localgov{grid-column:1 / -1 !important}
+</style>
+<style>
+/* no map row on this page: the card grid itself sits below the rule */
+.grid{padding-top:27px !important}
+</style>
+<style>
+/* header rule spacing: bottom-align the header contents so the gap above the rule is the
+   same whether the title is one line or two, and whatever the logo's height */
+.header{align-items:flex-end !important; padding-bottom:21px !important}
+
+/* hero text: one set of settings across the suite, from the Bengaluru South index */
+.hero .eyebrow,.hero .hero__eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.hero h1,.hero .hero__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.hero .hero__sub,.hero .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+.header .header__eyebrow,.header .eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.header h1,.header .header__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.header .header__sub,.header .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+
+/* the hero title in terracotta */
+.hero h1,.hero .hero__title,.header h1,.header .header__title{color:var(--accent,#b05529) !important}
+
+/* the first block under the hero starts 30px below it */
+.hero,.header{margin-bottom:30px !important}
+.hero + .grid,.header + .grid,.hero + .toprow,.header + .toprow,.hero + .toprow3,.header + .toprow3,.hero + .kpi-grid,.header + .kpi-grid,.hero + .camp-grid,.header + .camp-grid,.hero + .section,.header + .section,.hero + .tabbar,.header + .tabbar,.hero + .exportbar,.header + .exportbar,.hero + .panel,.header + .panel,.hero + .tablewrap,.header + .tablewrap,.hero + .wrap,.header + .wrap,.hero + .companions,.header + .companions,.hero + .reviewbar,.header + .reviewbar,.hero + .toolbar,.header + .toolbar,.hero + .ihome,.header + .ihome,.hero + .facts,.header + .facts,.hero + .cards,.header + .cards,.hero + .legend,.header + .legend,.hero + .note,.header + .note{padding-top:0 !important;margin-top:0 !important}
+
+/* logo heights: 104px for the two marks, 80px for Re Gen */
+.hero__logo,.header__logo{height:104px !important}
+/* section rules on their own grid row, between the card rows */
+@media (min-width:1025px){
+  .grid .card--baseline{grid-row:1 !important}
+  .grid .card--strengths{grid-row:3 !important}
+  .grid .card--challenges{grid-row:3 !important}
+  .grid .card--opportunities{grid-row:3 !important}
+  .grid .card--goals{grid-row:5 !important}
+  .grid .card--programs{grid-row:5 !important}
+  .grid .card--industries{grid-row:5 !important}
+  .grid .card--roles{grid-row:7 !important}
+  .grid .card--localgov{grid-row:9 !important}
+  .rule-sep{position:static !important;grid-column:1 / -1 !important;height:0 !important;border:0 !important;border-top:1px solid rgba(0,0,0,.22) !important;margin:0 !important;background:none !important;transform:none !important;align-self:center !important}
+}
+@media (max-width:1024px){ .rule-sep{display:none !important} }
+</style>
+</head>
+<body>
+<!-- HEADER -->
+<header class="header">
+<div class="header__text">
+<div class="header__eyebrow">KBK Region · South Odisha Tribal Frontier · Odisha</div>
+<h1 class="header__title">Malkangiri</h1>
+<p class="header__sub">Balimela dam's cut-off villages, the Bonda hills and the Gurupriya bridge that ended isolation</p>
+</div>
+<img alt="District Mocha" class="header__logo" src="../logos/dmocha.jpg"/>
+</header>
+<!-- 8-CARD GRID -->
+<div class="grid">
+<!-- 1. BASELINE -->
+    <div class="card card--baseline" style="--i:0">
+<div class="card__head">
+<span class="card__dot card__dot--neutral"></span>
+<span class="card__title">Baseline</span>
+</div>
+<div class="card__body">
+<div class="baseline-grid">
+<div class="baseline-item"><div class="baseline-item__val">6.9<small> L</small></div><div class="baseline-item__label">Population</div><div class="baseline-item__year">2026 proj.</div><div class="baseline-item__delta">6.1L 2011 base counts · 106/km²</div></div>
+<div class="baseline-item"><div class="baseline-item__val">₹1.12<small> L</small></div><div class="baseline-item__label">Per Capita Income</div><div class="baseline-item__year">2024-25</div><div class="baseline-item__delta">below state avg ₹1.83L · ₹112k</div></div>
+<div class="baseline-item"><div class="baseline-item__val">₹7,800<small> Cr</small></div><div class="baseline-item__label">GDDP</div><div class="baseline-item__year">2024-25</div><div class="baseline-item__delta">rank 27/30 · lower tier</div></div>
+<div class="baseline-item"><div class="baseline-item__val">55.5<small> %</small></div><div class="baseline-item__label">Literacy (age 7+)</div><div class="baseline-item__year">PLFS 2023-24</div><div class="baseline-item__delta baseline-item__delta--good">48.5% in 2011 base counts</div></div>
+<div class="baseline-item"><div class="baseline-item__val">0.532</div><div class="baseline-item__label">HDI</div><div class="baseline-item__year">2021 est.</div><div class="baseline-item__delta">rank 30/30 · bottom tier</div></div>
+<div class="baseline-item"><div class="baseline-item__val">40/18/42</div><div class="baseline-item__label">Agri/Ind/Ser %</div><div class="baseline-item__year">2024-25</div><div class="baseline-item__delta">agriculture &amp; forest-led tribal economy</div></div>
+</div>
+</div>
+</div>
+<!-- 2. STRENGTHS -->
+<div class="rule-sep" aria-hidden="true" style="grid-row:2"></div><div class="rule-sep" aria-hidden="true" style="grid-row:4"></div><div class="rule-sep" aria-hidden="true" style="grid-row:6"></div><div class="rule-sep" aria-hidden="true" style="grid-row:8"></div><div class="card card--strengths card--scroll" style="--i:1">
+<div class="card__head">
+<span class="card__dot card__dot--sage"></span>
+<span class="card__title">Strengths</span>
+</div>
+<div class="card__body">
+<div class="item"><div class="item__title">Balimela Hydro Power &amp; Reservoir</div><div class="item__desc">Multi-purpose Balimela project (~510 MW) and reservoir — the district's energy and water asset</div></div><div class="item"><div class="item__title">Bonda Hills — PVTG Homeland</div><div class="item__desc">The Bonda, one of India's most-studied Particularly Vulnerable Tribal Groups, live in the hills</div></div><div class="item"><div class="item__title">Gurupriya Bridge — End of 'Cut-Off' Isolation</div><div class="item__desc">2018 bridge connected ~30 villages across the Balimela reservoir for the first time</div></div><div class="item"><div class="item__title">NITI Aayog Aspirational District</div><div class="item__desc">Among Odisha's 10 ADs — sustained central focus on the most marginalised</div></div><div class="item"><div class="item__title">Dense Forest &amp; MFP Wealth</div><div class="item__desc">Vast eastern-ghat forests; kendu, mahua, tamarind, hill-broom, sal seed</div></div><div class="item"><div class="item__title">High Sex Ratio (1,020 in 2011)</div><div class="item__desc">Among Odisha's best — balanced demographic base</div></div><div class="item"><div class="item__title">Coffee &amp; Hill-Crop Frontier</div><div class="item__desc">Arabica coffee and spice plots on shaded hills</div></div><div class="item"><div class="item__title">Chitrakonda &amp; Waterfront Landscape</div><div class="item__desc">Reservoir-backed scenery with eco-tourism potential</div></div>
+</div>
+</div>
+<!-- 3. CHALLENGES -->
+<div class="card card--challenges card--scroll" style="--i:2">
+<div class="card__head">
+<span class="card__dot card__dot--red"></span>
+<span class="card__title">Challenges</span>
+</div>
+<div class="card__body">
+<div class="item"><div class="item__title">Literacy 48.5% (2011) — Second Lowest in Odisha</div><div class="item__desc">Female literacy ~38%; among the lowest in India; remote hamlets raise delivery costs</div></div><div class="item"><div class="item__title">HDI 0.532 — Odisha's Lowest</div><div class="item__desc">Bottom-rank on education, health and living-standards indices</div></div><div class="item"><div class="item__title">Historic Left-Wing Extremism</div><div class="item__desc">The 'cut-off' area and AP/Chhattisgarh border saw sustained LWE presence; security costs persist</div></div><div class="item"><div class="item__title">High ST Population (~58%)</div><div class="item__desc">Dispersed tribal hamlets, high service-delivery cost per scheme</div></div><div class="item"><div class="item__title">Severe Child Malnutrition</div><div class="item__desc">Highest stunting (~45.7%) among Odisha's Aspirational Districts</div></div><div class="item"><div class="item__title">Connectivity &amp; Health Access</div><div class="item__desc">Interior villages far from tertiary care; ambulance delays</div></div><div class="item"><div class="item__title">Crop-Wildlife Conflict</div><div class="item__desc">Elephant and wild-boar depredation damages hill crops</div></div><div class="item"><div class="item__title">Rainfed Agriculture &amp; Food Insecurity</div><div class="item__desc">Upland farming depends on monsoon; recurring deficits</div></div>
+</div>
+</div>
+<!-- 4. OPPORTUNITIES -->
+    <div class="card card--opportunities card--scroll" style="--i:3">
+<div class="card__head">
+<span class="card__dot card__dot--accent"></span>
+<span class="card__title">Opportunities</span>
+</div>
+<div class="card__body">
+<div class="item"><div class="item__title">Mother-Tongue (Bonda/Remo/Kui) Education</div><div class="item__desc">Multilingual education to lift literacy fast among tribal first-learners</div></div><div class="item"><div class="item__title">Gurupriya Cut-Off Area Development</div><div class="item__desc">Use the new bridge to deliver services, markets and tourism to once-isolated villages</div></div><div class="item"><div class="item__title">Coffee &amp; Spice Value Chain</div><div class="item__desc">Arabica expansion plus pepper/turmeric branding for hill blocks</div></div><div class="item"><div class="item__title">MFP Processing Cooperatives</div><div class="item__desc">Mahua, tamarind, hill-broom and sal-seed federations at scale</div></div><div class="item"><div class="item__title">Balimela Reservoir Eco-Tourism</div><div class="item__desc">House-boat, island and waterfront tourism with tribal homestays</div></div><div class="item"><div class="item__title">Watershed &amp; Micro-Irrigation</div><div class="item__desc">Check-dams and farm ponds for second crops on hill land</div></div><div class="item"><div class="item__title">Bonda Hills Community Tourism</div><div class="item__desc">FRA-aligned, community-owned visits and craft enterprise</div></div><div class="item"><div class="item__title">Aspirational District Institution-Building</div><div class="item__desc">Lock AD gains into permanent health, schooling and nutrition systems</div></div>
+</div>
+</div>
+<!-- 5. GOALS -->
+<div class="card card--goals" style="--i:4">
+<div class="card__head">
+<span class="card__dot card__dot--accent"></span>
+<span class="card__title">Goals</span>
+</div>
+<div class="card__body">
+<div class="goal-row"><div class="goal__headline">HDI: 0.532 <span class="arrow">→</span> <span class="target">0.600</span></div><div class="goal__desc">Close a third of the gap to state average by 2030</div></div><div class="goal-row"><div class="goal__headline">Literacy: 55% <span class="arrow">→</span> <span class="target">66%</span></div><div class="goal__desc">Multilingual education mission for tribal learners</div></div><div class="goal-row"><div class="goal__headline">Nutrition: <span class="arrow">→</span> <span class="target">stunting below 35%</span></div><div class="goal__desc">Sustain AD nutrition momentum by 2030</div></div><div class="goal-row"><div class="goal__headline">Coffee/MFP: <span class="arrow">→</span> <span class="target">₹300 Cr chain</span></div><div class="goal__desc">Hill-crop and MFP enterprise by 2030</div></div>
+</div>
+</div>
+<!-- 6. CORE PROGRAMS -->
+<div class="card card--programs card--scroll" style="--i:5">
+<div class="card__head">
+<span class="card__dot card__dot--amber"></span>
+<span class="card__title">Core Programs</span>
+</div>
+<div class="card__body">
+<div class="prog-row"><div class="prog__name">Aspirational District Programme (NITI Aayog)</div><div class="prog__meta"><div class="prog__bar"><div class="prog__bar-fill prog__bar-fill--high" style="width:70%"></div></div><span class="prog__status">Highest-focus AD</span></div></div><div class="prog-row"><div class="prog__name">Gurupriya Cut-Off Area Development</div><div class="prog__meta"><div class="prog__bar"><div class="prog__bar-fill prog__bar-fill--mid" style="width:45%"></div></div><span class="prog__status">Service delivery push</span></div></div><div class="prog-row"><div class="prog__name">Bonda PVTG Development Plan</div><div class="prog__meta"><div class="prog__bar"><div class="prog__bar-fill prog__bar-fill--mid" style="width:40%"></div></div><span class="prog__status">Targeted tribal sub-plan</span></div></div><div class="prog-row"><div class="prog__name">Multilingual Education Programme</div><div class="prog__meta"><div class="prog__bar"><div class="prog__bar-fill prog__bar-fill--mid" style="width:30%"></div></div><span class="prog__status">Tribal-language bridges</span></div></div><div class="prog-row"><div class="prog__name">Mission Shakti &amp; OLM</div><div class="prog__meta"><div class="prog__bar"><div class="prog__bar-fill prog__bar-fill--high" style="width:75%"></div></div><span class="prog__status">SHG federations</span></div></div><div class="prog-row"><div class="prog__name">LWE Area Development &amp; Roads</div><div class="prog__meta"><div class="prog__bar"><div class="prog__bar-fill prog__bar-fill--mid" style="width:50%"></div></div><span class="prog__status">Connectivity + security</span></div></div>
+</div>
+</div>
+<!-- 7. INDUSTRIES -->
+    <div class="card card--industries" style="--i:6">
+<div class="card__head">
+<span class="card__dot card__dot--accent"></span>
+<span class="card__title">4 Industries (₹700 Cr)</span>
+</div>
+<div class="card__body">
+<div class="ind-row"><div class="ind__top"><span class="ind__name">Coffee &amp; Hill-Spice Chain</span><span class="ind__badge ind__badge--highest">highest</span></div><div class="ind__stats">₹200 Cr · 18-24 months</div><div class="ind__note">Arabica, pepper and turmeric hill-crop chains</div></div><div class="ind-row"><div class="ind__top"><span class="ind__name">MFP Processing Cooperatives</span><span class="ind__badge ind__badge--high">high</span></div><div class="ind__stats">₹150 Cr · 12 months</div><div class="ind__note">Mahua, tamarind, hill-broom and sal-seed</div></div><div class="ind-row"><div class="ind__top"><span class="ind__name">Balimela Eco-Tourism</span><span class="ind__badge ind__badge--med-high">med-high</span></div><div class="ind__stats">₹200 Cr · 24-36 months</div><div class="ind__note">Reservoir house-boats and tribal homestays</div></div><div class="ind-row"><div class="ind__top"><span class="ind__name">Watershed &amp; Solar Services</span><span class="ind__badge ind__badge--med-high">med-high</span></div><div class="ind__stats">₹150 Cr · 24 months</div><div class="ind__note">Mini-grids and check-dam enterprises</div></div>
+</div>
+</div>
+<!-- 8. ROLE-BASED ACTIONS -->
+<div class="card card--roles" style="--i:7">
+<div class="card__head">
+<span class="card__dot card__dot--neutral"></span>
+<span class="card__title">Role-based Actions</span>
+</div>
+<div class="card__body">
+<div class="roles-grid">
+<div class="role-item"><div class="role__name">District Collector — 30%</div>
+<div class="role__action">Aspirational District convergence and cut-off area development</div></div><div class="role-item"><div class="role__name">SC/ST Development Officer — 25%</div>
+<div class="role__action">PVTG sub-plan and multilingual education</div></div><div class="role-item"><div class="role__name">Health &amp; Nutrition Officer — highest priority</div>
+<div class="role__action">Stunting/anaemia reduction mission</div></div><div class="role-item"><div class="role__name">Education Officer — ongoing</div>
+<div class="role__action">Tribal-language schooling and girls' enrolment</div></div><div class="role-item"><div class="role__name">Forest Officer — 10%</div>
+<div class="role__action">MFP cooperatives and FRA-aligned enterprise</div></div><div class="role-item"><div class="role__name">Security &amp; Roads Officer — 10%</div>
+<div class="role__action">LWE-area connectivity and services</div></div>
+</div>
+</div>
+</div>
+    <div class="card card--localgov"><div class="card__head"><span class="card__dot card__dot--accent"></span><span class="card__title">City Latte — Urban Local Body</span></div><div class="card__body"><div class="roles-grid"><div class="role-item"><div class="role__name"><a href="ulbs/malkangiri/index.html">Malkangiri</a></div><div class="role__action">City Latte hub — budget, wards, works and schemes to follow</div></div></div></div></div></div>
+<!-- FOOTER -->
+<script src="../shared-footer.js"></script>
+</body>
+</html>

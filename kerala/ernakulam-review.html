@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ernakulam District — Development Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+  --bg: #faf9f7; --surface: #fff; --surface-warm: #f5f0ec;
+  --border: rgba(0,0,0,0.09); --border-bright: rgba(0,0,0,0.18);
+  --text: #1c1917; --text-dim: #78716c; --text-bright: #0c0a09;
+  --accent: #b05529; --accent-dim: rgba(194,65,12,0.09);
+  --sage: #65a30d; --sage-dim: rgba(101,163,13,0.1);
+  --amber: #d97706; --amber-dim: rgba(217,119,6,0.1);
+  --red: #dc2626; --red-dim: rgba(220,38,38,0.08);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: var(--font-body); background: var(--bg); color: var(--text);
+  line-height: 1.5; overflow-wrap: break-word;
+}
+
+/* ---- HEADER ---- */
+.header {
+  max-width: 1190px; margin: 0 auto; padding: 32px 24px 21px;
+  border-bottom: 1px solid rgba(0,0,0,0.16);
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 28px;
+}
+.header__logo { height: 104px; width: auto; margin: 0; mix-blend-mode: multiply; flex-shrink: 0;  position: relative; top: -2px; position: relative; top: -2px; }
+.header__text { min-width: 0; }
+@media (max-width: 640px) { .header { flex-direction: column-reverse; align-items: flex-start; gap: 12px; } .header__logo { width: 88px; } }
+
+.header__eyebrow {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 2.5px; color: var(--accent);
+  margin-bottom: 8px;
+}
+.header__title {
+  font-family: var(--font-display); font-size: 38px; font-weight: 400;
+  line-height: 1.05; color: var(--text-bright); margin-bottom: 4px;
+}
+.header__sub {
+  font-family: var(--font-display); font-style: italic; font-size: 17px;
+  color: var(--text-dim);
+}
+
+/* ---- 8-CARD GRID ---- */
+.grid {
+  max-width: 1190px; margin: 0 auto; padding: 20px 24px 60px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
+
+/* Card spanning */
+.card--baseline { grid-column: 1 / -1; grid-row: 1; }
+.card--strengths { grid-column: 1 / 3; grid-row: 2; }
+.card--challenges { grid-column: 3 / 5; grid-row: 2; }
+.card--opportunities { grid-column: 5 / 7; grid-row: 2; }
+.card--goals { grid-column: 1 / 3; grid-row: 3; }
+.card--programs { grid-column: 3 / 5; grid-row: 3; }
+.card--industries { grid-column: 5 / 7; grid-row: 3; }
+.card--roles { grid-column: 1 / -1; grid-row: 4; }
+
+/* ---- CARD ---- */
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 0; overflow: hidden;
+  display: flex; flex-direction: column;
+  animation: fadeUp 0.4s ease-out both;
+  animation-delay: calc(var(--i, 0) * 0.08s);
+}
+.card__head {
+  padding: 14px 18px 10px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 8px;
+}
+.card__dot {
+  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+}
+.card__dot--sage { background: var(--sage); }
+.card__dot--red { background: var(--red); }
+.card__dot--accent { background: var(--accent); }
+.card__dot--amber { background: var(--amber); }
+.card__dot--neutral { background: var(--text-dim); }
+.card__title {
+  font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 2px; color: var(--text-bright);
+}
+.card__body {
+  padding: 14px 18px; flex: 1; overflow-y: auto;
+}
+.card--scroll .card__body { max-height: 380px; }
+
+/* ---- BASELINE ---- */
+.baseline-grid {
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px;
+}
+.baseline-item {
+  text-align: center; padding: 8px 4px;
+}
+.baseline-item__val {
+  font-size: 23px; font-weight: 700; color: var(--text-bright);
+  font-variant-numeric: tabular-nums; line-height: 1.1;
+}
+.baseline-item__val small { font-size: 14px; font-weight: 500; }
+.baseline-item__label {
+  font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim);
+  margin-top: 4px;
+}
+.baseline-item__year {
+  display: inline-block; font-family: var(--font-mono); font-size: 9px;
+  font-weight: 500; color: var(--accent); background: var(--accent-dim);
+  padding: 1px 5px; border-radius: 3px; margin-top: 3px;
+  letter-spacing: 0.3px;
+}
+.baseline-item__delta {
+  font-family: var(--font-mono); font-size: 10px; margin-top: 2px; color: var(--red);
+}
+.baseline-item__delta--good { color: var(--sage); }
+
+/* ---- LIST ITEMS ---- */
+.item {
+  padding: 8px 0; border-bottom: 1px solid var(--border);
+}
+.item:last-child { border-bottom: none; }
+.item__title {
+  font-size: 14px; font-weight: 600; color: var(--text-bright);
+  line-height: 1.3; margin-bottom: 2px;
+}
+.item__desc {
+  font-size: 13px; color: var(--text-dim); line-height: 1.45;
+}
+
+/* ---- GOALS ---- */
+.goal-row {
+  padding: 8px 0; border-bottom: 1px solid var(--border);
+}
+.goal-row:last-child { border-bottom: none; }
+.goal__headline {
+  font-family: var(--font-mono); font-size: 14px; font-weight: 700;
+  color: var(--red); line-height: 1.3;
+}
+.goal__headline .arrow { color: inherit; }
+.goal__headline .target { color: inherit; }
+.goal__desc { font-size: 13px; color: var(--text-dim); margin-top: 2px; line-height: 1.4; }
+
+/* ---- PROGRAMS ---- */
+.prog-row {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.prog-row:last-child { border-bottom: none; }
+.prog__name { font-size: 14px; font-weight: 600; color: var(--text-bright); line-height: 1.3; margin-bottom: 5px; }
+.prog__meta { display: flex; align-items: center; gap: 10px; }
+.prog__status {
+  font-family: var(--font-mono); font-size: 12px; color: var(--text-dim);
+  line-height: 1.35; white-space: normal;
+}
+.prog__bar {
+  width: 70px; height: 5px; background: var(--surface-warm);
+  border-radius: 3px; overflow: hidden; flex-shrink: 0;
+}
+.prog__bar-fill { height: 100%; border-radius: 3px; background: var(--accent); }
+.prog__bar-fill--high { background: var(--sage); }
+.prog__bar-fill--mid { background: var(--amber); }
+
+/* ---- INDUSTRIES ---- */
+.ind-row {
+  padding: 10px 0; border-bottom: 1px solid var(--border);
+}
+.ind-row:last-child { border-bottom: none; }
+.ind__top {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 4px;
+}
+.ind__name { font-size: 15px; font-weight: 700; color: var(--text-bright); }
+.ind__badge {
+  font-family: var(--font-mono); font-size: 9.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px; padding: 2px 7px;
+  border-radius: 4px;
+}
+.ind__badge--highest { background: var(--sage-dim); color: var(--sage); }
+.ind__badge--high { background: var(--accent-dim); color: var(--accent); }
+.ind__badge--med-high { background: var(--amber-dim); color: var(--amber); }
+.ind__stats { font-family: var(--font-mono); font-size: 12px; color: var(--text-dim); margin-bottom: 3px; }
+.ind__note { font-size: 12px; color: var(--text-dim); line-height: 1.4; }
+
+/* ---- ROLES ---- */
+.roles-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+}
+.role-item {
+  padding: 10px 12px; background: var(--surface-warm); border-radius: 8px;
+}
+.role__name {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.2px; color: var(--accent);
+  margin-bottom: 4px;
+}
+.role__action { font-size: 13px; color: var(--text); line-height: 1.4; }
+
+/* ---- FOOTER ---- */
+.footer { position:relative; 
+  max-width: 1190px; margin: 0 auto; padding: 28px 24px 40px;
+  font-family: var(--font-mono); font-size: 10px; color: var(--text-dim);
+  line-height: 1.7;
+}
+.footer::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; border-top:2px solid #E88B1A; border-bottom:2px solid #1F7A33; background:rgba(0,0,0,0.12); }
+
+/* ---- ANIMATION ---- */
+@keyframes fadeUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:.01ms !important; } }
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 1024px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .card--baseline { grid-column: 1 / -1; grid-row: auto; }
+  .card--strengths, .card--challenges, .card--opportunities,
+  .card--goals, .card--programs, .card--industries { grid-column: auto; grid-row: auto; }
+  .card--roles { grid-column: 1 / -1; grid-row: auto; }
+  .baseline-grid { grid-template-columns: repeat(3, 1fr); }
+  .roles-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+  .card--strengths, .card--challenges, .card--opportunities,
+  .card--goals, .card--programs, .card--industries,
+  .card--roles { grid-column: 1; grid-row: auto; }
+  .baseline-grid { grid-template-columns: 1fr 1fr; }
+  .roles-grid { grid-template-columns: 1fr; }
+}
+html,body{overflow-x:hidden}
+
+/* ---- review checklist (standalone) ---- */
+.progress-strip { display:flex; align-items:stretch; gap:14px; margin:18px 0 26px; }
+.progress-track { flex:1; height:8px; border-radius:4px; background:var(--surface-warm); overflow:hidden; }
+.progress-fill { height:100%; width:0%; background:var(--accent); border-radius:4px; transition:width .3s; }
+.progress-count { font-family:var(--font-mono); font-size:12px; color:var(--text-dim); white-space:nowrap; }
+.btn-print { font-family:var(--font-mono); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:1.2px;
+  color:#fff; background:#333; border:1px solid #333; border-radius:6px;
+  padding:8px 14px; cursor:pointer; flex:1 1 0; min-width:0; text-align:center; line-height:1.35; }
+.btn-print:hover { background:#4a4a4a; border-color:#4a4a4a; }
+.btn-status { display:flex; align-items:center; font-family:var(--font-mono); font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:0.6px; border-radius:6px; padding:8px 14px; }
+.btn-status--track { flex:1 1 0; background:#333; padding:10px 14px; }
+.btn-status--track .progress-track { background:#fff; }
+.btn-status--track .progress-fill { background:#333; }
+.btn-status--count { flex:1 1 0; min-width:0; background:#333; color:#fff; justify-content:center; }
+.btn-status .progress-count { color:inherit; font-size:10px; }
+.review-group { margin-bottom:26px; }
+.review-group__ask { font-family:var(--font-mono); font-size:11px; font-weight:700; text-transform:uppercase;
+  letter-spacing:1.6px; color:var(--accent); margin-bottom:8px; }
+.check-item { display:flex; gap:12px; align-items:flex-start; padding:12px 14px; background:var(--surface);
+  border:1px solid var(--border); border-radius:10px; margin-bottom:8px; }
+.check-item input[type=checkbox] { width:18px; height:18px; margin-top:2px; accent-color:var(--accent);
+  cursor:pointer; flex-shrink:0; }
+.check-item .q { flex:1; min-width:0; }
+.check-item .q-text { font-size:14px; color:var(--text); line-height:1.55; }
+.check-item.done .q-text { color:var(--text-dim); text-decoration:line-through; }
+.check-item .q-meta { font-family:var(--font-mono); font-size:10.5px; color:var(--text-dim); margin-top:4px; }
+.check-item input[type=text] { width:100%; margin-top:8px; font-family:var(--font-body); font-size:12.5px;
+  color:var(--text); background:transparent; border:none; border-bottom:1px dashed var(--border); padding:4px 2px; outline:none; }
+.check-item input[type=text]:focus { border-bottom-color:var(--accent); }
+.q-sub { display:flex; gap:10px; align-items:flex-start; margin-top:9px; }
+.q-sub__box { width:15px; height:15px; margin-top:2px; accent-color:var(--accent); cursor:pointer; flex-shrink:0; }
+.q-subtext { font-size:13px; color:var(--text); line-height:1.5; }
+.check-item.done .q-subtext { color:var(--text-dim); }
+.q-subq input[type=text] { margin-top:5px; }
+.review-note { font-family:var(--font-mono); font-size:11px; color:var(--text-dim); line-height:1.7;
+  border-top:1px solid var(--border); margin-top:34px; padding-top:14px; }
+@media print {
+  .btn-print { display:none; }
+  .check-item { break-inside:avoid; }
+  .check-item.done .q-text { -webkit-print-color-adjust:exact; }
+}
+/* ---- India tricolour (non-Karnataka states) ---- */
+.header { border-bottom: none; position: relative; }
+.header::after { content:''; position:absolute; left:0; right:0; bottom:0; height:2px; border-top:4px solid #E88B1A; border-bottom:4px solid #1F7A33; background:rgba(0,0,0,0.12); }
+
+/* hero text: one set of settings across the suite, from the Bengaluru South index */
+.hero .eyebrow,.hero .hero__eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.hero h1,.hero .hero__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.hero .hero__sub,.hero .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+.header .header__eyebrow,.header .eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.header h1,.header .header__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.header .header__sub,.header .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+
+/* the hero title in terracotta */
+.hero h1,.hero .hero__title,.header h1,.header .header__title{color:var(--accent,#b05529) !important}
+
+/* the first block under the hero starts 30px below it */
+.hero,.header{margin-bottom:30px !important}
+.hero + .grid,.header + .grid,.hero + .toprow,.header + .toprow,.hero + .toprow3,.header + .toprow3,.hero + .kpi-grid,.header + .kpi-grid,.hero + .camp-grid,.header + .camp-grid,.hero + .section,.header + .section,.hero + .tabbar,.header + .tabbar,.hero + .exportbar,.header + .exportbar,.hero + .panel,.header + .panel,.hero + .tablewrap,.header + .tablewrap,.hero + .wrap,.header + .wrap,.hero + .companions,.header + .companions,.hero + .reviewbar,.header + .reviewbar,.hero + .toolbar,.header + .toolbar,.hero + .ihome,.header + .ihome,.hero + .facts,.header + .facts,.hero + .cards,.header + .cards,.hero + .legend,.header + .legend,.hero + .note,.header + .note{padding-top:0 !important;margin-top:0 !important}
+
+/* logo heights: 104px for the two marks, 80px for Re Gen */
+.hero__logo,.header__logo{height:104px !important}
+</style>
+
+<body>
+<div class="page">
+
+<header class="header">
+  <div class="header__text">
+    <div class="header__eyebrow">Ernakulam District &middot; Central Kerala &middot; Kerala</div>
+    <h1 class="header__title">Ernakulam Development Review</h1>
+    <p class="header__sub">Items are from the Ernakulam District Development Dashboard. Answers typed in the notes remain in this browser until shared.</p>
+  </div>
+  <img class="header__logo" src="../logos/dmocha.jpg" alt="District Mocha">
+</header>
+
+<div class="grid">
+<section class="card card--baseline" style="--i:0">
+  <div class="card__body">
+    <div class="progress-strip">
+      <button class="btn-print" id="btn-import">Import answers</button>
+      <div class="btn-status btn-status--track">
+        <div class="progress-track"><div class="progress-fill" id="pfill"></div></div>
+      </div>
+      <div class="btn-status btn-status--count">
+        <div class="progress-count" id="pcount">0 of 16 reviewed</div>
+      </div>
+      <button class="btn-print" id="btn-export">Export answers</button>
+      <input type="file" id="imp-file" accept=".json" style="display:none">
+    </div>
+    <div class="review-group">
+<div class="review-group__ask">Core Programs &mdash; six to review</div>
+<div class="check-item" id="ci1">
+<input type="checkbox" id="c1" aria-label="review item 1">
+<div class="q">
+<div class="q-text">The BPCL Propylene Derivatives Project is sized at ₹6,000 Cr for a downstream cluster. How much is invested to date, which polymer and speciality-chemical units have begun, and what ancillary investments have anchored around the park?</div>
+<div class="q-meta">Core program &middot; ₹6,000 Cr &middot; 24-36 months &middot; ask the Industries / KINFRA officer</div>
+<input type="text" id="n1" placeholder="Notes / answer">
+</div>
+</div>
+<div class="check-item" id="ci2">
+<input type="checkbox" id="c2" aria-label="review item 2">
+<div class="q">
+<div class="q-text">SmartCity Kochi and InfoPark expansion target doubling IT employment to 80,000. What is employment today against the ~40,000 baseline, how much of the ~2 million sq ft is operational, and what expansion has broken ground?</div>
+<div class="q-meta">Core program &middot; 250+ firms &middot; ~40k jobs &middot; ask the Industries / IT officials</div>
+<input type="text" id="n2" placeholder="Notes / answer">
+</div>
+</div>
+<div class="check-item" id="ci3">
+<input type="checkbox" id="c3" aria-label="review item 3">
+<div class="q">
+<div class="q-text">Kochi Metro Phase II and the Water Metro: which Phase II corridors are under construction, what ridership do the metro and water metro record, and how many of the 38 island terminals are operational today?</div>
+<div class="q-meta">Core program &middot; metro + 38-boat water metro &middot; ask Kochi Metro / Urban Planning</div>
+<input type="text" id="n3" placeholder="Notes / answer">
+</div>
+</div>
+<div class="check-item" id="ci4">
+<input type="checkbox" id="c4" aria-label="review item 4">
+<div class="q">
+<div class="q-text">Brahmapuram waste-to-energy, under KSWMP reform after the 2023 fire: what treatment capacity is operational, what share of municipal waste is processed versus landfilled, and when does leachate discharge into the backwaters stop?</div>
+<div class="q-meta">Core program &middot; KSWMP &middot; post-2023 fire reform &middot; ask the District Collector</div>
+<input type="text" id="n4" placeholder="Notes / answer">
+</div>
+</div>
+<div class="check-item" id="ci5">
+<input type="checkbox" id="c5" aria-label="review item 5">
+<div class="q">
+<div class="q-text">Cochin Shipyard expansion into defence and offshore-wind capacity: which new dry-dock, build-bay and repair facilities are commissioned, and what order book stands against them?</div>
+<div class="q-meta">Core program &middot; defence + offshore-wind capacity &middot; ask Port & Maritime</div>
+<input type="text" id="n5" placeholder="Notes / answer">
+</div>
+</div>
+<div class="check-item" id="ci6">
+<input type="checkbox" id="c6" aria-label="review item 6">
+<div class="q">
+<div class="q-text">Life Mission affordable housing in the district: how many units are sanctioned, under construction and handed over in Ernakulam, and what is this year&rsquo;s allocation?</div>
+<div class="q-meta">Core program &middot; affordable housing push &middot; ask Urban Planning</div>
+<input type="text" id="n6" placeholder="Notes / answer">
+</div>
+</div>
+</div>
+    <div class="review-group">
+<div class="review-group__ask">Role-based Actions &mdash; who to ask</div>
+<div class="check-item" id="ci7">
+<input type="checkbox" id="c7" aria-label="review item 7">
+<div class="q">
+<div class="q-text">District Collector &mdash; 25%</div>
+<div class="q-sub">
+<input type="checkbox" id="s7a" aria-label="action 7a" class="q-sub__box">
+<div class="q-subq"><div class="q-subtext">Brahmapuram: what is the resolution status &mdash; treatment capacity, legacy waste cleared, and pending compliance actions?</div>
+<input type="text" id="t7a" placeholder="Notes / answer">
+</div>
+</div>
+<div class="q-sub">
+<input type="checkbox" id="s7b" aria-label="action 7b" class="q-sub__box">
+<div class="q-subq"><div class="q-subtext">Port and IT land: which acquisition and clearance files moved this quarter?</div>
+<input type="text" id="t7b" placeholder="Notes / answer">
+</div>
+</div>
+</div>
+</div>
+<div class="check-item" id="ci8">
+<input type="checkbox" id="c8" aria-label="review item 8">
+<div class="q">
+<div class="q-text">Industries / KINFRA Officer &mdash; 30%</div>
+<div class="q-sub">
+<input type="checkbox" id="s8a" aria-label="action 8a" class="q-sub__box">
+<div class="q-subq"><div class="q-subtext">Petrochem cluster: which propylene-downstream anchor and ancillary units are committed, and what land is allotted?</div>
+<input type="text" id="t8a" placeholder="Notes / answer">
+</div>
+</div>
+<div class="q-sub">
+<input type="checkbox" id="s8b" aria-label="action 8b" class="q-sub__box">
+<div class="q-subq"><div class="q-subtext">InfoPark / SmartCity delivery: current employment, occupancy, and the doubling plan&rsquo;s milestones?</div>
+<input type="text" id="t8b" placeholder="Notes / answer">
+</div>
+</div>
+</div>
+</div>
+<div class="check-item" id="ci9">
+<input type="checkbox" id="c9" aria-label="review item 9">
+<div class="q">
+<div class="q-text">Port & Maritime &mdash; 20%</div>
+<div class="q-sub">
+<input type="checkbox" id="s9a" aria-label="action 9a" class="q-sub__box">
+<div class="q-subq"><div class="q-subtext">Kochi port: cargo and container volumes this year versus last, and which berth upgrades are complete?</div>
+<input type="text" id="t9a" placeholder="Notes / answer">
+</div>
+</div>
+<div class="q-sub">
+<input type="checkbox" id="s9b" aria-label="action 9b" class="q-sub__box">
+<div class="q-subq"><div class="q-subtext">Shipyard expansion: which facilities are operational, and what defence and offshore-wind orders are in hand?</div>
+<input type="text" id="t9b" placeholder="Notes / answer">
+</div>
+</div>
+</div>
+</div>
+<div class="check-item" id="ci10">
+<input type="checkbox" id="c10" aria-label="review item 10">
+<div class="q">
+<div class="q-text">Urban Planning &mdash; ongoing</div>
+<div class="q-sub">
+<input type="checkbox" id="s10a" aria-label="action 10a" class="q-sub__box">
+<div class="q-subq"><div class="q-subtext">Metro integration: which Phase II corridors have approvals and funding tied up?</div>
+<input type="text" id="t10a" placeholder="Notes / answer">
+</div>
+</div>
+<div class="q-sub">
+<input type="checkbox" id="s10b" aria-label="action 10b" class="q-sub__box">
+<div class="q-subq"><div class="q-subtext">Station-area development: which metro-linked plans are notified and under construction?</div>
+<input type="text" id="t10b" placeholder="Notes / answer">
+</div>
+</div>
+</div>
+</div>
+<div class="check-item" id="ci11">
+<input type="checkbox" id="c11" aria-label="review item 11">
+<div class="q">
+<div class="q-text">Environment Officer &mdash; ongoing</div>
+<div class="q-sub">
+<input type="checkbox" id="s11a" aria-label="action 11a" class="q-sub__box">
+<div class="q-subq"><div class="q-subtext">Vembanad: what do water-quality readings show against sewage and industrial effluent loads?</div>
+<input type="text" id="t11a" placeholder="Notes / answer">
+</div>
+</div>
+<div class="q-sub">
+<input type="checkbox" id="s11b" aria-label="action 11b" class="q-sub__box">
+<div class="q-subq"><div class="q-subtext">Climate resilience: which flood-mitigation works from the 2018-19 reviews are complete?</div>
+<input type="text" id="t11b" placeholder="Notes / answer">
+</div>
+</div>
+</div>
+</div>
+<div class="check-item" id="ci12">
+<input type="checkbox" id="c12" aria-label="review item 12">
+<div class="q">
+<div class="q-text">Tourism Officer &mdash; ongoing</div>
+<div class="q-sub">
+<input type="checkbox" id="s12a" aria-label="action 12a" class="q-sub__box">
+<div class="q-subq"><div class="q-subtext">Cruise terminal: ship calls and passengers this season, and the MICE and convention-economy pipeline?</div>
+<input type="text" id="t12a" placeholder="Notes / answer">
+</div>
+</div>
+<div class="q-sub">
+<input type="checkbox" id="s12b" aria-label="action 12b" class="q-sub__box">
+<div class="q-subq"><div class="q-subtext">Fort Kochi heritage: which restoration and tourist amenities were delivered this year?</div>
+<input type="text" id="t12b" placeholder="Notes / answer">
+</div>
+</div>
+</div>
+</div>
+</div>
+    <div class="review-group">
+<div class="review-group__ask">Focus Industries &mdash; investment pipelines</div>
+<div class="check-item" id="ci13">
+<input type="checkbox" id="c13" aria-label="review item 13">
+<div class="q">
+<div class="q-text">Refining & Petrochemicals is the top focus industry (sized at ₹6,000 Cr over 24&ndash;36 months on the BPCL 15.5 MMT refinery base). How much is under execution, and what downstream investment has anchored beyond BPCL&rsquo;s own project?</div>
+<div class="q-meta">Highest &middot; ₹6,000 Cr &middot; 24-36 months &middot; BPCL 15.5 MMT refinery + propylene downstream</div>
+<input type="text" id="n13" placeholder="Notes / answer">
+</div>
+</div>
+<div class="check-item" id="ci14">
+<input type="checkbox" id="c14" aria-label="review item 14">
+<div class="q">
+<div class="q-text">Port & Maritime (sized at ₹2,000 Cr, ongoing, across Kochi port and Cochin Shipyard): how much of the pipeline is invested, and what does the shipyard&rsquo;s order book look like after INS Vikrant?</div>
+<div class="q-meta">Highest &middot; ₹2,000 Cr &middot; ongoing &middot; Kochi port + Cochin Shipyard</div>
+<input type="text" id="n14" placeholder="Notes / answer">
+</div>
+</div>
+<div class="check-item" id="ci15">
+<input type="checkbox" id="c15" aria-label="review item 15">
+<div class="q">
+<div class="q-text">IT & IT-Enabled Services (sized at ₹1,500 Cr, ongoing, InfoPark + SmartCity, ~40k jobs): how much has been realised, and what is employment against the 80,000 goal?</div>
+<div class="q-meta">High &middot; ₹1,500 Cr &middot; ongoing &middot; InfoPark + SmartCity</div>
+<input type="text" id="n15" placeholder="Notes / answer">
+</div>
+</div>
+<div class="check-item" id="ci16">
+<input type="checkbox" id="c16" aria-label="review item 16">
+<div class="q">
+<div class="q-text">Tourism & Trade (sized at ₹1,200 Cr, ongoing &mdash; cruise, MICE, spice and seafood exports): how much has come in, and which cruise, convention and export investments actually materialised?</div>
+<div class="q-meta">Med-High &middot; ₹1,200 Cr &middot; ongoing &middot; cruise, MICE, spice/seafood export</div>
+<input type="text" id="n16" placeholder="Notes / answer">
+</div>
+</div>
+</div>
+<script src="../shared-footer.js"></script>
+  </div>
+</section>
+</div>
+
+<script>
+(function() {
+  var N = 16;
+  var KEY = 'ernakulam-review-v1';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) {}
+  function save() { try { saved._updated = new Date().toISOString(); localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {} }
+  function refresh() {
+    var done = 0;
+    for (var i = 1; i <= N; i++) {
+      var c = document.getElementById('c' + i);
+      var row = document.getElementById('ci' + i);
+      if (c.checked) { row.classList.add('done'); done++; } else { row.classList.remove('done'); }
+    }
+    document.getElementById('pfill').style.width = (done / N * 100) + '%';
+    document.getElementById('pcount').textContent = done + ' of ' + N + ' reviewed';
+  }
+  for (var i = 1; i <= N; i++) {
+    (function(i) {
+      var c = document.getElementById('c' + i);
+      var n = document.getElementById('n' + i);
+      var subs = document.querySelectorAll('#ci' + i + ' .q-sub__box');
+      c.checked = !!saved['c' + i];
+      if (n) {
+        n.value = saved['n' + i] || '';
+        n.addEventListener('input', function() {
+          try { saved['n' + i] = n.value; save(); } catch(e) {}
+        });
+      }
+      c.addEventListener('change', function() {
+        try { saved['c' + i] = c.checked; save(); } catch(e) {}
+        for (var k = 0; k < subs.length; k++) {
+          subs[k].checked = c.checked;
+          try { saved[subs[k].id] = c.checked; } catch(e) {}
+        }
+        save()
+        refresh();
+      });
+      for (var k = 0; k < subs.length; k++) {
+        (function(sb) {
+          sb.checked = !!saved[sb.id];
+          var note = document.getElementById('t' + sb.id.slice(1));
+          if (note) {
+            note.value = saved[note.id] || '';
+            note.addEventListener('input', function() {
+              try { saved[note.id] = note.value; save(); } catch(e) {}
+            });
+          }
+          sb.addEventListener('change', function() {
+            try { saved[sb.id] = sb.checked; } catch(e) {}
+            var all = true;
+            for (var m2 = 0; m2 < subs.length; m2++) { if (!subs[m2].checked) { all = false; break; } }
+            c.checked = all && subs.length > 0;
+            saved['c' + i] = c.checked;
+            save()
+            refresh();
+          });
+        })(subs[k]);
+      }
+    })(i);
+  }
+  function btn(id) { return document.getElementById(id); }
+  if (btn('btn-export')) btn('btn-export').addEventListener('click', function() {
+    var payload = { district: 'Ernakulam', file: 'ernakulam-review.html', key: KEY,
+                    exported_at: new Date().toISOString(), answers: saved };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'ernakulam-review-answers.json';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  if (btn('btn-import') && btn('imp-file')) btn('btn-import').addEventListener('click', function() { btn('imp-file').click(); });
+  if (btn('imp-file')) btn('imp-file').addEventListener('change', function() {
+    var f = this.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function() {
+      try {
+        var data = JSON.parse(r.result);
+        if (data && data.key === KEY && data.answers && typeof data.answers === 'object') {
+          localStorage.setItem(KEY, JSON.stringify(data.answers));
+          location.reload();
+        } else { alert('This file does not look like an Ernakulam review export.'); }
+      } catch (e) { alert('Could not read that file.'); }
+    };
+    r.readAsText(f);
+  });
+
+  refresh();
+})();
+</script>
+
+</div>
+</body>
+</html>

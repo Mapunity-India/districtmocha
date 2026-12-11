@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<!-- meghalai | built 2026-11-25 10:15 IST | draft -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MeghalAI &middot; Meghalaya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+  --bg: #faf9f7; --surface: #fff; --surface-warm: #f5f0ec;
+  --border: rgba(0,0,0,0.09); --border-bright: rgba(0,0,0,0.18);
+  --text: #1c1917; --text-dim: #78716c; --text-bright: #0c0a09;
+  --accent: #b05529; --accent-dim: rgba(194,65,12,0.09);
+  --sage: #65a30d; --sage-dim: rgba(101,163,13,0.1);
+  --amber: #d97706; --amber-dim: rgba(217,119,6,0.1);
+  --red: #dc2626; --red-dim: rgba(220,38,38,0.08);
+  --max-w: 1190px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:var(--font-body); background:var(--bg); color:var(--text); line-height:1.6; overflow-wrap:break-word; }
+.page { max-width:var(--max-w); margin:0 auto; padding:0 24px 40px; }
+
+.hero { padding:20px 0 22px; border-bottom:1px solid rgba(0,0,0,0.16); margin-bottom:20px; position:relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; }
+.hero__logo { height: 83px; width: auto; margin: 0; mix-blend-mode: multiply; flex-shrink: 0; position: relative; top: -2px; }
+.hero__text { min-width: 0; }
+@media (max-width: 640px) { .hero { flex-direction: column-reverse; align-items: flex-start; gap: 12px; } .hero__logo { width: 88px; } }
+
+/* no tint behind the hero: the page background shows through */
+.hero::before{content:none !important}
+.hero__eyebrow { font-family:var(--font-mono); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:2.5px; color:var(--accent); margin-bottom:6px; }
+.hero__title { font-family:var(--font-display); font-size:clamp(28px,4vw,40px); font-weight:400; line-height:1.05; letter-spacing:-.5px; color:var(--text-bright); margin-bottom:2px; }
+.hero__sub { font-family:var(--font-display); font-style:italic; font-size:15px; color:var(--text-dim); margin-bottom:0; }
+
+.section { margin-bottom:32px; }
+.section-label { font-family:var(--font-mono); font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:2.5px; color:var(--accent); display:flex; align-items:center; gap:10px; margin-bottom:6px; }
+.section-label::before { content:''; width:9px; height:9px; border-radius:50%; background:currentColor; flex-shrink:0; }
+.section-title { font-family:var(--font-display); font-size:22px; font-weight:400; color:var(--text-bright); margin-bottom:4px; letter-spacing:-.3px; }
+.section-intro { font-size:13px; color:var(--text-dim); max-width:820px; margin-bottom:14px; }
+
+.kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; }
+.kpi { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px 18px; animation:fadeScale .4s ease-out both; animation-delay:calc(var(--i,0)*.07s); }
+.kpi--hero { background:linear-gradient(135deg,var(--surface) 92%,var(--accent-dim)); border-color:rgba(194,65,12,.25); }
+.kpi__value { font-size:34px; font-weight:700; letter-spacing:-1px; line-height:1.1; font-variant-numeric:tabular-nums; color:var(--text-bright); }
+.kpi__value small { font-size: 18px; font-weight: 500; margin-left: 5px; }
+.kpi__label { font-family:var(--font-mono); font-size:9.5px; font-weight:600; text-transform:uppercase; letter-spacing:1.5px; color:var(--text-dim); margin-top:7px; }
+.kpi__delta { font-family:var(--font-mono); font-size:11px; margin-top:4px; color:var(--text-dim); }
+.kpi__delta--good { color:var(--sage); }
+
+.gap-panel { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.gap-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px; }
+.gap-card h4 { font-family:var(--font-mono); font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:1.5px; color:var(--text-dim); margin-bottom:14px; }
+.chart-row { display:flex; align-items:center; gap:8px; margin-bottom:6px; }
+.chart-label { font-size:12px; color:var(--text); width:110px; flex-shrink:0; }
+.chart-bar { flex:1; height:22px; background:var(--surface-warm); border-radius:4px; position:relative; overflow:hidden; }
+.chart-bar-fill { height:100%; border-radius:4px; animation:growBar .8s ease-out both; }
+.chart-val { font-family:var(--font-mono); font-size:11px; color:var(--text-bright); width:52px; text-align:right; flex-shrink:0; }
+.chart-val.dim { color:var(--text-dim); }
+.chart-marker { position:absolute; top:0; bottom:0; width:2px; background:var(--text-bright); opacity:.4; }
+
+.table-wrap { background:var(--surface); border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+.table-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+.data-table { width:100%; border-collapse:collapse; font-size:13px; line-height:1.5; }
+.data-table th { background:var(--surface-warm); font-family:var(--font-mono); font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:1.2px; color:var(--text-dim); text-align:left; padding:12px 14px; border-bottom:2px solid var(--border-bright); white-space:nowrap; }
+.data-table th.num { text-align:center; }
+.data-table th:last-child { text-align:left; }
+.data-table td { padding:12px 14px; border-bottom:1px solid var(--border); vertical-align:middle; color:var(--text); }
+.data-table td.num { text-align:center; font-family:var(--font-mono); font-size:12px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.data-table .dist-name { font-weight:600; color:var(--text-bright); white-space:nowrap; }
+.data-table .dist-name a { color:inherit; text-decoration:none; }
+.data-table .dist-name a:hover { color:var(--accent); text-decoration:underline; }
+.data-table .sector { font-size:12px; color:var(--text-dim); min-width:140px; }
+.data-table tbody tr:last-child td { border-bottom:none; }
+.data-table tbody tr { transition:background .15s ease; }
+.data-table tbody tr:hover { background:var(--accent-dim); }
+.pci-val { font-weight:700; color:var(--text-bright); }
+.mini-bar { width:70px; height:4px; background:var(--surface-warm); border-radius:2px; margin-top:4px; margin-left:auto; margin-right:auto; overflow:hidden; }
+.mini-bar-fill { height:100%; border-radius:2px; }
+
+.placeholder { background:var(--surface-warm); border:1px dashed var(--border-bright); border-radius:12px; padding:32px 24px; text-align:center; }
+.placeholder__label { font-family:var(--font-mono); font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:2px; color:var(--text-dim); margin-bottom:8px; }
+.placeholder__text { font-family:var(--font-display); font-style:italic; font-size:16px; color:var(--text-dim); max-width:500px; margin:0 auto; }
+
+.dc-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:14px; }
+.ve-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px 18px; position:relative; min-width:0; transition:transform .2s ease, box-shadow .2s ease; animation:fadeUp .45s ease-out both; animation-delay:calc(var(--i,0)*.06s); }
+.ve-card:hover { transform:translateY(-2px); box-shadow:0 4px 12px rgba(0,0,0,.08); }
+.ve-card a { color:inherit; text-decoration:none; display:block; }
+.dc-header { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px; }
+.dc-header__link { width:16px; height:16px; opacity:0.35; flex-shrink:0; }
+.dc-header h3 { font-family:var(--font-display); font-size:24px; font-weight:400; color:var(--text-bright); }
+.dc-sector { font-family:var(--font-mono); font-size:10.5px; font-weight:600; text-transform:uppercase; letter-spacing:1.5px; color:var(--accent); margin-bottom:10px; }
+.dc-metrics { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+.dc-metrics span { font-family:var(--font-mono); font-size:10.5px; padding:3px 8px; border-radius:4px; background:var(--surface-warm); color:var(--text); white-space:nowrap; }
+.dc-note { font-size:12.5px; color:var(--text-dim); line-height:1.6; }
+
+.footer { position:relative;  margin-top:32px; padding-top:24px; font-family:var(--font-mono); font-size:10.5px; color:var(--text-dim); line-height:1.8; }
+.footer::before { content:''; position:absolute; top:0; left:-24px; right:-24px; height:2px; border-top:2px solid #E88B1A; border-bottom:2px solid #1F7A33; background:rgba(0,0,0,0.12); }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeScale { from{opacity:0;transform:scale(.93)} to{opacity:1;transform:scale(1)} }
+@keyframes growBar { from{width:0} }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; } }
+@media (max-width:640px) { .page{padding:0 12px 40px} .dc-grid{grid-template-columns:1fr} .gap-panel{grid-template-columns:1fr} }
+@media (max-width:780px) { .gap-panel{grid-template-columns:1fr} }
+html,body{overflow-x:hidden}
+/* ---- Karnataka state colours ---- */
+.hero { border-bottom: none; }
+.hero::after { content:''; position:absolute; left:-24px; right:-24px; bottom:0; height:2px; border-top:4px solid #E88B1A; border-bottom:4px solid #1F7A33; background:rgba(0,0,0,0.12); }
+/* ---- doorway row: map, districts, cities (standard across region pages) ---- */
+  .ihome{margin:26px 0 32px;display:grid;
+    grid-template-columns:calc((100% - 56px) / 5 * 2 + 14px) minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch;
+    grid-auto-rows:minmax(0,430px)}
+  .panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;
+    display:flex;flex-direction:column;height:100%}
+  .panel__head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+    padding:12px 16px;border-bottom:1px solid var(--border)}
+  .panel__title{font-family:var(--font-mono);font-size:12.5px;letter-spacing:.8px;
+    text-transform:uppercase;color:#8a3d1c;font-weight:700}
+  .panel__body{flex:1 1 auto;min-height:0;overflow-y:auto;position:relative}
+  .panel--map .panel__body{overflow:hidden}
+  .rows .row{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:0 6px 0 16px;border-bottom:1px solid var(--border)}
+  .rows .row:hover{background:var(--surface-warm)}
+  .rows .row .nm{flex:1;padding:9px 0;font-size:13.5px;color:var(--text)}
+  .row .open{flex:none;display:inline-flex;align-items:center;justify-content:center;
+    width:26px;height:26px;border-radius:6px;opacity:.8;transition:opacity .12s,background .12s}
+  .row .open:hover{opacity:1;background:#e9e2d6}
+  .row .open .ico{width:15px;height:15px;display:block;color:var(--text)}
+  .imap__svg{width:100%;height:100%;display:block}
+  .inset{position:absolute;right:20px;bottom:20px;width:96px;height:110px;
+    background:#fff;border:1px solid #cccccc;border-radius:8px;
+    box-shadow:0 3px 10px rgba(0,0,0,.14);padding:5px}
+  .inset__svg{width:100%;height:100%;display:block}
+  @media (max-width:900px){ .ihome{grid-template-columns:1fr;grid-auto-rows:auto} }
+
+.ihome--cards{grid-template-columns:minmax(0,3.4fr) minmax(0,6.6fr);grid-auto-rows:auto}
+  .dcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;align-content:start}
+  .dcard{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;
+    display:flex;flex-direction:column;gap:3px;text-decoration:none;color:inherit;
+    transition:border-color .12s,background .12s}
+  .dcard:hover{border-color:rgba(194,65,12,.35);background:var(--surface-warm)}
+  .dcard__top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .dcard__name{font-family:var(--font-display);font-size:19px;color:var(--text-bright);line-height:1.2}
+  .dcard__open{width:14px;height:14px;display:block;flex:none;color:#c2410c;opacity:.75}
+  .dcard__pci{font-size:23px;font-weight:700;letter-spacing:-.5px;color:var(--text-bright);margin-top:5px;white-space:nowrap}
+  .dcard__pci small{font-size:14px;font-weight:500;margin-left:4px}
+  .dcard__meta{font-family:var(--font-mono);font-size:10px;color:var(--text-dim);line-height:1.6;margin-top:2px}
+  .dcard__sector{font-size:11.5px;color:var(--text-dim);margin-top:auto;padding-top:8px;border-top:1px solid var(--border)}
+  .ucards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  @media (max-width:900px){ .ihome--cards{grid-template-columns:1fr} }
+
+  .kpi{background:var(--surface-warm);border-color:rgba(0,0,0,.12)}
+  .kpi--hero{background:var(--surface-warm)}
+  .section{border-top:1px solid rgba(0,0,0,.10);padding-top:26px;margin-top:38px;margin-bottom:38px}
+  .section:first-of-type{border-top:none;padding-top:0;margin-top:0}
+  .dcard__list{list-style:none;margin:6px 0 0;padding:0;font-size:12px;line-height:1.45;color:var(--text-dim)}
+  .dcard__list li{position:relative;padding-left:11px;margin-bottom:1px}
+  .dcard__list li::before{content:'';position:absolute;left:0;top:.55em;width:3px;height:3px;border-radius:50%;background:#c2410c;opacity:.55}
+
+  /* the closing sections carry the argument, so set them at reading size */
+  .gap-card{padding:24px 26px}
+  .gap-card h4{font-family:var(--font-display);font-size:23px;font-weight:400;text-transform:none;
+    letter-spacing:0;color:#0c0a09;line-height:1.2;margin-bottom:10px}
+  .gap-card .dc-note{font-size:14.5px;line-height:1.7;color:#2b2620}
+  .gap-card .dc-sector{font-size:11px;letter-spacing:1.6px;color:#8a3d1c}
+  .gap-card .dc-sector + div{font-family:var(--font-display)!important;font-size:34px!important;color:#0c0a09!important}
+  .gap-panel{gap:20px}
+
+  /* fund allocation: title and share on one line, no wasted height */
+  .fund-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:8px}
+  .fund-head h4{font-family:var(--font-display);font-size:21px;font-weight:400;color:#0c0a09;
+    line-height:1.2;text-transform:none;letter-spacing:0;margin:0}
+  .fund-pct{font-family:var(--font-display);font-size:27px;color:#8a3d1c;flex:none;line-height:1}
+  .dcard__figs{font-size:25px;font-weight:700;letter-spacing:-.5px;color:var(--text-bright);margin-top:5px;white-space:nowrap}
+  .dcard__figs small{font-size:15px;font-weight:500;margin-left:2px}
+  .dcard__figs .slash{font-weight:400;color:#a8a29e;margin:0 4px}
+  .dcard__list{font-size:13.5px}
+  .vc-meta{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+  .vc-tag{font-family:var(--font-mono);font-size:9.5px;letter-spacing:1.4px;text-transform:uppercase;
+    color:#8a3d1c;background:rgba(194,65,12,.09);padding:2px 7px;border-radius:3px}
+  .vc-meta .vc-districts{margin:0;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.6px;color:#a8551f}
+
+  /* ---- layout rules carried over from the Malnad page ---- */
+  .section{border-top:1px solid rgba(0,0,0,.10);padding-top:26px;margin-top:38px;margin-bottom:38px}
+  .section:first-of-type{border-top:none;padding-top:0;margin-top:0}
+  .section-label--lg{font-size:18px;letter-spacing:2px;margin-bottom:14px}
+  .kpi{background:var(--surface-warm);border-color:rgba(0,0,0,.12)}
+  .kpi--hero{background:var(--surface-warm)}
+  .gap-panel{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .dc-grid .ve-card .dc-note,.dc-grid--infra .dc-note{font-size:14.5px;line-height:1.65;color:#2b2620}
+  .dc-grid .ve-card h3,.gap-card h4,.fund-head h4{font-family:var(--font-display);font-size:23px;
+    font-weight:400 !important;font-style:normal;letter-spacing:0;text-transform:none;color:#0c0a09;
+    line-height:1.2;margin:0 0 10px;-webkit-font-smoothing:antialiased;font-synthesis:none}
+  .ihome--table{grid-template-columns:calc((100% - 56px) / 5 * 2 + 14px) minmax(0,1fr);gap:14px;grid-auto-rows:auto}
+  .panel__body--table{padding:0;overflow-x:auto;background:var(--surface-warm)}
+  .panel__body--table .data-table{font-size:12.5px}
+  .panel__body--table .data-table td{background:var(--surface)}
+  .panel__body--table .data-table th{font-family:var(--font-mono);font-size:12.5px;letter-spacing:.8px;
+    color:#8a3d1c;font-weight:700;padding-top:13px;padding-bottom:12px;text-align:center}
+  .panel__body--table .data-table th:first-child{text-align:left;padding-left:18px}
+  .panel__body--table .data-table td:first-child{padding-left:18px}
+  .panel__body--table .data-table th:last-child,.panel__body--table .data-table td:last-child{padding-right:18px}
+  .data-table th:first-child,.data-table td:first-child{width:20.5%;max-width:20.5%}
+  .data-table td:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .data-table tr.row-avg td{background:var(--surface);border-top:1px solid rgba(0,0,0,.16);
+    border-bottom:1px solid rgba(0,0,0,.16);font-weight:600;color:var(--text-dim)}
+  .data-table tr.row-avg .row-avg__label{color:var(--accent)}
+  .hero__brandline{font-size:13px;color:var(--text-dim);margin-top:10px;max-width:62ch;line-height:1.6}
+  .sys-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .sys-grid--four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sys-card{background:rgba(31,122,51,.055);border-color:rgba(31,122,51,.28)}
+  .nature-strip{display:grid;grid-template-columns:repeat(4,max-content);justify-content:space-between;
+    gap:0 28px;padding:16px 22px;border:1px solid rgba(31,122,51,.28);border-radius:6px;
+    background:rgba(31,122,51,.055)}
+  .nature-item{display:flex;flex-direction:column;gap:3px}
+  .nature-k{font-family:var(--font-mono);font-size:13px;letter-spacing:1.4px;text-transform:uppercase;
+    color:#1F7A33;font-weight:700}
+  .nature-v{font-family:var(--font-body);font-size:13.5px;color:#2b2620;line-height:1.4}
+  @media (max-width:760px){.nature-strip{grid-template-columns:repeat(2,max-content);gap:14px 28px}}
+  .city-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .city-card{display:block;text-decoration:none;color:inherit;position:relative;padding-right:64px}
+  .city-card__mark{position:absolute;top:18px;right:18px;height:44px;width:auto;opacity:.95}
+  .city-card h3{display:flex;align-items:center;gap:7px}
+  .city-card__link{width:13px;height:13px;opacity:.55}
+  .city-card p{font-size:14.5px;line-height:1.65;color:#2b2620}
+  .city-card[data-city="mangaluru"]{background:#E7E9DC;border-color:#B9C2A2}
+  .city-card[data-city="udupi"]{background:#F2E2D6;border-color:#D9AE92}
+  .city-card[data-city="karwar"]{background:#E1E6EA;border-color:#A8B6C2}
+  .city-card[data-city="kundapura"]{background:#EFE6D8;border-color:#CDBCA2}
+  .city-card[data-city="chikmagalur"]{background:#E7E9DC;border-color:#B9C2A2}
+  .city-card[data-city="shivamogga"]{background:#E1E6EA;border-color:#A8B6C2}
+  .city-card[data-city="hassan"]{background:#EDE4D6;border-color:#C9B79B}
+  .city-card[data-city="madikeri"]{background:#F2E2D6;border-color:#D9AE92}
+  .city-card .dc-sector{color:#7a3b1d}
+  .city-card:hover{transform:translateY(-2px)}
+  @media (max-width:760px){.city-grid{grid-template-columns:1fr}}
+  .city-grid--three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  /* districts as cards when the map is much taller than the table */
+  .panel--table.is-cards thead{display:none}
+  .panel--table.is-cards .panel__body{padding:12px}
+  .panel--table.is-cards tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .panel--table.is-cards tbody tr{display:block;border:1px solid var(--border);border-radius:10px;
+    background:var(--surface);padding:10px 12px}
+  .panel--table.is-cards tbody tr.t-state{grid-column:1/-1;background:var(--surface-warm)}
+  .panel--table.is-cards tbody td{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    border:none;padding:2px 0;font-size:12.5px}
+  .panel--table.is-cards tbody td.t-name{display:block;font-size:14.5px;font-weight:600;color:var(--text-bright);
+    padding:0 0 6px;margin:0 0 4px;border-bottom:1px solid var(--border)}
+  .panel--table.is-cards tbody td[data-label]::before{content:attr(data-label);font-family:var(--font-mono);
+    font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim)}
+  .ihome--table .panel__body{overflow:visible}
+  .panel--table.is-cards tbody td.t-name{white-space:normal;overflow:visible;text-overflow:clip;
+    width:auto;max-width:none;border-bottom:1px solid var(--border);margin:0 0 6px;padding:0 0 6px}
+  .panel--table.is-cards tbody tr.t-state{display:flex;flex-wrap:wrap;align-items:baseline;gap:16px}
+  .panel--table.is-cards tbody tr.t-state td{display:inline-flex;gap:6px;border:none;padding:0}
+  .panel--table.is-cards tbody tr.t-state td.t-name{display:inline-block;border:none;margin:0;padding:0;
+    font-size:13px;white-space:nowrap}
+  .panel--table.is-cards tbody td.dist-name{white-space:normal;overflow:visible;text-overflow:clip;
+    width:auto;max-width:none;display:block;font-size:14.5px;font-weight:600;color:var(--text-bright);
+    border-bottom:1px solid var(--border);margin:0 0 6px;padding:0 0 6px}
+  .panel--table.is-cards tbody td.dist-name a{white-space:normal}
+  .panel--table.is-cards tbody .mini-bar{display:none}
+  .panel--table.is-cards tbody td.num{text-align:right;font-family:var(--font-body);font-size:12.5px}
+  .panel--table.is-cards tbody tr.t-state td.dist-name{display:inline-block;border:none;margin:0;padding:0;
+    font-size:13px;white-space:nowrap}
+  .panel--table.is-cards tbody tr.row-avg{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;
+    gap:16px;background:var(--surface-warm);border-color:var(--border)}
+  .panel--table.is-cards tbody tr.row-avg td{display:inline-flex;gap:6px;border:none;padding:0}
+  .panel--table.is-cards tbody tr.row-avg td.dist-name{display:inline-block;border:none;margin:0;padding:0;
+    font-size:13px;white-space:nowrap}
+  /* align the map and the cards: stretch the cards up to a third, otherwise shrink the map */
+  .ihome--table{--h:auto;align-items:stretch}
+  .ihome--table .panel{height:var(--h)}
+  .panel--map .panel__body{display:flex;align-items:center;justify-content:center;padding:8px}
+  .panel--map .imap__svg{height:100%;width:auto;max-width:100%}
+  .panel--table.is-cards tbody tr.row-avg,
+  .panel--table.is-cards tbody tr.t-state{padding:14px 18px;gap:26px}
+  .panel--table.is-cards tbody tr.row-avg td,
+  .panel--table.is-cards tbody tr.t-state td{padding:0 4px}
+  .panel--table.is-cards tbody tr.row-avg,
+  .panel--table.is-cards tbody tr.t-state{align-self:start}
+  .panel--table.is-cards tbody tr.row-avg td,
+  .panel--table.is-cards tbody tr.t-state td{background:none;box-shadow:none;border:none}
+  /* the map card matches the cards beside it exactly, and fills its own frame */
+  .panel--map .panel__body{background:#f7f3ec}
+  .panel--map .imap__svg{height:100%;width:100%;max-height:100%;max-width:none;
+    preserveAspectRatio:xMidYMid meet}
+  .panel--table.is-cards tbody td[data-label="HDI"],
+  .panel--table.is-cards tbody td[data-label="PCI"],
+  .panel--table.is-cards tbody td[data-label="GDDP"],
+  .panel--table.is-cards tbody td[data-label="Pop"]{justify-content:space-between}
+  .panel--table.is-cards tbody td{background:transparent}
+  .panel--table.is-cards tbody tr{background:var(--surface)}
+  .panel--table.is-cards tbody tr.row-avg,
+  .panel--table.is-cards tbody tr.t-state{display:flex;align-items:center;line-height:1.25}
+  .panel--table.is-cards tbody tr.row-avg td,
+  .panel--table.is-cards tbody tr.t-state td{align-items:center;line-height:1.25}
+  /* the state average sits in its own card, one line, centred vertically */
+  .panel--table.is-cards tbody tr.row-avg,
+  .panel--table.is-cards tbody tr.t-state{
+    grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;
+    gap:24px;background:#ffffff;border:1px solid var(--border);border-radius:10px;
+    padding:14px 14px;line-height:1.2;min-height:58px}
+  .panel--table.is-cards tbody tr.row-avg td,
+  .panel--table.is-cards tbody tr.t-state td{
+    display:inline-flex;align-items:center;gap:6px;border:none;padding:0;background:none;
+    box-shadow:none;font-size:12.5px;line-height:1.2}
+  .panel--table.is-cards tbody tr.row-avg td.dist-name,
+  .panel--table.is-cards tbody tr.t-state td.dist-name,
+  .panel--table.is-cards tbody tr.row-avg td.t-name,
+  .panel--table.is-cards tbody tr.t-state td.t-name{
+    display:inline-block;border:none;margin:0;padding:0;font-size:14px;font-weight:600;
+    color:var(--text-bright);white-space:nowrap}
+  .panel--table.is-cards tbody tr.row-avg{background:#ffffff !important}
+  .panel--table.is-cards tbody tr.t-state{background:#ffffff !important}
+  /* paint the average card with a pseudo-element: row backgrounds do not paint reliably here */
+  .panel--table.is-cards tbody tr.row-avg,
+  .panel--table.is-cards tbody tr.t-state{position:relative;background:none !important;border:none !important;
+    padding:10px 14px 18px;min-height:58px;display:flex;flex-wrap:wrap;align-items:center;gap:24px}
+  .panel--table.is-cards tbody tr.row-avg::before,
+  .panel--table.is-cards tbody tr.t-state::before{
+    content:'';position:absolute;inset:0;background:#ffffff;border:1px solid var(--border);
+    border-radius:10px;box-shadow:none;z-index:0}
+  .panel--table.is-cards tbody tr.row-avg > td,
+  .panel--table.is-cards tbody tr.t-state > td{position:relative;z-index:1}
+  .panel--table.is-cards tbody td:last-child,
+  .panel--table.is-cards tbody td:first-child{padding-right:0;padding-left:0}
+
+/* hero text: one set of settings across the suite, from the Bengaluru South index */
+.hero .eyebrow,.hero .hero__eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.hero h1,.hero .hero__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.hero .hero__sub,.hero .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+.header .header__eyebrow,.header .eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.header h1,.header .header__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.header .header__sub,.header .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+
+/* the hero title in terracotta */
+.hero h1,.hero .hero__title,.header h1,.header .header__title{color:var(--accent,#b05529) !important}
+
+/* the first block under the hero starts 30px below it */
+.hero,.header{margin-bottom:30px !important}
+.hero + .grid,.header + .grid,.hero + .toprow,.header + .toprow,.hero + .toprow3,.header + .toprow3,.hero + .kpi-grid,.header + .kpi-grid,.hero + .camp-grid,.header + .camp-grid,.hero + .section,.header + .section,.hero + .tabbar,.header + .tabbar,.hero + .exportbar,.header + .exportbar,.hero + .panel,.header + .panel,.hero + .tablewrap,.header + .tablewrap,.hero + .wrap,.header + .wrap,.hero + .companions,.header + .companions,.hero + .reviewbar,.header + .reviewbar,.hero + .toolbar,.header + .toolbar,.hero + .ihome,.header + .ihome,.hero + .facts,.header + .facts,.hero + .cards,.header + .cards,.hero + .legend,.header + .legend,.hero + .note,.header + .note{padding-top:0 !important;margin-top:0 !important}
+
+/* logo heights: 104px for the two marks, 80px for Re Gen */
+.hero__logo,.header__logo{height:104px !important}
+
+/* the Re Gen mark sits a little smaller, bottom-aligned */
+.hero,.header{min-height:147px !important}
+.hero__logo,.header__logo{height:80px !important}
+
+/* no rule between sections: the headings carry the separation */
+.section{border-top:none !important;padding-top:0 !important;margin-top:34px !important;margin-bottom:34px !important}
+</style>
+</head>
+<style>
+.dlist{margin:0}
+.drow{display:grid;grid-template-columns:1.15fr .55fr 3fr 16px;gap:14px;align-items:baseline;
+ padding:9px 2px;border-bottom:1px solid rgba(0,0,0,0.08);text-decoration:none;color:inherit;font-size:14.5px}
+.dnote{font-size:13px;line-height:1.45;color:#57534e}
+.drow:hover{background:rgba(0,0,0,0.025)}
+.drow .dn{font-weight:600}
+.drow .dr{font-family:var(--font-mono,monospace);font-size:10px;letter-spacing:.06em;
+ text-transform:uppercase;color:#a8a29e}
+.drow .dv{font-family:var(--font-mono,monospace);font-size:12px;color:#44403c;text-align:right}
+.drow .darrow{color:#a8a29e;text-align:right}
+.dhead{border-bottom:1px solid rgba(0,0,0,0.18);padding-bottom:6px;font-family:var(--font-mono,monospace);
+ font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:#78716c}
+.dhead:hover{background:none}
+/* the mark's artwork sits inside a 64x46 frame with ~9 units of air on its right;
+   pull the element right by that much so the cloud's edge meets the page edge */
+.hero__logo{margin-right:-37.6px;top:2px}
+.bandrule{box-sizing:content-box;height:2px;border-top:4px solid #E88B1A;
+ border-bottom:4px solid #1F7A33;background:rgba(0,0,0,0.12);margin:36px -24px 44px}
+@media (max-width:640px){.bandrule{margin-left:-12px;margin-right:-12px}}
+</style><body>
+<div class="page">
+
+<header class="hero">
+  <div class="hero__text">
+    <div class="hero__eyebrow">Meghalaya &middot; Statewide platform</div>
+    <h1 class="hero__title">MeghalAI</h1>
+    <p class="hero__sub">Economy, ecology and human development, on one instrument</p>
+  </div>
+  <img class="hero__logo" src="logos/meghalai-mark.svg" alt="MeghalAI">
+</header>
+
+<section class="section">
+  <div class="section-label section-label--lg">The state in numbers</div>
+  <div class="kpi-grid"><div class="kpi kpi--hero" style="--i:0"><div class="kpi__value">34.6<small> L</small></div><div class="kpi__label">Population</div><div class="kpi__delta kpi__delta--good">2026 projection &middot; 29.7 L in 2011</div></div><div class="kpi" style="--i:1"><div class="kpi__value">12<small> </small></div><div class="kpi__label">Districts</div><div class="kpi__delta kpi__delta--good">five Garo, five Khasi, two Jaintia</div></div><div class="kpi" style="--i:2"><div class="kpi__value">22,441<small> km&sup2;</small></div><div class="kpi__label">Area</div><div class="kpi__delta kpi__delta--good">three regions, one plateau</div></div><div class="kpi" style="--i:3"><div class="kpi__value">74.3<small> %</small></div><div class="kpi__label">Literacy (2011)</div><div class="kpi__delta">ranges 58% to 84% by district</div></div><div class="kpi" style="--i:4"><div class="kpi__value">989<small> </small></div><div class="kpi__label">Sex ratio</div><div class="kpi__delta kpi__delta--good">India 943 &middot; a state of women</div></div></div></section>
+
+<section class="section"><div class="section-label section-label--lg">I &middot; Economy</div><p style="max-width:70ch;margin:-4px 0 18px;font-size:15px;color:#44403c">The state&rsquo;s economy is small, young and concentrated in one city and one mineral belt. These four are wide enough to hold everything else &mdash; and each one can be measured.</p><div class="sys-grid sys-grid--four"><div class="ve-card sys-card" style="--i:0"><div class="dc-sector">The Guwahati edge</div><h3>Ri-Bhoi as the receiving side</h3><p>The only low ground beside a metropolis: 50 km from Guwahati, on the state&rsquo;s one four-lane road, industry already at Byrnihat. Hosur shows what follows from building estate, power and permits on your own side.</p><p style="margin-top:10px;padding-top:9px;border-top:1px solid rgba(0,0,0,0.09);font-family:var(--mono,monospace);font-size:11px;line-height:1.5;color:#78716c"><b style="letter-spacing:.06em;text-transform:uppercase;font-size:10px">Measure it by</b><br>industrial land with clear title &middot; power availability &middot; road time to Guwahati &middot; share of state output in Ri-Bhoi</p></div><div class="ve-card sys-card" style="--i:1"><div class="dc-sector">Farm to market</div><h3>Horticulture with a buyer</h3><p>Arecanut, pineapple, turmeric, ginger, cashew, Nokrek&rsquo;s wild citrus. The state grows more than it can grade, pack or move; value is lost between field and buyer, not at the farm.</p><p style="margin-top:10px;padding-top:9px;border-top:1px solid rgba(0,0,0,0.09);font-family:var(--mono,monospace);font-size:11px;line-height:1.5;color:#78716c"><b style="letter-spacing:.06em;text-transform:uppercase;font-size:10px">Measure it by</b><br>share sold graded or processed &middot; cold-chain and pack-house capacity &middot; farm-gate to market spread</p></div><div class="ve-card sys-card" style="--i:2"><div class="dc-sector">After coal</div><h3>The mineral transition</h3><p>Rat-hole coal was banned in 2014 and did not stop; limestone and cement carried the formal economy since. Both are finite, contested, and without a successor. The state&rsquo;s central economic question.</p><p style="margin-top:10px;padding-top:9px;border-top:1px solid rgba(0,0,0,0.09);font-family:var(--mono,monospace);font-size:11px;line-height:1.5;color:#78716c"><b style="letter-spacing:.06em;text-transform:uppercase;font-size:10px">Measure it by</b><br>formal jobs in mining and cement &middot; alternative employment created &middot; reclamation of worked-out land</p></div><div class="ve-card sys-card" style="--i:3"><div class="dc-sector">The Shillong economy</div><h3>Services that export</h3><p>Education, health, hospitality and administration concentrate in East Khasi Hills: a third of the state&rsquo;s output on a tenth of its area. Can that base sell to Assam and Bengal, not just itself?</p><p style="margin-top:10px;padding-top:9px;border-top:1px solid rgba(0,0,0,0.09);font-family:var(--mono,monospace);font-size:11px;line-height:1.5;color:#78716c"><b style="letter-spacing:.06em;text-transform:uppercase;font-size:10px">Measure it by</b><br>students and patients from outside the state &middot; service-sector share of output &middot; visitor nights outside monsoon</p></div></div></section>
+
+<section class="section"><div class="section-label section-label--lg">II &middot; Ecology</div><p style="max-width:70ch;margin:-4px 0 18px;font-size:15px;color:#44403c">Meghalaya is one ecoregion &mdash; the Meghalaya subtropical forests &mdash; inside the Indo-Burma hotspot, and one of the wettest places on earth. Its ecology is not scenery; it is the water supply, the soil and the economy.</p><div class="sys-grid"><div class="ve-card sys-card" style="--i:0"><div class="dc-sector">Water</div><h3>The wettest place with a dry-season queue</h3><p>Sohra and Mawsynram take 9,000&ndash;11,000 mm; Shillong runs short every spring. The rain leaves in hours, and the karst that stores the rest is the rock the cement belt quarries. Springs are the water system.</p><p style="margin-top:10px;padding-top:9px;border-top:1px solid rgba(0,0,0,0.09);font-family:var(--mono,monospace);font-size:11px;line-height:1.5;color:#78716c"><b style="letter-spacing:.06em;text-transform:uppercase;font-size:10px">Measure it by</b><br>spring discharge by season &middot; households with year-round supply &middot; karst recharge area under protection</p></div><div class="ve-card sys-card" style="--i:1"><div class="dc-sector">Forests and biodiversity</div><h3>Community forest, not reserve forest</h3><p>Nokrek&rsquo;s biosphere, the law kyntang sacred groves and the largest surviving forest blocks are held by communities, not the Forest Department. Conservation here is a tenure question before a policing one.</p><p style="margin-top:10px;padding-top:9px;border-top:1px solid rgba(0,0,0,0.09);font-family:var(--mono,monospace);font-size:11px;line-height:1.5;color:#78716c"><b style="letter-spacing:.06em;text-transform:uppercase;font-size:10px">Measure it by</b><br>forest cover and its trend &middot; area under community and sacred-grove protection &middot; fires and encroachment</p></div><div class="ve-card sys-card" style="--i:2"><div class="dc-sector">Land and extraction</div><h3>The escarpment pays for the plateau</h3><p>Coal, limestone and quarrying sit on the steep southern face &mdash; where the landslides, silt and lost topsoil are. Every tonne leaves a slope less able to hold the next monsoon.</p><p style="margin-top:10px;padding-top:9px;border-top:1px solid rgba(0,0,0,0.09);font-family:var(--mono,monospace);font-size:11px;line-height:1.5;color:#78716c"><b style="letter-spacing:.06em;text-transform:uppercase;font-size:10px">Measure it by</b><br>quarries and mines by status &middot; landslide events and road closures &middot; sediment load in the Kopili and Simsang</p></div></div></section>
+
+<section class="section"><div class="section-label section-label--lg">III &middot; Equity and Human Development</div><p style="max-width:70ch;margin:-4px 0 18px;font-size:15px;color:#44403c">Education, health and livelihoods. The state&rsquo;s averages hide the spread &mdash; literacy runs from 58% in East Jaintia Hills to 84% in East Khasi Hills, and per capita income from &#8377;0.8 L in South Garo Hills to &#8377;2.8 L in East Jaintia.</p><div class="sys-grid"><div class="ve-card sys-card" style="--i:0"><div class="dc-sector">Education</div><h3>Learning, not enrolment</h3><p>Enrolment is near universal; learning is not. Literacy is 74.3%, lowest in the Jaintia and Garo hills &mdash; the same districts where the first job is hardest to find.</p><p style="margin-top:10px;padding-top:9px;border-top:1px solid rgba(0,0,0,0.09);font-family:var(--mono,monospace);font-size:11px;line-height:1.5;color:#78716c"><b style="letter-spacing:.06em;text-transform:uppercase;font-size:10px">Measure it by</b><br>grade-level reading and arithmetic &middot; transition to higher secondary &middot; teachers in post in remote schools</p></div><div class="ve-card sys-card" style="--i:1"><div class="dc-sector">Health</div><h3>Distance is the disease</h3><p>Hill terrain, monsoon roads and scattered habitations make access the constraint, not facility count. The burden is shifting to non-communicable disease and substance use among the young &mdash; where VENDA comes in.</p><p style="margin-top:10px;padding-top:9px;border-top:1px solid rgba(0,0,0,0.09);font-family:var(--mono,monospace);font-size:11px;line-height:1.5;color:#78716c"><b style="letter-spacing:.06em;text-transform:uppercase;font-size:10px">Measure it by</b><br>time to a functioning facility &middot; maternal and child outcomes &middot; substance-use prevalence among 15&ndash;24</p></div><div class="ve-card sys-card" style="--i:2"><div class="dc-sector">Livelihoods</div><h3>The first job</h3><p>Fund the first six months of work from the education budget, hire without interview, place locally, pay the young person not the employer. Where the formal sector is thin, local placement is the point.</p><p style="margin-top:10px;padding-top:9px;border-top:1px solid rgba(0,0,0,0.09);font-family:var(--mono,monospace);font-size:11px;line-height:1.5;color:#78716c"><b style="letter-spacing:.06em;text-transform:uppercase;font-size:10px">Measure it by</b><br>young people placed and retained at 6 months &middot; share placed within their own block &middot; income change for women</p></div></div></section>
+
+<section class="section"><div class="section-label section-label--lg">Regions</div><div class="city-grid city-grid--three"><a class="ve-card city-card" href="meghalaya/regions/garo-hills.html" style="--i:0"><div class="dc-sector">Five districts</div><h3>Garo Hills<img class="city-card__link" src="external-link.png" alt=""></h3><p>The western block: the Tura and Arbela ranges, the state&rsquo;s driest corner, and the coal and limestone country.</p><p style="margin-top:10px;padding-top:9px;border-top:1px solid rgba(0,0,0,0.09);font-family:var(--font-mono,monospace);font-size:11px;color:#78716c">Population 12.9 L &middot; 8,177 km&sup2; &middot; literacy 70%</p></a><a class="ve-card city-card" href="meghalaya/regions/khasi-hills.html" style="--i:1"><div class="dc-sector">Five districts</div><h3>Khasi Hills<img class="city-card__link" src="external-link.png" alt=""></h3><p>The plateau and its southern escarpment &mdash; Shillong, Sohra and Mawsynram, and the wettest slope in India.</p><p style="margin-top:10px;padding-top:9px;border-top:1px solid rgba(0,0,0,0.09);font-family:var(--font-mono,monospace);font-size:11px;color:#78716c">Population 17.1 L &middot; 10,438 km&sup2; &middot; literacy 81%</p></a><a class="ve-card city-card" href="meghalaya/regions/jaintia-hills.html" style="--i:2"><div class="dc-sector">Two districts</div><h3>Jaintia Hills<img class="city-card__link" src="external-link.png" alt=""></h3><p>The eastern plateau above the Kopili: coal, cement and karst, and the lowest literacy in the state.</p><p style="margin-top:10px;padding-top:9px;border-top:1px solid rgba(0,0,0,0.09);font-family:var(--font-mono,monospace);font-size:11px;color:#78716c">Population 4.6 L &middot; 3,828 km&sup2; &middot; literacy 61%</p></a></div></section>
+
+<section class="section"><div class="section-label section-label--lg">Districts</div><div class="dlist"><div class="drow dhead"><span>District</span><span class="dv">Per capita</span><span>Where the opening is</span><span></span></div><a class="drow" href="meghalaya/west-garo-hills.html"><span class="dn">West Garo Hills</span><span class="dv">&#8377;1.0 L</span><span class="dnote">Tura, the Nokrek biosphere and the citrus gene pool &mdash; the Garo Hills&rsquo; market town and gateway.</span><span class="darrow">&rarr;</span></a><a class="drow" href="meghalaya/east-garo-hills.html"><span class="dn">East Garo Hills</span><span class="dv">&#8377;1.7 L</span><span class="dnote">The Simsang belt, with coal and limestone under the hills &mdash; the strongest per-capita figure in the Garo group.</span><span class="darrow">&rarr;</span></a><a class="drow" href="meghalaya/south-garo-hills.html"><span class="dn">South Garo Hills</span><span class="dv">&#8377;0.8 L</span><span class="dnote">Balpakram and the state&rsquo;s largest forest blocks &mdash; a conservation economy with no market yet.</span><span class="darrow">&rarr;</span></a><a class="drow" href="meghalaya/south-west-garo-hills.html"><span class="dn">South West Garo Hills</span><span class="dv">&#8377;1.2 L</span><span class="dnote">Ampati and the western plains: rice, the most densely settled ground in the region, and the Bangladesh edge.</span><span class="darrow">&rarr;</span></a><a class="drow" href="meghalaya/north-garo-hills.html"><span class="dn">North Garo Hills</span><span class="dv">&#8377;1.4 L</span><span class="dnote">Resubelpara and the northern slope &mdash; the shortest run from the hills to the Brahmaputra markets.</span><span class="darrow">&rarr;</span></a><a class="drow" href="meghalaya/east-khasi-hills.html"><span class="dn">East Khasi Hills</span><span class="dv">&#8377;1.9 L</span><span class="dnote">Shillong: education, health and administration, plus Sohra and Mawsynram on the escarpment.</span><span class="darrow">&rarr;</span></a><a class="drow" href="meghalaya/west-khasi-hills.html"><span class="dn">West Khasi Hills</span><span class="dv">&#8377;1.5 L</span><span class="dnote">Nongstoin &mdash; the largest district by area, mostly forest and land, with the thinnest population.</span><span class="darrow">&rarr;</span></a><a class="drow" href="meghalaya/south-west-khasi-hills.html"><span class="dn">South West Khasi Hills</span><span class="dv">&#8377;1.2 L</span><span class="dnote">Mawkyrwat on the southern face: horticulture, springs, and the escarpment falling to Bangladesh.</span><span class="darrow">&rarr;</span></a><a class="drow" href="meghalaya/eastern-west-khasi-hills.html"><span class="dn">Eastern West Khasi Hills</span><span class="dv">&#8377;1.6 L</span><span class="dnote">Mairang, carved out in 2021 &mdash; the plateau&rsquo;s west, with potato and temperate crops.</span><span class="darrow">&rarr;</span></a><a class="drow" href="meghalaya/ri-bhoi.html"><span class="dn">Ri-Bhoi</span><span class="dv">&#8377;1.8 L</span><span class="dnote">Nongpoh and the Guwahati edge: industry at Byrnihat, pineapple, and the Umiam.</span><span class="darrow">&rarr;</span></a><a class="drow" href="meghalaya/west-jaintia-hills.html"><span class="dn">West Jaintia Hills</span><span class="dv">&#8377;1.8 L</span><span class="dnote">Jowai, the eastern plateau&rsquo;s market town, with cement and coal around it.</span><span class="darrow">&rarr;</span></a><a class="drow" href="meghalaya/east-jaintia-hills.html"><span class="dn">East Jaintia Hills</span><span class="dv">&#8377;2.8 L</span><span class="dnote">Khliehriat: the cement and coal belt on the Assam corridor, and India&rsquo;s longest cave.</span><span class="darrow">&rarr;</span></a></div><p style="margin:10px 0 0;font-family:var(--font-mono,monospace);font-size:11px;color:#a8a29e">Per capita income is derived on the district pages and labelled derived there. The line beside each district is a reading of its geography and its existing economy, not a plan.</p></section>
+
+<section class="section"><div class="section-label section-label--lg">Cities</div><div class="city-grid city-grid--three"><a class="ve-card city-card" href="meghalaya/ulbs/east-khasi-hills/index.html" style="--i:0"><img class="city-card__mark" src="logos/city-latte.png" alt="City Latte"><div class="dc-sector">East Khasi Hills</div><h3>Shillong<img class="city-card__link" src="external-link.png" alt=""></h3><p>The state capital and the only city of any size: administration, education, health and the service economy that carries a third of Meghalaya&rsquo;s output.</p></a></div><p style="margin:10px 0 0;font-family:var(--font-mono,monospace);font-size:11px;color:#a8a29e">One city hub is built so far; the other eleven local bodies have a district folder and no city page yet.</p></section>
+
+<div class="bandrule" aria-hidden="true"></div>
+
+
+</div>
+</body>
+</html>

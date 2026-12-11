@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ri-Bhoi District &mdash; Development Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+  --bg: #faf9f7; --surface: #fff; --surface-warm: #f5f0ec;
+  --border: rgba(0,0,0,0.09); --border-bright: rgba(0,0,0,0.18);
+  --text: #1c1917; --text-dim: #78716c; --text-bright: #0c0a09;
+  --accent: #b05529; --accent-dim: rgba(194,65,12,0.09);
+  --sage: #65a30d; --sage-dim: rgba(101,163,13,0.1);
+  --amber: #d97706; --amber-dim: rgba(217,119,6,0.1);
+  --red: #dc2626; --red-dim: rgba(220,38,38,0.08);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: var(--font-body); background: var(--bg); color: var(--text);
+  line-height: 1.5; overflow-wrap: break-word;
+}
+
+/* ---- HEADER ---- */
+.header {
+  max-width: 1190px; margin: 0 auto; padding: 32px 24px 30px;
+  border-bottom: 1px solid rgba(0,0,0,0.16);
+  display: flex; align-items: center; justify-content: space-between; gap: 28px;
+}
+.header__logo { width: 130px; height: auto; margin: 0; mix-blend-mode: multiply; flex-shrink: 0; }
+.header__text { min-width: 0; }
+@media (max-width: 640px) { .header { flex-direction: column-reverse; align-items: flex-start; gap: 12px; } .header__logo { width: 88px; } }
+
+.header__eyebrow {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 2.5px; color: var(--accent);
+  margin-bottom: 8px;
+}
+.header__title {
+  font-family: var(--font-display); font-size: 38px; font-weight: 400;
+  line-height: 1.05; color: var(--text-bright); margin-bottom: 4px;
+}
+.header__sub {
+  font-family: var(--font-display); font-style: italic; font-size: 17px;
+  color: var(--text-dim);
+}
+
+/* ---- 8-CARD GRID ---- */
+.grid {
+  max-width: 1190px; margin: 0 auto; padding: 20px 24px 60px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
+
+/* Card spanning */
+.card--baseline { grid-column: 1 / -1; grid-row: 1; }
+.card--strengths { grid-column: 1 / 3; grid-row: 2; }
+.card--challenges { grid-column: 3 / 5; grid-row: 2; }
+.card--opportunities { grid-column: 5 / 7; grid-row: 2; }
+.card--goals { grid-column: 1 / 3; grid-row: 3; }
+.card--programs { grid-column: 3 / 5; grid-row: 3; }
+.card--industries { grid-column: 5 / 7; grid-row: 3; }
+.card--roles { grid-column: 1 / -1; grid-row: 4; }
+
+/* ---- CARD ---- */
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 0; overflow: hidden;
+  display: flex; flex-direction: column;
+  animation: fadeUp 0.4s ease-out both;
+  animation-delay: calc(var(--i, 0) * 0.08s);
+}
+.card__head {
+  padding: 14px 18px 10px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 8px;
+}
+.card__dot {
+  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+}
+.card__dot--sage { background: var(--sage); }
+.card__dot--red { background: var(--red); }
+.card__dot--accent { background: var(--accent); }
+.card__dot--amber { background: var(--amber); }
+.card__dot--neutral { background: var(--text-dim); }
+.card__title {
+  font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 2px; color: var(--text-bright);
+}
+.card__body {
+  padding: 14px 18px; flex: 1; overflow-y: auto;
+}
+.card--scroll .card__body { max-height: 380px; }
+
+/* ---- BASELINE ---- */
+.baseline-grid {
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px;
+}
+.baseline-item {
+  text-align: center; padding: 8px 4px;
+}
+.baseline-item__val {
+  font-size: 23px; font-weight: 700; color: var(--text-bright);
+  font-variant-numeric: tabular-nums; line-height: 1.1;
+}
+.baseline-item__val small { font-size: 14px; font-weight: 500; }
+.baseline-item__label {
+  font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim);
+  margin-top: 4px;
+}
+.baseline-item__year {
+  display: inline-block; font-family: var(--font-mono); font-size: 9px;
+  font-weight: 500; color: var(--accent); background: var(--accent-dim);
+  padding: 1px 5px; border-radius: 3px; margin-top: 3px;
+  letter-spacing: 0.3px;
+}
+.baseline-item__delta {
+  font-family: var(--font-mono); font-size: 10px; margin-top: 2px; color: var(--red);
+}
+.baseline-item__delta--good { color: var(--sage); }
+
+/* ---- LIST ITEMS ---- */
+.item {
+  padding: 8px 0; border-bottom: 1px solid var(--border);
+}
+.item:last-child { border-bottom: none; }
+.item__title {
+  font-size: 14px; font-weight: 600; color: var(--text-bright);
+  line-height: 1.3; margin-bottom: 2px;
+}
+.item__desc {
+  font-size: 13px; color: var(--text-dim); line-height: 1.45;
+}
+
+/* ---- GOALS ---- */
+.goal-row {
+  padding: 8px 0; border-bottom: 1px solid var(--border);
+}
+.goal-row:last-child { border-bottom: none; }
+.goal__headline {
+  font-family: var(--font-mono); font-size: 14px; font-weight: 700;
+  color: var(--red); line-height: 1.3;
+}
+.goal__headline .arrow { color: inherit; }
+.goal__headline .target { color: inherit; }
+.goal__desc { font-size: 13px; color: var(--text-dim); margin-top: 2px; line-height: 1.4; }
+
+/* ---- PROGRAMS ---- */
+.prog-row {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.prog-row:last-child { border-bottom: none; }
+.prog__name { font-size: 14px; font-weight: 600; color: var(--text-bright); line-height: 1.3; margin-bottom: 5px; }
+.prog__meta { display: flex; align-items: center; gap: 10px; }
+.prog__status {
+  font-family: var(--font-mono); font-size: 12px; color: var(--text-dim);
+  line-height: 1.35; white-space: normal;
+}
+.prog__bar {
+  width: 70px; height: 5px; background: var(--surface-warm);
+  border-radius: 3px; overflow: hidden; flex-shrink: 0;
+}
+.prog__bar-fill { height: 100%; border-radius: 3px; background: var(--accent); }
+.prog__bar-fill--high { background: var(--sage); }
+.prog__bar-fill--mid { background: var(--amber); }
+
+/* ---- INDUSTRIES ---- */
+.ind-row {
+  padding: 10px 0; border-bottom: 1px solid var(--border);
+}
+.ind-row:last-child { border-bottom: none; }
+.ind__top {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 4px;
+}
+.ind__name { font-size: 15px; font-weight: 700; color: var(--text-bright); }
+.ind__badge {
+  font-family: var(--font-mono); font-size: 9.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px; padding: 2px 7px;
+  border-radius: 4px;
+}
+.ind__badge--highest { background: var(--sage-dim); color: var(--sage); }
+.ind__badge--high { background: var(--accent-dim); color: var(--accent); }
+.ind__badge--med-high { background: var(--amber-dim); color: var(--amber); }
+.ind__stats { font-family: var(--font-mono); font-size: 12px; color: var(--text-dim); margin-bottom: 3px; }
+.ind__note { font-size: 12px; color: var(--text-dim); line-height: 1.4; }
+
+/* ---- ROLES ---- */
+.roles-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+}
+.role-item {
+  padding: 10px 12px; background: var(--surface-warm); border-radius: 8px;
+}
+.role__name {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.2px; color: var(--accent);
+  margin-bottom: 4px;
+}
+.role__action { font-size: 13px; color: var(--text); line-height: 1.4; }
+
+/* ---- FOOTER ---- */
+.footer { position:relative; 
+  max-width: 1190px; margin: 0 auto; padding: 28px 24px 40px;
+  font-family: var(--font-mono); font-size: 10px; color: var(--text-dim);
+  line-height: 1.7;
+}
+.footer::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; border-top:2px solid #E88B1A; border-bottom:2px solid #1F7A33; background:rgba(0,0,0,0.12); }
+
+/* ---- ANIMATION ---- */
+@keyframes fadeUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:.01ms !important; } }
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 1024px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .card--baseline { grid-column: 1 / -1; grid-row: auto; }
+  .card--strengths, .card--challenges, .card--opportunities,
+  .card--goals, .card--programs, .card--industries { grid-column: auto; grid-row: auto; }
+  .card--roles { grid-column: 1 / -1; grid-row: auto; }
+  .baseline-grid { grid-template-columns: repeat(3, 1fr); }
+  .roles-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+  .card--strengths, .card--challenges, .card--opportunities,
+  .card--goals, .card--programs, .card--industries,
+  .card--roles { grid-column: 1; grid-row: auto; }
+  .baseline-grid { grid-template-columns: 1fr 1fr; }
+  .roles-grid { grid-template-columns: 1fr; }
+}
+html,body{overflow-x:hidden}
+
+/* ---- review checklist (standalone) ---- */
+.progress-strip { display:flex; align-items:stretch; gap:14px; margin:18px 0 26px; }
+.progress-track { flex:1; height:8px; border-radius:4px; background:var(--surface-warm); overflow:hidden; }
+.progress-fill { height:100%; width:0%; background:var(--accent); border-radius:4px; transition:width .3s; }
+.progress-count { font-family:var(--font-mono); font-size:12px; color:var(--text-dim); white-space:nowrap; }
+.btn-print { font-family:var(--font-mono); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:1.2px;
+  color:#fff; background:#333; border:1px solid #333; border-radius:6px;
+  padding:8px 14px; cursor:pointer; flex:1 1 0; min-width:0; text-align:center; line-height:1.35; }
+.btn-print:hover { background:#4a4a4a; border-color:#4a4a4a; }
+.btn-status { display:flex; align-items:center; font-family:var(--font-mono); font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:0.6px; border-radius:6px; padding:8px 14px; }
+.btn-status--track { flex:1 1 0; background:#333; padding:10px 14px; }
+.btn-status--track .progress-track { background:#fff; }
+.btn-status--track .progress-fill { background:#333; }
+.btn-status--count { flex:1 1 0; min-width:0; background:#333; color:#fff; justify-content:center; }
+.btn-status .progress-count { color:inherit; font-size:10px; }
+.review-group { margin-bottom:26px; }
+.review-group__ask { font-family:var(--font-mono); font-size:11px; font-weight:700; text-transform:uppercase;
+  letter-spacing:1.6px; color:var(--accent); margin-bottom:8px; }
+.check-item { display:flex; gap:12px; align-items:flex-start; padding:12px 14px; background:var(--surface);
+  border:1px solid var(--border); border-radius:10px; margin-bottom:8px; }
+.check-item input[type=checkbox] { width:18px; height:18px; margin-top:2px; accent-color:var(--accent);
+  cursor:pointer; flex-shrink:0; }
+.check-item .q { flex:1; min-width:0; }
+.check-item .q-text { font-size:14px; color:var(--text); line-height:1.55; }
+.check-item.done .q-text { color:var(--text-dim); text-decoration:line-through; }
+.check-item .q-meta { font-family:var(--font-mono); font-size:10.5px; color:var(--text-dim); margin-top:4px; }
+.check-item input[type=text] { width:100%; margin-top:8px; font-family:var(--font-body); font-size:12.5px;
+  color:var(--text); background:transparent; border:none; border-bottom:1px dashed var(--border); padding:4px 2px; outline:none; }
+.check-item input[type=text]:focus { border-bottom-color:var(--accent); }
+.q-sub { display:flex; gap:10px; align-items:flex-start; margin-top:9px; }
+.q-sub__box { width:15px; height:15px; margin-top:2px; accent-color:var(--accent); cursor:pointer; flex-shrink:0; }
+.q-subtext { font-size:13px; color:var(--text); line-height:1.5; }
+.check-item.done .q-subtext { color:var(--text-dim); }
+.q-subq input[type=text] { margin-top:5px; }
+.review-note { font-family:var(--font-mono); font-size:11px; color:var(--text-dim); line-height:1.7;
+  border-top:1px solid var(--border); margin-top:34px; padding-top:14px; }
+@media print {
+  .btn-print { display:none; }
+  .check-item { break-inside:avoid; }
+  .check-item.done .q-text { -webkit-print-color-adjust:exact; }
+}
+/* ---- Karnataka state colours ---- */
+.header { border-bottom: none; position: relative; }
+.header::after { content:''; position:absolute; left:0; right:0; bottom:0; height:2px; border-top:4px solid #E88B1A; border-bottom:4px solid #1F7A33; background:rgba(0,0,0,0.12); }
+
+/* hero text: one set of settings across the suite, from the Bengaluru South index */
+.hero .eyebrow,.hero .hero__eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.hero h1,.hero .hero__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.hero .hero__sub,.hero .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+.header .header__eyebrow,.header .eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.header h1,.header .header__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.header .header__sub,.header .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+
+/* the hero title in terracotta */
+.hero h1,.hero .hero__title,.header h1,.header .header__title{color:var(--accent,#b05529) !important}
+
+/* the first block under the hero starts 30px below it */
+.hero,.header{margin-bottom:30px !important}
+.hero + .grid,.header + .grid,.hero + .toprow,.header + .toprow,.hero + .toprow3,.header + .toprow3,.hero + .kpi-grid,.header + .kpi-grid,.hero + .camp-grid,.header + .camp-grid,.hero + .section,.header + .section,.hero + .tabbar,.header + .tabbar,.hero + .exportbar,.header + .exportbar,.hero + .panel,.header + .panel,.hero + .tablewrap,.header + .tablewrap,.hero + .wrap,.header + .wrap,.hero + .companions,.header + .companions,.hero + .reviewbar,.header + .reviewbar,.hero + .toolbar,.header + .toolbar,.hero + .ihome,.header + .ihome,.hero + .facts,.header + .facts,.hero + .cards,.header + .cards,.hero + .legend,.header + .legend,.hero + .note,.header + .note{padding-top:0 !important;margin-top:0 !important}
+
+/* logo heights: 104px for the two marks, 80px for Re Gen */
+.hero__logo,.header__logo{height:104px !important}
+</style>
+
+<body>
+<div class="page">
+
+<header class="header">
+  <div class="header__text">
+    <div class="header__eyebrow">Ri-Bhoi District &middot; Meghalaya &middot; Khasi Foothills</div>
+    <h1 class="header__title">Ri-Bhoi Development Review</h1>
+    
+  </div>
+  <img class="header__logo" src="../logos/dmocha.jpg" alt="District Mocha">
+</header>
+
+<div class="grid">
+<section class="card card--baseline" style="--i:0">
+  <div class="card__body">
+    <div class="progress-strip">
+      <button class="btn-print" id="btn-import">Import answers</button>
+      <div class="btn-status btn-status--track">
+        <div class="progress-track"><div class="progress-fill" id="pfill"></div></div>
+      </div>
+      <div class="btn-status btn-status--count">
+        <div class="progress-count" id="pcount">0 of 22 reviewed</div>
+      </div>
+      <button class="btn-print" id="btn-export">Export answers</button>
+      <input type="file" id="imp-file" accept=".json" style="display:none">
+    </div>
+    <div class="review-group">
+<div class="review-group__ask">Byrnihat and clean air &mdash; four to review</div>
+<div class="check-item" id="ci1">
+<input type="checkbox" id="c1" aria-label="review item 1">
+<div class="q">
+<div class="q-text">What is the Meghalaya-side air quality at each of the four monitoring stations, month by month, and how far is it from the national standard? Publish station-wise readings for the previous month on the 1st of each month.</div>
+<div class="q-meta">PM10 99.2 &micro;g/m&sup3; against a 60 standard, PM2.5 54.1 against 40 (2024, Meghalaya side) &middot; four stations: EPIP, 15th Mile, 17th Mile, Khasi Killing &middot; ask the Meghalaya State Pollution Control Board</div>
+<input type="text" id="n1" placeholder="Notes / answer">
+</div>
+</div>
+<div class="check-item" id="ci2">
+<input type="checkbox" id="c2" aria-label="review item 2">
+<div class="q">
+<div class="q-text">Where does the joint Meghalaya&ndash;Assam action plan for Byrnihat stand, and by when will the CPCB convene the two boards? Publish the action-point-wise implementation status on the 25th of each month.</div>
+<div class="q-meta">Byrnihat is a CPCB non-attainment town under NCAP &middot; MSPCB sought the CPCB's help, Apr 2025 &middot; MSPCB report 95% complete &middot; Assam-side CEPI implementation 31% &middot; ask MSPCB and the DC</div>
+<input type="text" id="n2" placeholder="Notes / answer">
+</div>
+</div>
+<div class="check-item" id="ci3">
+<input type="checkbox" id="c3" aria-label="review item 3">
+<div class="q">
+<div class="q-text">Which units in the Byrnihat and Umiam estates are non-compliant, and what enforcement has been served on each? Publish the consent, inspection and prosecution list on the 25th of each month.</div>
+<div class="q-meta">EPIP about 256 acres &middot; Byrnihat cluster 6 sq km, 2.87 sq km in Meghalaya &middot; cement, ferro-alloys and distilleries &middot; red and orange category units &middot; ask MSPCB</div>
+<input type="text" id="n3" placeholder="Notes / answer">
+</div>
+</div>
+<div class="check-item" id="ci4">
+<input type="checkbox" id="c4" aria-label="review item 4">
+<div class="q">
+<div class="q-text">When will the pollution board's office inside the EPIP estate be sanctioned and staffed? Publish the land, sanction and staffing position on the 15th of each month.</div>
+<div class="q-meta">land sought from the Industries Department &middot; manpower to be sanctioned after allotment &middot; ask MSPCB and Industries</div>
+<input type="text" id="n4" placeholder="Notes / answer">
+</div>
+</div>
+    </div>
+<div class="review-group">
+<div class="review-group__ask">Roads, drainage and the corridor &mdash; four to review</div>
+<div class="check-item" id="ci5">
+<input type="checkbox" id="c5" aria-label="review item 5">
+<div class="q">
+<div class="q-text">What is the package-wise status of the 166.8 km NH-6 greenfield corridor, and where does land acquisition stand in Ri-Bhoi? Publish the package, land and construction position on the 20th of each month.</div>
+<div class="q-meta">Mawlyngkhung (Ri-Bhoi) to Panchgram, 166.8 km, 144.8 km in Meghalaya &middot; &#8377;22,864 Cr, Hybrid Annuity &middot; 18 villages, Pyllun to Lumsohphoh &middot; NHIDCL, bids invited Jul 2026</div>
+<input type="text" id="n5" placeholder="Notes / answer">
+</div>
+</div>
+<div class="check-item" id="ci6">
+<input type="checkbox" id="c6" aria-label="review item 6">
+<div class="q">
+<div class="q-text">Which foot overbridges and streetlight stretches on NH-6 are complete, and which are pending? Publish the location-wise status on the 20th of each month.</div>
+<div class="q-meta">FOBs at Nongpoh, Umsning, Byrnihat, Arphewmer and Mawlein-Mawkhan &middot; Nongpoh streetlights under way &middot; NHAI road repairs &middot; ask NHAI and the DC</div>
+<input type="text" id="n6" placeholder="Notes / answer">
+</div>
+</div>
+<div class="check-item" id="ci7">
+<input type="checkbox" id="c7" aria-label="review item 7">
+<div class="q">
+<div class="q-text">What is the district road upgrade programme, road by road, with completion dates? Publish the road-wise progress on the 20th of each month.</div>
+<div class="q-meta">district road upgrades that feed the highway &middot; interior villages far from the highway &middot; ask the PWD</div>
+<input type="text" id="n7" placeholder="Notes / answer">
+</div>
+</div>
+<div class="check-item" id="ci8">
+<input type="checkbox" id="c8" aria-label="review item 8">
+<div class="q">
+<div class="q-text">Which plain-edge blocks flood every monsoon, and what drainage works are planned for each? Publish the block-wise drainage works and flood reports on the 15th of each month.</div>
+<div class="q-meta">flash floods and drainage in the plain-edge blocks &middot; ask the district administration and PWD</div>
+<input type="text" id="n8" placeholder="Notes / answer">
+</div>
+</div>
+    </div>
+<div class="review-group">
+<div class="review-group__ask">The airport and logistics &mdash; two to review</div>
+<div class="check-item" id="ci9">
+<input type="checkbox" id="c9" aria-label="review item 9">
+<div class="q">
+<div class="q-text">What is the month-wise construction status at Umroi, and when will the extended runway open to A320 metro flights? Publish the runway, terminal and clearance status on the 20th of each month.</div>
+<div class="q-meta">runway extended by 571 m &middot; terminal from 5,000 to 10,500 sq m &middot; three A320 parking bays &middot; &#8377;500 Cr &middot; 22 acres handed to the AAI, Mar 2026 &middot; target 2027 &middot; ask the AAI and Transport</div>
+<input type="text" id="n9" placeholder="Notes / answer">
+</div>
+</div>
+<div class="check-item" id="ci10">
+<input type="checkbox" id="c10" aria-label="review item 10">
+<div class="q">
+<div class="q-text">Where do the logistics and warehousing plans stand &mdash; land, tenants and timelines? Publish the site-wise status on the 1st of each month.</div>
+<div class="q-meta">airport-linked hub and cold chain &middot; Guwahati&ndash;Shillong corridor position &middot; ask Industries and Transport</div>
+<input type="text" id="n10" placeholder="Notes / answer">
+</div>
+</div>
+    </div>
+<div class="review-group">
+<div class="review-group__ask">Water supply &mdash; two to review</div>
+<div class="check-item" id="ci11">
+<input type="checkbox" id="c11" aria-label="review item 11">
+<div class="q">
+<div class="q-text">What is Ri-Bhoi's rural tap coverage, village by village, and how many of the district's schemes are functional? Publish village-wise coverage and scheme functionality on the 1st of each month.</div>
+<div class="q-meta">state at 84% (5.47 lakh of 6.51 lakh households), Sep 2026 &middot; 6,195 of 7,795 schemes complete &middot; JJM 2.0 to Dec 2028 &middot; ask the PHE Department</div>
+<input type="text" id="n11" placeholder="Notes / answer">
+</div>
+</div>
+<div class="check-item" id="ci12">
+<input type="checkbox" id="c12" aria-label="review item 12">
+<div class="q">
+<div class="q-text">Which habitations still lack a functional tap, and by when will each be connected? Publish the remaining-habitation list and dates on the 15th of each month.</div>
+<div class="q-meta">1.04 lakh households left statewide &middot; water stress around the industrial belt &middot; ask the PHE Department</div>
+<input type="text" id="n12" placeholder="Notes / answer">
+</div>
+</div>
+    </div>
+<div class="review-group">
+<div class="review-group__ask">Umiam lake and tourism &mdash; three to review</div>
+<div class="check-item" id="ci13">
+<input type="checkbox" id="c13" aria-label="review item 13">
+<div class="q">
+<div class="q-text">What is the works status of the Umiam iconic-destination project, and by when will it open? Publish the works and contractor-wise progress on the 20th of each month.</div>
+<div class="q-meta">&#8377;120.81 Cr EPC, 24 months, Ministry of Tourism &middot; &#8377;99.27 Cr iconic tourist centre &middot; craft village and food court &middot; about 1,300 jobs</div>
+<input type="text" id="n13" placeholder="Notes / answer">
+</div>
+</div>
+<div class="check-item" id="ci14">
+<input type="checkbox" id="c14" aria-label="review item 14">
+<div class="q">
+<div class="q-text">What is the status of the Orchid Lake Resort redevelopment, and what was dropped after the Lumpongdeng decision? Publish the lease, design and works status on the 25th of each month.</div>
+<div class="q-meta">66 acres allotted Dec 2025, 30-acre Orchid Lake plus 36-acre Lumpongdeng &middot; Lumpongdeng excluded Apr 2026 &middot; 60-year lease, IHCL/Taj &middot; ask Tourism</div>
+<input type="text" id="n14" placeholder="Notes / answer">
+</div>
+</div>
+<div class="check-item" id="ci15">
+<input type="checkbox" id="c15" aria-label="review item 15">
+<div class="q">
+<div class="q-text">What is the lake's water quality and sewage inflow position under the 2023 waterbodies guidelines? Publish the water-quality and inflow readings on the 1st of each month.</div>
+<div class="q-meta">Meghalaya Waterbodies Guidelines, 2023 &middot; 10 sq km lake, created in the 1960s &middot; ask MSPCB and Tourism</div>
+<input type="text" id="n15" placeholder="Notes / answer">
+</div>
+</div>
+    </div>
+<div class="review-group">
+<div class="review-group__ask">Farms, mandarin and bamboo &mdash; four to review</div>
+<div class="check-item" id="ci16">
+<input type="checkbox" id="c16" aria-label="review item 16">
+<div class="q">
+<div class="q-text">What is the mandarin rejuvenation programme in Ri-Bhoi &mdash; hectares treated, saplings raised, orchards revived, and the yield? Publish the orchard-wise position on the 15th of each month.</div>
+<div class="q-meta">over 10,596 ha statewide &middot; 4.8 t/ha against a national 10.36 &middot; ICAR-CCRI training at Sohkwai, 53 farmers &middot; Jirang Organic FPC &middot; ask Horticulture and MIDH</div>
+<input type="text" id="n16" placeholder="Notes / answer">
+</div>
+</div>
+<div class="check-item" id="ci17">
+<input type="checkbox" id="c17" aria-label="review item 17">
+<div class="q">
+<div class="q-text">What is the status of the Ri Bhoi Bamboo Park and the bamboo cluster &mdash; units, jobs and exports? Publish the unit-wise and jobs position on the 15th of each month.</div>
+<div class="q-meta">Bamboo Park at Mawtnum, about 5 acres, 11 units &middot; MSME cluster target 4,000 jobs and &#8377;300 Cr exports &middot; proposed Byrnihat&ndash;Umsning rail corridor &middot; ask MIDC and MSME</div>
+<input type="text" id="n17" placeholder="Notes / answer">
+</div>
+</div>
+<div class="check-item" id="ci18">
+<input type="checkbox" id="c18" aria-label="review item 18">
+<div class="q">
+<div class="q-text">How many farmers and hectares are enrolled in the biochar and carbon projects, and what revenue has reached them? Publish enrolment and carbon-revenue figures on the 1st of each month.</div>
+<div class="q-meta">Umsli biochar plant &#8377;1.5 Cr, 1 t/day bamboo &middot; Verra-ARR target 100,000 ha over 8 years, about 5,000 ha so far, 2.25 lakh saplings in 2025-26 &middot; 70% of carbon revenue to communities</div>
+<input type="text" id="n18" placeholder="Notes / answer">
+</div>
+</div>
+<div class="check-item" id="ci19">
+<input type="checkbox" id="c19" aria-label="review item 19">
+<div class="q">
+<div class="q-text">Where do the agro-processing and cold-chain plans stand? Publish the site-wise status on the 25th of each month.</div>
+<div class="q-meta">bamboo and agro parks &middot; foothill farm produce at scale &middot; ask Agriculture and Industries</div>
+<input type="text" id="n19" placeholder="Notes / answer">
+</div>
+</div>
+    </div>
+<div class="review-group">
+<div class="review-group__ask">The border and the district &mdash; three to review</div>
+<div class="check-item" id="ci20">
+<input type="checkbox" id="c20" aria-label="review item 20">
+<div class="q">
+<div class="q-text">Where do Ri-Bhoi's three sectors in the boundary talks stand, and what is the survey and demarcation position? Publish the sector-wise status on the 25th of each month.</div>
+<div class="q-meta">Borduar, Nongwah-Mawtamur and Deshdoomreah &middot; Regional Committee headed by the Deputy Chief Minister &middot; reconstituted Jul 2026, 45-day reports &middot; pillar-planting not yet complete</div>
+<input type="text" id="n20" placeholder="Notes / answer">
+</div>
+</div>
+<div class="check-item" id="ci21">
+<input type="checkbox" id="c21" aria-label="review item 21">
+<div class="q">
+<div class="q-text">How many border outposts are functional and staffed, and what is the coordination status with Kamrup Metropolitan? Publish the outpost-wise status on the 15th of each month.</div>
+<div class="q-meta">outposts approved at Mukroh, Tihwieh and Rani Jirang, about &#8377;2 Cr a year each &middot; joint inter-district meeting, Sep 2026 &middot; ask the DC and police</div>
+<input type="text" id="n21" placeholder="Notes / answer">
+</div>
+</div>
+<div class="check-item" id="ci22">
+<input type="checkbox" id="c22" aria-label="review item 22">
+<div class="q">
+<div class="q-text">What is the status of the Bangladesh border fencing and the closed border haats? Publish the stretch-wise fencing and haat status on the 25th of each month.</div>
+<div class="q-meta">40&ndash;45 km of fencing incomplete &middot; 13 stretches need BGB clearance &middot; border haats closed since Aug 2024 &middot; ask the DC and BSF</div>
+<input type="text" id="n22" placeholder="Notes / answer">
+</div>
+</div>
+    </div>
+    <script src="../shared-footer.js"></script>
+  </div>
+</section>
+</div>
+
+<script>
+(function() {
+  var N = 22;
+  var KEY = 'ri-bhoi-review-v1';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) {}
+  function save() { try { saved._updated = new Date().toISOString(); localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {} }
+  function refresh() {
+    var done = 0;
+    for (var i = 1; i <= N; i++) {
+      var c = document.getElementById('c' + i);
+      var row = document.getElementById('ci' + i);
+      if (c.checked) { row.classList.add('done'); done++; } else { row.classList.remove('done'); }
+    }
+    document.getElementById('pfill').style.width = (done / N * 100) + '%';
+    document.getElementById('pcount').textContent = done + ' of ' + N + ' reviewed';
+  }
+  for (var i = 1; i <= N; i++) {
+    (function(i) {
+      var c = document.getElementById('c' + i);
+      var n = document.getElementById('n' + i);
+      var subs = document.querySelectorAll('#ci' + i + ' .q-sub__box');
+      c.checked = !!saved['c' + i];
+      if (n) {
+        n.value = saved['n' + i] || '';
+        n.addEventListener('input', function() {
+          try { saved['n' + i] = n.value; save(); } catch(e) {}
+        });
+      }
+      c.addEventListener('change', function() {
+        try { saved['c' + i] = c.checked; save(); } catch(e) {}
+        for (var k = 0; k < subs.length; k++) {
+          subs[k].checked = c.checked;
+          try { saved[subs[k].id] = c.checked; } catch(e) {}
+        }
+        save()
+        refresh();
+      });
+      for (var k = 0; k < subs.length; k++) {
+        (function(sb) {
+          sb.checked = !!saved[sb.id];
+          var note = document.getElementById('t' + sb.id.slice(1));
+          if (note) {
+            note.value = saved[note.id] || '';
+            note.addEventListener('input', function() {
+              try { saved[note.id] = note.value; save(); } catch(e) {}
+            });
+          }
+          sb.addEventListener('change', function() {
+            try { saved[sb.id] = sb.checked; } catch(e) {}
+            var all = true;
+            for (var m2 = 0; m2 < subs.length; m2++) { if (!subs[m2].checked) { all = false; break; } }
+            c.checked = all && subs.length > 0;
+            saved['c' + i] = c.checked;
+            save()
+            refresh();
+          });
+        })(subs[k]);
+      }
+    })(i);
+  }
+  function btn(id) { return document.getElementById(id); }
+  if (btn('btn-export')) btn('btn-export').addEventListener('click', function() {
+    var payload = { district: 'Ri-Bhoi', file: 'ri-bhoi-review.html', key: KEY,
+                    exported_at: new Date().toISOString(), answers: saved };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'ri-bhoi-review-answers.json';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  if (btn('btn-import') && btn('imp-file')) btn('btn-import').addEventListener('click', function() { btn('imp-file').click(); });
+  if (btn('imp-file')) btn('imp-file').addEventListener('change', function() {
+    var f = this.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function() {
+      try {
+        var data = JSON.parse(r.result);
+        if (data && data.key === KEY && data.answers && typeof data.answers === 'object') {
+          localStorage.setItem(KEY, JSON.stringify(data.answers));
+          location.reload();
+        } else { alert('This file does not look like a Ri-Bhoi review export.');; }
+      } catch (e) { alert('Could not read that file.'); }
+    };
+    r.readAsText(f);
+  });
+  refresh();
+})();
+</script>
+
+</div>
+</body>
+</html>

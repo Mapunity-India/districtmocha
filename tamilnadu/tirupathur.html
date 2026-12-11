@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tirupathur</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+  --bg: #faf9f7; --surface: #fff; --surface-warm: #f5f0ec;
+  --border: rgba(0,0,0,0.09); --border-bright: rgba(0,0,0,0.18);
+  --text: #1c1917; --text-dim: #78716c; --text-bright: #0c0a09;
+  --accent: #b05529; --accent-dim: rgba(194,65,12,0.09);
+  --sage: #65a30d; --sage-dim: rgba(101,163,13,0.1);
+  --amber: #d97706; --amber-dim: rgba(217,119,6,0.1);
+  --red: #dc2626; --red-dim: rgba(220,38,38,0.08);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: var(--font-body); background: var(--bg); color: var(--text);
+  line-height: 1.5; overflow-wrap: break-word;
+}
+
+/* ---- HEADER ---- */
+.header {
+  max-width: 1190px; margin: 0 auto; padding: 32px 24px 21px;
+  border-bottom: 1px solid rgba(0,0,0,0.16);
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 28px;
+}
+.header__logo { height: 104px; width: auto; margin: 0; mix-blend-mode: multiply; flex-shrink: 0;  position: relative; top: -2px;}
+.header__text { min-width: 0; }
+@media (max-width: 640px) { .header { flex-direction: column-reverse; align-items: flex-start; gap: 12px; } .header__logo { width: 88px; } }
+
+.header__eyebrow {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 2.5px; color: var(--accent);
+  margin-bottom: 8px;
+}
+.header__title {
+  font-family: var(--font-display); font-size: 38px; font-weight: 400;
+  line-height: 1.05; color: var(--text-bright); margin-bottom: 4px;
+}
+.header__sub {
+  font-family: var(--font-display); font-style: italic; font-size: 17px;
+  color: var(--text-dim);
+}
+
+/* ---- 8-CARD GRID ---- */
+.grid {
+  max-width: 1190px; margin: 0 auto; padding: 20px 24px 60px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
+
+/* Card spanning */
+.card--baseline { grid-column: 1 / -1; grid-row: 1; }
+.card--strengths { grid-column: 1 / 3; grid-row: 2; }
+.card--challenges { grid-column: 3 / 5; grid-row: 2; }
+.card--opportunities { grid-column: 5 / 7; grid-row: 2; }
+.card--goals { grid-column: 1 / 3; grid-row: 3; }
+.card--programs { grid-column: 3 / 5; grid-row: 3; }
+.card--industries { grid-column: 5 / 7; grid-row: 3; }
+.card--roles { grid-column: 1 / -1; grid-row: 4; }
+
+/* ---- CARD ---- */
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 0; overflow: hidden;
+  display: flex; flex-direction: column;
+  animation: fadeUp 0.4s ease-out both;
+  animation-delay: calc(var(--i, 0) * 0.08s);
+}
+.card__head {
+  padding: 14px 18px 10px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 8px;
+}
+.card__dot {
+  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+}
+.card__dot--sage { background: var(--sage); }
+.card__dot--red { background: var(--red); }
+.card__dot--accent { background: var(--accent); }
+.card__dot--amber { background: var(--amber); }
+.card__dot--neutral { background: var(--text-dim); }
+.card__title {
+  font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 2px; color: var(--text-bright);
+}
+.card__body {
+  padding: 14px 18px; flex: 1; overflow-y: auto;
+}
+.card--scroll .card__body { max-height: 380px; }
+
+/* ---- BASELINE ---- */
+.baseline-grid {
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px;
+}
+.baseline-item {
+  text-align: center; padding: 8px 4px;
+}
+.baseline-item__val {
+  font-size: 23px; font-weight: 700; color: var(--text-bright);
+  font-variant-numeric: tabular-nums; line-height: 1.1;
+}
+.baseline-item__val small { font-size: 14px; font-weight: 500; }
+.baseline-item__label {
+  font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim);
+  margin-top: 4px;
+}
+.baseline-item__year {
+  display: inline-block; font-family: var(--font-mono); font-size: 9px;
+  font-weight: 500; color: var(--accent); background: var(--accent-dim);
+  padding: 1px 5px; border-radius: 3px; margin-top: 3px;
+  letter-spacing: 0.3px;
+}
+.baseline-item__delta {
+  font-family: var(--font-mono); font-size: 10px; margin-top: 2px; color: var(--red);
+}
+.baseline-item__delta--good { color: var(--sage); }
+
+/* ---- LIST ITEMS ---- */
+.item {
+  padding: 8px 0; border-bottom: 1px solid var(--border);
+}
+.item:last-child { border-bottom: none; }
+.item__title {
+  font-size: 14px; font-weight: 600; color: var(--text-bright);
+  line-height: 1.3; margin-bottom: 2px;
+}
+.item__desc {
+  font-size: 13px; color: var(--text-dim); line-height: 1.45;
+}
+
+/* ---- GOALS ---- */
+.goal-row {
+  padding: 8px 0; border-bottom: 1px solid var(--border);
+}
+.goal-row:last-child { border-bottom: none; }
+.goal__headline {
+  font-family: var(--font-mono); font-size: 14px; font-weight: 700;
+  color: var(--red); line-height: 1.3;
+}
+.goal__headline .arrow { color: inherit; }
+.goal__headline .target { color: inherit; }
+.goal__desc { font-size: 13px; color: var(--text-dim); margin-top: 2px; line-height: 1.4; }
+
+/* ---- PROGRAMS ---- */
+.prog-row {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.prog-row:last-child { border-bottom: none; }
+.prog__name { font-size: 14px; font-weight: 600; color: var(--text-bright); line-height: 1.3; margin-bottom: 5px; }
+.prog__meta { display: flex; align-items: center; gap: 10px; }
+.prog__status {
+  font-family: var(--font-mono); font-size: 12px; color: var(--text-dim);
+  line-height: 1.35; white-space: normal;
+}
+.prog__bar {
+  width: 70px; height: 5px; background: var(--surface-warm);
+  border-radius: 3px; overflow: hidden; flex-shrink: 0;
+}
+.prog__bar-fill { height: 100%; border-radius: 3px; background: var(--accent); }
+.prog__bar-fill--high { background: var(--sage); }
+.prog__bar-fill--mid { background: var(--amber); }
+
+/* ---- INDUSTRIES ---- */
+.ind-row {
+  padding: 10px 0; border-bottom: 1px solid var(--border);
+}
+.ind-row:last-child { border-bottom: none; }
+.ind__top {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 4px;
+}
+.ind__name { font-size: 15px; font-weight: 700; color: var(--text-bright); }
+.ind__badge {
+  font-family: var(--font-mono); font-size: 9.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px; padding: 2px 7px;
+  border-radius: 4px;
+}
+.ind__badge--highest { background: var(--sage-dim); color: var(--sage); }
+.ind__badge--high { background: var(--accent-dim); color: var(--accent); }
+.ind__badge--med-high { background: var(--amber-dim); color: var(--amber); }
+.ind__stats { font-family: var(--font-mono); font-size: 12px; color: var(--text-dim); margin-bottom: 3px; }
+.ind__note { font-size: 12px; color: var(--text-dim); line-height: 1.4; }
+
+/* ---- ROLES ---- */
+.roles-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+}
+.role-item {
+  padding: 10px 12px; background: var(--surface-warm); border-radius: 8px;
+}
+.role__name {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.2px; color: var(--accent);
+  margin-bottom: 4px;
+}
+.role__action { font-size: 13px; color: var(--text); line-height: 1.4; }
+.role-item .role__action + .role__action { margin-top: 4px; }
+
+/* ---- FOOTER ---- */
+.footer { position:relative; 
+  max-width: 1190px; margin: 0 auto; padding: 28px 24px 40px;
+  font-family: var(--font-mono); font-size: 10px; color: var(--text-dim);
+  line-height: 1.7;
+}
+.footer::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; border-top:2px solid #E88B1A; border-bottom:2px solid #1F7A33; background:rgba(0,0,0,0.12); }
+
+/* ---- ANIMATION ---- */
+@keyframes fadeUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:.01ms !important; } }
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 1024px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .card--baseline { grid-column: 1 / -1; grid-row: auto; }
+  .card--strengths, .card--challenges, .card--opportunities,
+  .card--goals, .card--programs, .card--industries { grid-column: auto; grid-row: auto; }
+  .card--roles { grid-column: 1 / -1; grid-row: auto; }
+  .baseline-grid { grid-template-columns: repeat(3, 1fr); }
+  .roles-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+  .card--strengths, .card--challenges, .card--opportunities,
+  .card--goals, .card--programs, .card--industries,
+  .card--roles { grid-column: 1; grid-row: auto; }
+  .baseline-grid { grid-template-columns: 1fr 1fr; }
+  .roles-grid { grid-template-columns: 1fr; }
+}
+html,body{overflow-x:hidden}
+/* ---- India tricolour band (default for states without their own colours) ---- */
+.header { border-bottom: none; position: relative; }
+.header::after { content:''; position:absolute; left:0; right:0; bottom:0; height:2px; border-top:4px solid #E88B1A; border-bottom:4px solid #1F7A33; background:rgba(0,0,0,0.12); }
+  /* section rhythm: a hairline between card rows */
+  .rule-sep{grid-column:1 / -1;border-top:1px solid rgba(0,0,0,.10);margin:0;height:0;align-self:center}
+</style>
+<style>
+/* the City Latte card runs the full width, like Role-based Actions */
+.grid .card--localgov{grid-column:1 / -1 !important}
+</style>
+<style>
+/* no map row on this page: the card grid itself sits below the rule */
+.grid{padding-top:27px !important}
+</style>
+<style>
+/* header rule spacing: bottom-align the header contents so the gap above the rule is the
+   same whether the title is one line or two, and whatever the logo's height */
+.header{align-items:flex-end !important; padding-bottom:21px !important}
+
+/* hero text: one set of settings across the suite, from the Bengaluru South index */
+.hero .eyebrow,.hero .hero__eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.hero h1,.hero .hero__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.hero .hero__sub,.hero .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+.header .header__eyebrow,.header .eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.header h1,.header .header__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.header .header__sub,.header .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+
+/* the hero title in terracotta */
+.hero h1,.hero .hero__title,.header h1,.header .header__title{color:var(--accent,#b05529) !important}
+
+/* the first block under the hero starts 30px below it */
+.hero,.header{margin-bottom:30px !important}
+.hero + .grid,.header + .grid,.hero + .toprow,.header + .toprow,.hero + .toprow3,.header + .toprow3,.hero + .kpi-grid,.header + .kpi-grid,.hero + .camp-grid,.header + .camp-grid,.hero + .section,.header + .section,.hero + .tabbar,.header + .tabbar,.hero + .exportbar,.header + .exportbar,.hero + .panel,.header + .panel,.hero + .tablewrap,.header + .tablewrap,.hero + .wrap,.header + .wrap,.hero + .companions,.header + .companions,.hero + .reviewbar,.header + .reviewbar,.hero + .toolbar,.header + .toolbar,.hero + .ihome,.header + .ihome,.hero + .facts,.header + .facts,.hero + .cards,.header + .cards,.hero + .legend,.header + .legend,.hero + .note,.header + .note{padding-top:0 !important;margin-top:0 !important}
+
+/* logo heights: 104px for the two marks, 80px for Re Gen */
+.hero__logo,.header__logo{height:104px !important}
+/* section rules on their own grid row, between the card rows */
+@media (min-width:1025px){
+  .grid .card--baseline{grid-row:1 !important}
+  .grid .card--strengths{grid-row:3 !important}
+  .grid .card--challenges{grid-row:3 !important}
+  .grid .card--opportunities{grid-row:3 !important}
+  .grid .card--goals{grid-row:5 !important}
+  .grid .card--programs{grid-row:5 !important}
+  .grid .card--industries{grid-row:5 !important}
+  .grid .card--roles{grid-row:7 !important}
+  .grid .card--localgov{grid-row:9 !important}
+  .rule-sep{position:static !important;grid-column:1 / -1 !important;height:0 !important;border:0 !important;border-top:1px solid rgba(0,0,0,.22) !important;margin:0 !important;background:none !important;transform:none !important;align-self:center !important}
+}
+@media (max-width:1024px){ .rule-sep{display:none !important} }
+</style>
+</head>
+<body>
+<!-- HEADER -->
+<header class="header">
+<div class="header__text">
+<div class="header__eyebrow">North Tamil Nadu · Tamil Nadu</div>
+<h1 class="header__title">Tirupathur</h1>
+<p class="header__sub">Tannery country · Vaniyambadi leather and the Javadi slopes</p>
+</div>
+<img alt="District Mocha" class="header__logo" src="../logos/dmocha.jpg"/>
+</header>
+<!-- 8-CARD GRID -->
+<div class="grid">
+    <div class="card card--baseline" style="--i:0">
+<div class="card__head">
+<span class="card__dot card__dot--neutral"></span>
+<span class="card__title">Baseline</span>
+</div>
+<div class="card__body">
+<div class="baseline-grid">
+<div class="baseline-item">
+<div class="baseline-item__val">11.30<small> L</small></div>
+<div class="baseline-item__label">Population</div>
+<div class="baseline-item__year">2026 proj.</div>
+<div class="baseline-item__delta">10.66L 2011 base counts · 593/km²</div>
+</div>
+<div class="baseline-item">
+<div class="baseline-item__val">₹2.95<small> L</small></div>
+<div class="baseline-item__label">Per Capita Income</div>
+<div class="baseline-item__year">2023-24</div>
+<div class="baseline-item__delta">vs ₹3.49L state per-capita GDP</div>
+</div>
+<div class="baseline-item">
+<div class="baseline-item__val">₹32,561<small> Cr</small></div>
+<div class="baseline-item__label">GDDP</div>
+<div class="baseline-item__year">2023-24</div>
+<div class="baseline-item__delta">≈1.2% of Tamil Nadu GSDP</div>
+</div>
+<div class="baseline-item">
+<div class="baseline-item__val">77.0<small> %</small></div>
+<div class="baseline-item__label">Literacy (age 7+)</div>
+<div class="baseline-item__year">2011 base counts</div>
+<div class="baseline-item__delta">vs 80.1% state avg</div>
+</div>
+<div class="baseline-item">
+<div class="baseline-item__val">13th<small></small></div>
+<div class="baseline-item__label">PCI rank in TN</div>
+<div class="baseline-item__year">of 38 districts</div>
+<div class="baseline-item__delta">leather wealth lifts it into the top third</div>
+</div>
+<div class="baseline-item">
+<div class="baseline-item__val">35.0<small> %</small></div>
+<div class="baseline-item__label">Urbanisation</div>
+<div class="baseline-item__year">2011 base counts</div>
+<div class="baseline-item__delta">Ambur and Vaniyambadi towns drive urbanisation</div>
+</div>
+</div>
+</div>
+</div>
+<div class="rule-sep" aria-hidden="true" style="grid-row:2"></div><div class="rule-sep" aria-hidden="true" style="grid-row:4"></div><div class="rule-sep" aria-hidden="true" style="grid-row:6"></div><div class="rule-sep" aria-hidden="true" style="grid-row:8"></div><div class="card card--strengths card--scroll" style="--i:1">
+<div class="card__head">
+<span class="card__dot card__dot--sage"></span>
+<span class="card__title">Strengths</span>
+</div>
+<div class="card__body">
+<div class="item"><div class="item__title">Ambur–Vaniyambadi leather</div><div class="item__desc">The heart of India’s finished-leather and footwear-component exports, run by veteran export houses</div></div>
+<div class="item"><div class="item__title">Yelagiri hills</div><div class="item__desc">Poor man’s Ooty — a short-ghat hill station of 14 hairpins drawing weekend crowds from Chennai and Bengaluru</div></div>
+<div class="item"><div class="item__title">Vainu Bappu Observatory</div><div class="item__desc">Kavalur’s 2.3-m telescope in the Javadis, once Asia’s largest, run by the Indian Institute of Astrophysics</div></div>
+<div class="item"><div class="item__title">Jolarpettai junction</div><div class="item__desc">Rail crossroads of the Chennai–Bengaluru and Salem lines; a century-old freight gateway</div></div>
+<div class="item"><div class="item__title">Javadi hills</div><div class="item__desc">Sandalwood, coffee and jackfruit country across forested tribal slopes</div></div>
+<div class="item"><div class="item__title">High district income</div><div class="item__desc">13th of 38 Tamil Nadu districts in per-capita income — ahead of Vellore and Ranipet</div></div>
+</div>
+</div>
+<div class="card card--challenges card--scroll" style="--i:2">
+<div class="card__head">
+<span class="card__dot card__dot--red"></span>
+<span class="card__title">Challenges</span>
+</div>
+<div class="card__body">
+<div class="item"><div class="item__title">Chrome in the water</div><div class="item__desc">Tannery effluents left chromium and salts in Palar-belt groundwater</div></div>
+<div class="item"><div class="item__title">One-industry exposure</div><div class="item__desc">Leather cycles in global fashion decide district payrolls</div></div>
+<div class="item"><div class="item__title">Beedi-labour health</div><div class="item__desc">Thousands of women rollers face occupational lung and posture disease</div></div>
+<div class="item"><div class="item__title">Javadi development gap</div><div class="item__desc">Tribal hamlets lag on schooling, roads and clinics</div></div>
+<div class="item"><div class="item__title">Hill-town carrying capacity</div><div class="item__desc">Yelagiri’s water and waste systems strain under weekend peaks</div></div>
+</div>
+</div>
+    <div class="card card--opportunities card--scroll" style="--i:3">
+<div class="card__head">
+<span class="card__dot card__dot--amber"></span>
+<span class="card__title">Opportunities</span>
+</div>
+<div class="card__body">
+<div class="item"><div class="item__title">Footwear climb-up</div><div class="item__desc">From finished leather into shoes and brands, with Panapakkam’s leather cluster next door</div></div>
+<div class="item"><div class="item__title">Yelagiri year-round tourism</div><div class="item__desc">TTDC phases with adventure, camping and eco-trails; ₹8.66 Cr works contracted 2026</div></div>
+<div class="item"><div class="item__title">Jolarpettai logistics</div><div class="item__desc">Rail-head warehousing on the Chennai–Bengaluru axis</div></div>
+<div class="item"><div class="item__title">Astro-tourism at Kavalur</div><div class="item__desc">Dark-sky Javadis and a world-class observatory within reach of Bengaluru</div></div>
+<div class="item"><div class="item__title">Javadi value chains</div><div class="item__desc">Jackfruit, coffee and sandalwood processing in the hills</div></div>
+<div class="item"><div class="item__title">Check-dam recharge</div><div class="item__desc">Sengilikuppam and Amballur dams at ≈₹30 Cr each to revive farm wells</div></div>
+</div>
+</div>
+<div class="card card--goals" style="--i:4">
+<div class="card__head">
+<span class="card__dot card__dot--accent"></span>
+<span class="card__title">Goals</span>
+</div>
+<div class="card__body">
+<div class="goal-row">
+<div class="goal__headline">PCI: ₹2.95L <span class="arrow">→</span> <span class="target">₹4.25L</span></div>
+<div class="goal__desc">Suite editorial target for 2030, from 13th in the state</div>
+</div>
+<div class="goal-row">
+<div class="goal__headline">GDDP: ₹32.6K Cr <span class="arrow">→</span> <span class="target">₹48K Cr</span></div>
+<div class="goal__desc">Suite editorial target for 2030</div>
+</div>
+<div class="goal-row">
+<div class="goal__headline">Tanneries: <span class="arrow">→</span> <span class="target">100% zero-liquid discharge</span></div>
+<div class="goal__desc">Close out the last CETP gaps on the Palar</div>
+</div>
+<div class="goal-row">
+<div class="goal__headline">Yelagiri: seasonal <span class="arrow">→</span> <span class="target">year-round</span></div>
+<div class="goal__desc">Fill resorts, treks and the 300-day infrastructure works</div>
+</div>
+<div class="goal-row">
+<div class="goal__headline">Javadi hamlets: <span class="arrow">→</span> <span class="target">full service access</span></div>
+<div class="goal__desc">Schools, roads and clinics across the hills</div>
+</div>
+</div>
+</div>
+<div class="card card--programs card--scroll" style="--i:5">
+<div class="card__head">
+<span class="card__dot card__dot--amber"></span>
+<span class="card__title">Core Programs</span>
+</div>
+<div class="card__body">
+<div class="prog-row"><div class="prog__name">Yelagiri Eco-Tourism Facilities</div><div class="prog__meta"><div class="prog__bar"><div class="prog__bar-fill prog__bar-fill--high" style="width:100%"></div></div><span class="prog__status">₹3.57 Cr · inaugurated Aug 2024</span></div></div>
+<div class="prog-row"><div class="prog__name">Yelagiri Tourist Infrastructure</div><div class="prog__meta"><div class="prog__bar"><div class="prog__bar-fill prog__bar-fill--" style="width:25%"></div></div><span class="prog__status">₹8.66 Cr · 300-day build from Mar 2026</span></div></div>
+<div class="prog-row"><div class="prog__name">Sengilikuppam &amp; Amballur Check Dams</div><div class="prog__meta"><div class="prog__bar"><div class="prog__bar-fill prog__bar-fill--mid" style="width:30%"></div></div><span class="prog__status">≈₹30 Cr each · earmarked 2025-26</span></div></div>
+<div class="prog-row"><div class="prog__name">Tannery CETP &amp; ZLD Upgrades</div><div class="prog__meta"><div class="prog__bar"><div class="prog__bar-fill prog__bar-fill--high" style="width:75%"></div></div><span class="prog__status">Post-NGT compliance · ongoing</span></div></div>
+<div class="prog-row"><div class="prog__name">Javadi Hill-Area Development</div><div class="prog__meta"><div class="prog__bar"><div class="prog__bar-fill prog__bar-fill--mid" style="width:50%"></div></div><span class="prog__status">State tribal-welfare schemes · ongoing</span></div></div>
+</div>
+</div>
+    <div class="card card--industries" style="--i:6">
+<div class="card__head">
+<span class="card__dot card__dot--accent"></span>
+<span class="card__title">4 Industries (₹2,400 Cr)</span>
+</div>
+<div class="card__body">
+<div class="ind-row">
+<div class="ind__top">
+<span class="ind__name">Leather &amp; Footwear</span>
+<span class="ind__badge ind__badge--highest">Highest</span>
+</div>
+<div class="ind__stats">₹1,800 Cr · ongoing</div>
+<div class="ind__note">Ambur–Vaniyambadi tanneries and export houses</div>
+</div>
+<div class="ind-row">
+<div class="ind__top">
+<span class="ind__name">Tourism &amp; Hospitality</span>
+<span class="ind__badge ind__badge--high">High</span>
+</div>
+<div class="ind__stats">₹250 Cr · phased</div>
+<div class="ind__note">Yelagiri resorts and TTDC development phases</div>
+</div>
+<div class="ind-row">
+<div class="ind__top">
+<span class="ind__name">Hill Agri &amp; Processing</span>
+<span class="ind__badge ind__badge--med-high">Med-High</span>
+</div>
+<div class="ind__stats">₹250 Cr · ongoing</div>
+<div class="ind__note">Jackfruit, coffee and sandalwood value chains</div>
+</div>
+<div class="ind-row">
+<div class="ind__top">
+<span class="ind__name">Rail &amp; Logistics</span>
+<span class="ind__badge ind__badge--med-high">Med-High</span>
+</div>
+<div class="ind__stats">₹100 Cr · emerging</div>
+<div class="ind__note">Jolarpettai rail-head warehousing</div>
+</div>
+</div>
+</div>
+<div class="card card--roles" style="--i:7">
+<div class="card__head">
+<span class="card__dot card__dot--neutral"></span>
+<span class="card__title">Role-based Actions</span>
+</div>
+<div class="card__body">
+<div class="roles-grid">
+<div class="role-item">
+<div class="role__name">District Collector — 25%</div>
+<div class="role__action">Yelagiri works + leather-cluster compliance</div>
+</div>
+<div class="role-item">
+<div class="role__name">Leather Exporters &amp; CETPs — 20%</div>
+<div class="role__action">ZLD completion and the footwear climb-up</div>
+</div>
+<div class="role-item">
+<div class="role__name">Tourism Department — 15%</div>
+<div class="role__action">Yelagiri phases and Javadi eco-trails</div>
+</div>
+<div class="role-item">
+<div class="role__name">Southern Railway — 10%</div>
+<div class="role__action">Jolarpettai capacity and logistics land</div>
+</div>
+<div class="role-item">
+<div class="role__name">TNPCB — 10%</div>
+<div class="role__action">Groundwater monitoring across the tannery belt</div>
+</div>
+<div class="role-item">
+<div class="role__name">Tribal Welfare Department — 10%</div>
+<div class="role__action">Javadi hamlet services and horticulture</div>
+</div>
+<div class="role-item">
+<div class="role__name">Agriculture Department — 10%</div>
+<div class="role__action">Hill produce aggregation and marketing</div>
+</div>
+</div>
+</div>
+</div>
+    <div class="card card--localgov"><div class="card__head"><span class="card__dot card__dot--accent"></span><span class="card__title">City Latte — Urban Local Body</span></div><div class="card__body"><div class="roles-grid"><div class="role-item"><div class="role__name"><a href="ulbs/tirupathur/index.html">Tirupathur</a></div><div class="role__action">City Latte hub — budget, wards, works and schemes to follow</div></div></div></div></div></div>
+<script src="../shared-footer.js"></script>
+</body>
+</html>

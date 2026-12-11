@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Uttara Kannada</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+  --bg: #faf9f7; --surface: #fff; --surface-warm: #f5f0ec;
+  --border: rgba(0,0,0,0.09); --border-bright: rgba(0,0,0,0.18);
+  --text: #1c1917; --text-dim: #78716c; --text-bright: #0c0a09;
+  --accent: #b05529; --accent-dim: rgba(194,65,12,0.09);
+  --sage: #65a30d; --sage-dim: rgba(101,163,13,0.1);
+  --amber: #d97706; --amber-dim: rgba(217,119,6,0.1);
+  --red: #dc2626; --red-dim: rgba(220,38,38,0.08);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: var(--font-body); background: var(--bg); color: var(--text);
+  line-height: 1.5; overflow-wrap: break-word;
+}
+
+/* ---- HEADER ---- */
+.header {
+  max-width: 1190px; margin: 0 auto; padding: 32px 24px 21px;
+  border-bottom: 1px solid rgba(0,0,0,0.16);
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 28px;
+}
+.header__logo { height: 104px; width: auto; margin: 0; mix-blend-mode: multiply; flex-shrink: 0;  position: relative; top: -2px;}
+.header__text { min-width: 0; }
+@media (max-width: 640px) { .header { flex-direction: column-reverse; align-items: flex-start; gap: 12px; } .header__logo { width: 88px; } }
+
+.header__eyebrow {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 2.5px; color: var(--accent);
+  margin-bottom: 8px;
+}
+.header__title {
+  font-family: var(--font-display); font-size: 38px; font-weight: 400;
+  line-height: 1.05; color: var(--text-bright); margin-bottom: 4px;
+}
+.header__sub {
+  font-family: var(--font-display); font-style: italic; font-size: 17px;
+  color: var(--text-dim);
+}
+
+/* ---- 8-CARD GRID ---- */
+.grid {
+  max-width: 1190px; margin: 0 auto; padding: 20px 24px 60px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
+
+/* Card spanning */
+.card--baseline { grid-column: 1 / -1; grid-row: 1; }
+.card--strengths { grid-column: 1 / 3; grid-row: 2; }
+.card--challenges { grid-column: 3 / 5; grid-row: 2; }
+.card--opportunities { grid-column: 5 / 7; grid-row: 2; }
+.card--goals { grid-column: 1 / 3; grid-row: 3; }
+.card--programs { grid-column: 3 / 5; grid-row: 3; }
+.card--industries { grid-column: 5 / 7; grid-row: 3; }
+.card--roles { grid-column: 1 / -1; grid-row: 4; }
+
+/* ---- CARD ---- */
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 0; overflow: hidden;
+  display: flex; flex-direction: column;
+  animation: fadeUp 0.4s ease-out both;
+  animation-delay: calc(var(--i, 0) * 0.08s);
+}
+.card__head {
+  padding: 14px 18px 10px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 8px;
+}
+.card__dot {
+  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+}
+.card__dot--sage { background: var(--sage); }
+.card__dot--red { background: var(--red); }
+.card__dot--accent { background: var(--accent); }
+.card__dot--amber { background: var(--amber); }
+.card__dot--neutral { background: var(--text-dim); }
+.card__title {
+  font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 2px; color: var(--text-bright);
+}
+.card__body {
+  padding: 14px 18px; flex: 1; overflow-y: auto;
+}
+.card--scroll .card__body { max-height: 380px; }
+
+/* ---- BASELINE ---- */
+.baseline-grid {
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px;
+}
+.baseline-item {
+  text-align: center; padding: 8px 4px;
+}
+.baseline-item__val {
+  font-size: 23px; font-weight: 700; color: var(--text-bright);
+  font-variant-numeric: tabular-nums; line-height: 1.1;
+}
+.baseline-item__val small { font-size: 14px; font-weight: 500; }
+.baseline-item__label {
+  font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim);
+  margin-top: 4px;
+}
+.baseline-item__year {
+  display: inline-block; font-family: var(--font-mono); font-size: 9px;
+  font-weight: 500; color: var(--accent); background: var(--accent-dim);
+  padding: 1px 5px; border-radius: 3px; margin-top: 3px;
+  letter-spacing: 0.3px;
+}
+.baseline-item__delta {
+  font-family: var(--font-mono); font-size: 10px; margin-top: 2px; color: var(--red);
+}
+.baseline-item__delta--good { color: var(--sage); }
+
+/* ---- LIST ITEMS ---- */
+.item {
+  padding: 8px 0; border-bottom: 1px solid var(--border);
+}
+.item:last-child { border-bottom: none; }
+.item__title {
+  font-size: 14px; font-weight: 600; color: var(--text-bright);
+  line-height: 1.3; margin-bottom: 2px;
+}
+.item__desc {
+  font-size: 13px; color: var(--text-dim); line-height: 1.45;
+}
+
+/* ---- GOALS ---- */
+.goal-row {
+  padding: 8px 0; border-bottom: 1px solid var(--border);
+}
+.goal-row:last-child { border-bottom: none; }
+.goal__headline {
+  font-family: var(--font-mono); font-size: 14px; font-weight: 700;
+  color: var(--red); line-height: 1.3;
+}
+.goal__headline .arrow { color: inherit; }
+.goal__headline .target { color: inherit; }
+.goal__desc { font-size: 13px; color: var(--text-dim); margin-top: 2px; line-height: 1.4; }
+
+/* ---- PROGRAMS ---- */
+.prog-row {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.prog-row:last-child { border-bottom: none; }
+.prog__name { font-size: 14px; font-weight: 600; color: var(--text-bright); line-height: 1.3; margin-bottom: 5px; }
+.prog__meta { display: flex; align-items: center; gap: 10px; }
+.prog__status {
+  font-family: var(--font-mono); font-size: 12px; color: var(--text-dim);
+  line-height: 1.35; white-space: normal;
+}
+.prog__bar {
+  width: 70px; height: 5px; background: var(--surface-warm);
+  border-radius: 3px; overflow: hidden; flex-shrink: 0;
+}
+.prog__bar-fill { height: 100%; border-radius: 3px; background: var(--accent); }
+.prog__bar-fill--high { background: var(--sage); }
+.prog__bar-fill--mid { background: var(--amber); }
+
+/* ---- INDUSTRIES ---- */
+.ind-row {
+  padding: 10px 0; border-bottom: 1px solid var(--border);
+}
+.ind-row:last-child { border-bottom: none; }
+.ind__top {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 4px;
+}
+.ind__name { font-size: 15px; font-weight: 700; color: var(--text-bright); }
+.ind__badge {
+  font-family: var(--font-mono); font-size: 9.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px; padding: 2px 7px;
+  border-radius: 4px;
+}
+.ind__badge--highest { background: var(--sage-dim); color: var(--sage); }
+.ind__badge--high { background: var(--accent-dim); color: var(--accent); }
+.ind__badge--med-high { background: var(--amber-dim); color: var(--amber); }
+.ind__stats { font-family: var(--font-mono); font-size: 12px; color: var(--text-dim); margin-bottom: 3px; }
+.ind__note { font-size: 12px; color: var(--text-dim); line-height: 1.4; }
+
+/* ---- ROLES ---- */
+.roles-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+}
+.role-item {
+  padding: 10px 12px; background: var(--surface-warm); border-radius: 8px;
+}
+.role__name {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.2px; color: var(--accent);
+  margin-bottom: 4px;
+}
+.role__action { font-size: 13px; color: var(--text); line-height: 1.4; }
+.role-item .role__action + .role__action { margin-top: 4px; }
+
+/* ---- FOOTER ---- */
+.footer { position:relative; 
+  max-width: 1190px; margin: 0 auto; padding: 28px 24px 40px;
+  font-family: var(--font-mono); font-size: 10px; color: var(--text-dim);
+  line-height: 1.7;
+}
+.footer::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; border-top:2px solid #E9B422; border-bottom:2px solid #B3212D; background:rgba(0,0,0,0.12); }
+
+/* ---- ANIMATION ---- */
+@keyframes fadeUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:.01ms !important; } }
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 1024px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .card--baseline { grid-column: 1 / -1; grid-row: auto; }
+  .card--strengths, .card--challenges, .card--opportunities,
+  .card--goals, .card--programs, .card--industries { grid-column: auto; grid-row: auto; }
+  .card--roles { grid-column: 1 / -1; grid-row: auto; }
+  .baseline-grid { grid-template-columns: repeat(3, 1fr); }
+  .roles-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+  .card--strengths, .card--challenges, .card--opportunities,
+  .card--goals, .card--programs, .card--industries,
+  .card--roles { grid-column: 1; grid-row: auto; }
+  .baseline-grid { grid-template-columns: 1fr 1fr; }
+  .roles-grid { grid-template-columns: 1fr; }
+}
+html,body{overflow-x:hidden}
+/* ---- Karnataka state colours ---- */
+.header { border-bottom: none; position: relative; }
+.header::after { content:''; position:absolute; left:0; right:0; bottom:0; height:2px; border-top:4px solid #E9B422; border-bottom:4px solid #B3212D; background:rgba(0,0,0,0.12); }
+/* KDEM cluster card (content as shown on the KDEM mission dashboard) */
+.card--kdem { grid-column: 1 / 3; grid-row: 5; }
+.card--kdem > a { display: flex; flex-direction: column; flex: 1; color: inherit; text-decoration: none; }
+.dc-header { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px; }
+.dc-header h3 { font-family:var(--font-display); font-size:24px; font-weight:400; color:var(--text-bright); }
+.dc-header__link { width:16px; height:16px; opacity:0.35; flex-shrink:0; }
+.dc-sector { font-family:var(--font-mono); font-size:10.5px; font-weight:600; text-transform:uppercase; letter-spacing:1.5px; color:var(--accent); margin-bottom:10px; }
+.dc-metrics { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+.dc-metrics span { font-family:var(--font-mono); font-size:10.5px; padding:3px 8px; border-radius:4px; background:var(--surface-warm); color:var(--text); white-space:nowrap; }
+.status-chip { font-family:var(--font-mono); font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:1.2px; padding:3px 8px; border-radius:4px; display:inline-block; margin-bottom:8px; }
+.status-chip--est { background:#e5efe6; color:#3d6b45; }
+@media (max-width: 1024px) { .card--kdem { grid-column: auto; grid-row: auto; } }
+@media (max-width: 640px) { .card--kdem { grid-column: 1; grid-row: auto; } }
+  .card--region{grid-column:1 / -1 !important}
+  /* section rhythm: a hairline between card rows */
+  .rule-sep{grid-column:1 / -1;border-top:1px solid rgba(0,0,0,.10);margin:0;height:0;align-self:center}
+</style>
+<style>
+/* the City Latte card runs the full width, like Role-based Actions */
+.grid .card--localgov{grid-column:1 / -1 !important}
+</style>
+<style>
+/* no map row on this page: the card grid itself sits below the rule */
+.grid{padding-top:27px !important}
+</style>
+<style>
+/* header rule spacing: bottom-align the header contents so the gap above the rule is the
+   same whether the title is one line or two, and whatever the logo's height */
+.header{align-items:flex-end !important; padding-bottom:21px !important}
+
+/* hero text: one set of settings across the suite, from the Bengaluru South index */
+.hero .eyebrow,.hero .hero__eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.hero h1,.hero .hero__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.hero .hero__sub,.hero .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+.header .header__eyebrow,.header .eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.header h1,.header .header__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.header .header__sub,.header .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+
+/* the hero title in terracotta */
+.hero h1,.hero .hero__title,.header h1,.header .header__title{color:var(--accent,#b05529) !important}
+
+/* the first block under the hero starts 30px below it */
+.hero,.header{margin-bottom:30px !important}
+.hero + .grid,.header + .grid,.hero + .toprow,.header + .toprow,.hero + .toprow3,.header + .toprow3,.hero + .kpi-grid,.header + .kpi-grid,.hero + .camp-grid,.header + .camp-grid,.hero + .section,.header + .section,.hero + .tabbar,.header + .tabbar,.hero + .exportbar,.header + .exportbar,.hero + .panel,.header + .panel,.hero + .tablewrap,.header + .tablewrap,.hero + .wrap,.header + .wrap,.hero + .companions,.header + .companions,.hero + .reviewbar,.header + .reviewbar,.hero + .toolbar,.header + .toolbar,.hero + .ihome,.header + .ihome,.hero + .facts,.header + .facts,.hero + .cards,.header + .cards,.hero + .legend,.header + .legend,.hero + .note,.header + .note{padding-top:0 !important;margin-top:0 !important}
+
+/* logo heights: 104px for the two marks, 80px for Re Gen */
+.hero__logo,.header__logo{height:104px !important}
+/* section rules on their own grid row, between the card rows */
+@media (min-width:1025px){
+  .grid .card--baseline{grid-row:1 !important}
+  .grid .card--strengths{grid-row:3 !important}
+  .grid .card--challenges{grid-row:3 !important}
+  .grid .card--opportunities{grid-row:3 !important}
+  .grid .card--goals{grid-row:5 !important}
+  .grid .card--programs{grid-row:5 !important}
+  .grid .card--industries{grid-row:5 !important}
+  .grid .card--roles{grid-row:7 !important}
+  .grid .card--kdem{grid-row:9 !important}
+  .grid .card--localgov{grid-row:11 !important}
+  .rule-sep{position:static !important;grid-column:1 / -1 !important;height:0 !important;border:0 !important;border-top:1px solid rgba(0,0,0,.22) !important;margin:0 !important;background:none !important;transform:none !important;align-self:center !important}
+}
+@media (max-width:1024px){ .rule-sep{display:none !important} }
+</style>
+</head>
+<body>
+<!-- HEADER -->
+<header class="header">
+<div class="header__text">
+<div class="header__eyebrow">Coastal &amp; Western Ghats Region · Karnataka</div>
+<h1 class="header__title">Uttara Kannada</h1>
+<p class="header__sub">Karnataka's green coast — 79% forest, Asia's largest naval base, Jog Falls and Gokarna's beaches</p>
+</div>
+<img alt="District Mocha" class="header__logo" src="../logos/dmocha.jpg"/>
+</header>
+<!-- 8-CARD GRID -->
+<div class="grid">
+<!-- 1. BASELINE -->
+    <div class="card card--baseline" style="--i:0">
+<div class="card__head">
+<span class="card__dot card__dot--neutral"></span>
+<span class="card__title">Baseline</span>
+</div>
+<div class="card__body">
+<div class="baseline-grid">
+<div class="baseline-item">
+<div class="baseline-item__val">17.5<small> L</small></div>
+<div class="baseline-item__label">Population</div>
+<div class="baseline-item__year">2026 proj.</div>
+<div class="baseline-item__delta">140/km²</div>
+</div>
+<div class="baseline-item">
+<div class="baseline-item__val">₹2.95<small> L</small></div>
+<div class="baseline-item__label">Per Capita Income</div>
+<div class="baseline-item__year">2024-25</div>
+<div class="baseline-item__delta">vs state avg ₹3.86L</div>
+</div>
+<div class="baseline-item">
+<div class="baseline-item__val">₹48,509<small> Cr</small></div>
+<div class="baseline-item__label">GDDP</div>
+<div class="baseline-item__year">2024-25</div>
+<div class="baseline-item__delta">vs ₹44,205 Cr 2023-24</div>
+</div>
+<div class="baseline-item">
+<div class="baseline-item__val">90.3<small> %</small></div>
+<div class="baseline-item__label">Literacy (age 7+)</div>
+<div class="baseline-item__year">PLFS 2023-24</div>
+<div class="baseline-item__delta baseline-item__delta--good">84.1% in 2011 base counts</div>
+</div>
+<div class="baseline-item">
+<div class="baseline-item__val">0.610</div>
+<div class="baseline-item__label">HDI</div>
+<div class="baseline-item__year">2022</div>
+<div class="baseline-item__delta">upper-middle band (est.)</div>
+</div>
+<div class="baseline-item">
+<div class="baseline-item__val">17/21/63</div>
+<div class="baseline-item__label">Agri/Ind/Ser %</div>
+<div class="baseline-item__year">2024-25</div>
+<div class="baseline-item__delta">services-led, forest economy</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 2. STRENGTHS -->
+<div class="rule-sep" aria-hidden="true" style="grid-row:2"></div><div class="rule-sep" aria-hidden="true" style="grid-row:4"></div><div class="rule-sep" aria-hidden="true" style="grid-row:6"></div><div class="rule-sep" aria-hidden="true" style="grid-row:8"></div><div class="rule-sep" aria-hidden="true" style="grid-row:10"></div><div class="card card--strengths card--scroll" style="--i:1">
+<div class="card__head">
+<span class="card__dot card__dot--sage"></span>
+<span class="card__title">Strengths</span>
+</div>
+<div class="card__body">
+<div class="item"><div class="item__title">90.3% Literacy — 2nd Highest in Karnataka</div><div class="item__desc">PLFS 2023-24 shows only Dakshina Kannada higher; a deep education culture across Konkani/Kannada towns</div></div>
+<div class="item"><div class="item__title">79.2% Forest Cover — Western Ghats Core</div><div class="item__desc">One of India's most forested districts; biodiversity hotspot with five major west-flowing rivers</div></div>
+<div class="item"><div class="item__title">INS Kadamba — Asia's Largest Naval Base</div><div class="item__desc">Project Seabird at Karwar is a strategic national asset driving local service and defence-linked demand</div></div>
+<div class="item"><div class="item__title">Kaiga Nuclear Power Station</div><div class="item__desc">4 × 220 MW PHWR plant on the Kali river; a clean-energy anchor with expansion potential</div></div>
+<div class="item"><div class="item__title">Jog Falls on the Sharavati</div><div class="item__desc">India's highest plunge waterfall sits on the district border — the flagship Ghats attraction</div></div>
+<div class="item"><div class="item__title">Gokarna &amp; Murudeshwar Beach-Temple Circuit</div><div class="item__desc">Globally known beach-temple destinations drawing both pilgrims and international travellers</div></div>
+<div class="item"><div class="item__title">Dandeli Wildlife &amp; White-Water Tourism</div><div class="item__desc">Kali river rafting, hornbill forests and the Black Panther corridor — a mature adventure base</div></div>
+<div class="item"><div class="item__title">West Coast Paper Mills (Dandeli)</div><div class="item__desc">One of India's largest integrated paper mills, anchoring the forest-products industry</div></div>
+</div>
+</div>
+<!-- 3. CHALLENGES -->
+<div class="card card--challenges card--scroll" style="--i:2">
+<div class="card__head">
+<span class="card__dot card__dot--red"></span>
+<span class="card__title">Challenges</span>
+</div>
+<div class="card__body">
+<div class="item"><div class="item__title">Development vs Forest Regulation</div><div class="item__desc">79% forest cover means CRZ/Forest-Act constraints on roads, industry and even housing</div></div>
+<div class="item"><div class="item__title">Flood &amp; Landslide Vulnerability</div><div class="item__desc">2019 and 2021 Ghats disasters; 4,150 mm rainfall (2024-25) recurrently cuts off hill towns</div></div>
+<div class="item"><div class="item__title">PCI Below State Average</div><div class="item__desc">₹2.95L vs ₹3.86L — strategic installations generate limited local income</div></div>
+<div class="item"><div class="item__title">Poor Interior Rail Connectivity</div><div class="item__desc">Konkan Railway hugs the coast; Sirsi–Siddapur–Yellapur interiors depend on winding ghats roads</div></div>
+<div class="item"><div class="item__title">Fishing Zones Restricted by Navy</div><div class="item__desc">Karwar naval exclusion zones squeeze traditional fishing grounds</div></div>
+<div class="item"><div class="item__title">Youth Out-Migration to Cities</div><div class="item__desc">Educated youth leave for Bengaluru and Goa; few local professional jobs</div></div>
+<div class="item"><div class="item__title">Naxal-Era Legacy in Ghats Fringe</div><div class="item__desc">Historical left-wing extremism kept some Ghats villages underserved; recovery is recent</div></div>
+</div>
+</div>
+<!-- 4. OPPORTUNITIES -->
+    <div class="card card--opportunities card--scroll" style="--i:3">
+<div class="card__head">
+<span class="card__dot card__dot--accent"></span>
+<span class="card__title">Opportunities</span>
+</div>
+<div class="card__body">
+<div class="item"><div class="item__title">Karwar Defence-Ecosystem Development</div><div class="item__desc">Naval-base ancillaries, naval township services and a growing security-industry cluster</div></div>
+<div class="item"><div class="item__title">Kaiga Expansion (2 × 700 MW Proposed)</div><div class="item__desc">Nuclear expansion would multiply direct and contractor employment at Mallapur</div></div>
+<div class="item"><div class="item__title">Gokarna–Dandeli–Jog Eco-Circuit</div><div class="item__desc">Bundle beach, wildlife and waterfall destinations into one branded Western Ghats-coast circuit</div></div>
+<div class="item"><div class="item__title">Non-Timber Forest Produce Value Chains</div><div class="item__desc">Sirsi banana, cashew, pepper, garcinia, apiaries — a forest-livelihoods economy</div></div>
+<div class="item"><div class="item__title">Blue Economy: Karwar Port &amp; Fisheries</div><div class="item__desc">Modernise the fishing harbour and port; deep-sea and value-added marine lines</div></div>
+<div class="item"><div class="item__title">Paper &amp; Bamboo Industry Expansion</div><div class="item__desc">West Coast Paper Mills plus bamboo and areca-based fibre ventures</div></div>
+<div class="item"><div class="item__title">Carbon &amp; Ecological Finance</div><div class="item__desc">Ghats conservation financed through carbon credits and eco-service payments</div></div>
+</div>
+</div>
+<!-- 5. GOALS -->
+<div class="card card--goals" style="--i:4">
+<div class="card__head">
+<span class="card__dot card__dot--accent"></span>
+<span class="card__title">Goals</span>
+</div>
+<div class="card__body">
+<div class="goal-row">
+<div class="goal__headline">HDI: 0.610 <span class="arrow">→</span> <span class="target">0.680</span></div>
+<div class="goal__desc">Convert literacy strength into income and health outcomes by 2030</div>
+</div>
+<div class="goal-row">
+<div class="goal__headline">PCI: ₹2.95L <span class="arrow">→</span> <span class="target">₹4.50L</span></div>
+<div class="goal__desc">Close two-thirds of the gap to the state average via defence and tourism</div>
+</div>
+<div class="goal-row">
+<div class="goal__headline">Tourism: <span class="arrow">→</span> <span class="target">₹1,500 Cr circuit</span></div>
+<div class="goal__desc">Establish the Gokarna–Dandeli–Jog branded circuit with supporting infrastructure</div>
+</div>
+<div class="goal-row">
+<div class="goal__headline">Forest Economy: <span class="arrow">→</span> <span class="target">₹500 Cr NTFP</span></div>
+<div class="goal__desc">Build NTFP and forest-livelihood value chains (banana, cashew, garcinia)</div>
+</div>
+</div>
+</div>
+<!-- 6. CORE PROGRAMS -->
+<div class="card card--programs card--scroll" style="--i:5">
+<div class="card__head">
+<span class="card__dot card__dot--amber"></span>
+<span class="card__title">Core Programs</span>
+</div>
+<div class="card__body">
+<div class="prog-row"><div class="prog__name">INS Kadamba Support Infrastructure</div><div class="prog__meta"><div class="prog__bar"><div class="prog__bar-fill prog__bar-fill--high" style="width:60%"></div></div><span class="prog__status">naval township + ancillary</span></div></div>
+<div class="prog-row"><div class="prog__name">Kaiga Expansion (Proposed)</div><div class="prog__meta"><div class="prog__bar"><div class="prog__bar-fill prog__bar-fill--" style="width:20%"></div></div><span class="prog__status">2 × 700 MW NPCIL plan</span></div></div>
+<div class="prog-row"><div class="prog__name">Gokarna–Murudeshwar Beach Works</div><div class="prog__meta"><div class="prog__bar"><div class="prog__bar-fill prog__bar-fill--mid" style="width:45%"></div></div><span class="prog__status">amenities + access</span></div></div>
+<div class="prog-row"><div class="prog__name">Dandeli Eco-Tourism Development</div><div class="prog__meta"><div class="prog__bar"><div class="prog__bar-fill prog__bar-fill--high" style="width:50%"></div></div><span class="prog__status">Kali rafting + sanctuary</span></div></div>
+<div class="prog-row"><div class="prog__name">Karwar Fishing Harbour Modernisation</div><div class="prog__meta"><div class="prog__bar"><div class="prog__bar-fill prog__bar-fill--mid" style="width:30%"></div></div><span class="prog__status">PMMSY works</span></div></div>
+<div class="prog-row"><div class="prog__name">Western Ghats Disaster Resilience</div><div class="prog__meta"><div class="prog__bar"><div class="prog__bar-fill prog__bar-fill--mid" style="width:35%"></div></div><span class="prog__status">flood + landslide works</span></div></div>
+</div>
+</div>
+<!-- 7. INDUSTRIES -->
+    <div class="card card--industries" style="--i:6">
+<div class="card__head">
+<span class="card__dot card__dot--accent"></span>
+<span class="card__title">4 Industries (₹3,500 Cr)</span>
+</div>
+<div class="card__body">
+<div class="ind-row">
+<div class="ind__top">
+<span class="ind__name">Defence &amp; Nuclear Energy</span>
+<span class="ind__badge ind__badge--highest">Highest</span>
+</div>
+<div class="ind__stats">₹1,500 Cr · 36-60 months</div>
+<div class="ind__note">INS Kadamba naval base plus Kaiga nuclear station expansion</div>
+</div>
+<div class="ind-row">
+<div class="ind__top">
+<span class="ind__name">Paper &amp; Forest Products</span>
+<span class="ind__badge ind__badge--high">High</span>
+</div>
+<div class="ind__stats">₹800 Cr · 18-36 months</div>
+<div class="ind__note">West Coast Paper Mills and bamboo/areca fibre ventures</div>
+</div>
+<div class="ind-row">
+<div class="ind__top">
+<span class="ind__name">Eco, Beach &amp; Heritage Tourism</span>
+<span class="ind__badge ind__badge--high">High</span>
+</div>
+<div class="ind__stats">₹700 Cr · 12-24 months</div>
+<div class="ind__note">Gokarna, Murudeshwar, Dandeli, Jog, Yana, Netrani circuits</div>
+</div>
+<div class="ind-row">
+<div class="ind__top">
+<span class="ind__name">Marine Fisheries &amp; Coastal Trade</span>
+<span class="ind__badge ind__badge--med-high">Med-High</span>
+</div>
+<div class="ind__stats">₹500 Cr · 18 months</div>
+<div class="ind__note">Karwar and Honnavar harbours; value-added marine lines</div>
+</div>
+</div>
+</div>
+<!-- 8. ROLE-BASED ACTIONS -->
+<div class="card card--roles" style="--i:7">
+<div class="card__head">
+<span class="card__dot card__dot--neutral"></span>
+<span class="card__title">Role-based Actions</span>
+</div>
+<div class="card__body">
+<div class="roles-grid">
+<div class="role-item">
+<div class="role__name">District Collector — 25%</div>
+<div class="role__action">Naval-base coordination and disaster resilience</div>
+</div>
+<div class="role-item">
+<div class="role__name">Forest Officer — 20%</div>
+<div class="role__action">NTFP value chains and conservation-linked livelihoods</div>
+</div>
+<div class="role-item">
+<div class="role__name">Tourism Officer — 20%</div>
+<div class="role__action">Gokarna–Dandeli–Jog circuit development</div>
+</div>
+<div class="role-item">
+<div class="role__name">Industries Officer — 15%</div>
+<div class="role__action">Kaiga and paper-mill ecosystem facilitation</div>
+</div>
+<div class="role-item">
+<div class="role__name">Fisheries Officer — 10%</div>
+<div class="role__action">Karwar zone management and PMMSY works</div>
+</div>
+<div class="role-item">
+<div class="role__name">Education Officer — ongoing</div>
+<div class="role__action">Skill development for defence and blue economy</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 9. KDEM — MANGALURU CLUSTER -->
+    <div class="card card--kdem" style="--i:8">
+<a href="missions/kdem-mangaluru.html">
+<div class="card__head">
+<span class="card__dot card__dot--accent"></span>
+<span class="card__title">Karnataka Digital Economy Mission</span>
+</div>
+<div class="card__body">
+<div class="dc-header">
+<h3>Mangaluru</h3>
+<img alt="" class="dc-header__link" src="../external-link.png"/>
+</div>
+<span class="status-chip status-chip--est">Established</span>
+<div class="dc-sector">Fintech, ESDM, data centres — the Silicon Beach of India</div>
+<div class="dc-metrics">
+<span>250+ companies</span><span>28,000 jobs</span><span>₹40,000 Cr exports by 2034</span><span>AI DC hub</span>
+</div>
+</div>
+</a>
+</div>
+    <div class="card card--localgov"><div class="card__head"><span class="card__dot card__dot--accent"></span><span class="card__title">City Latte — Urban Local Body</span></div><div class="card__body"><div class="roles-grid"><div class="role-item"><div class="role__name"><a href="ulbs/karwar/index.html">Karwar</a></div><div class="role__action">City Latte hub — budget, wards, works and schemes to follow</div></div></div></div></div>
+    <!-- RE GEN — REGION -->
+    <div class="card card--localgov card--region" style="--i:10">
+      <div class="card__head">
+        <span class="card__dot card__dot--sage"></span>
+        <span class="card__title">Re Gen — Region</span>
+      </div>
+      <div class="card__body">
+        <div class="roles-grid">
+          <div class="role-item">
+            <div class="role__name"><a href="regions/karavali.html" style="color:var(--ink);text-decoration:none;">Karavali</a></div>
+            <div class="role__action">Region hub — baseline, systems, nature value and risk, value chains, and the cities that anchor it</div>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+<!-- FOOTER -->
+<script src="../shared-footer.js"></script>
+</body>
+</html
+    
+>

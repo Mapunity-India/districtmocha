@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<!-- lion-landscape | built 2026-11-10 08:32 IST -->
+
+<!-- koraput-plateau | built 2026-11-07 19:54 IST -->
+<!-- mahanadi-delta | built 2026-11-06 21:22 IST -->
+<html lang="en">
+<head>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>The Lion Landscape</title>
+<style>
+:root {
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+
+  --bg: #faf9f7;
+  --surface: #ffffff;
+  --surface-warm: #f5f0ec;
+  --border: rgba(0, 0, 0, 0.09);
+  --border-bright: rgba(0, 0, 0, 0.18);
+  --text: #1c1917;
+  --text-dim: #78716c;
+  --text-bright: #0c0a09;
+
+  --accent: #b05529;
+  --accent-dim: rgba(194, 65, 12, 0.09);
+  --sage: #65a30d;
+  --sage-dim: rgba(101, 163, 13, 0.1);
+  --amber: #d97706;
+  --amber-dim: rgba(217, 119, 6, 0.1);
+  --red: #dc2626;
+  --red-dim: rgba(220, 38, 38, 0.08);
+
+  --max-w: 1190px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+.page {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+/* ---------- HERO ---------- */
+.hero { padding: 20px 0 21px;
+  border-bottom: 1px solid rgba(0,0,0,0.16);
+  margin-bottom: 20px;
+  position: relative;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 28px;
+}
+.hero__logo { height: 83px; width: auto; margin: 0; mix-blend-mode: multiply; flex-shrink: 0; position: relative; top: -2px; }
+.hero__text { min-width: 0; }
+@media (max-width: 640px) { .hero { flex-direction: column-reverse; align-items: flex-start; gap: 12px; } .hero__logo { width: 84px; } }
+
+/* no tint behind the hero: the page background shows through */
+.hero::before{content:none !important}
+.hero__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.5px;
+  color: var(--text-bright);
+  margin-bottom: 2px;
+}
+.hero__sub {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--text-dim);
+  margin-bottom: 0;
+}
+.hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+.hero__meta span::before {
+  content: '—';
+  color: var(--accent);
+  margin-right: 6px;
+}
+
+/* ---------- SECTIONS ---------- */
+.section {
+  margin-bottom: 32px;
+}
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.section-label::before {
+  content: '';
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--text-bright);
+  margin-bottom: 4px;
+  letter-spacing: -0.3px;
+}
+.section-intro {
+  font-size: 13px;
+  color: var(--text-dim);
+  max-width: 820px;
+  margin-bottom: 14px;
+}
+
+/* ---------- KPI CARDS ---------- */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+}
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 18px;
+  animation: fadeScale 0.4s ease-out both;
+  animation-delay: calc(var(--i, 0) * 0.07s);
+}
+.kpi--hero {
+  background: linear-gradient(135deg, var(--surface) 92%, var(--accent-dim));
+  border-color: rgba(194,65,12,0.25);
+}
+.kpi__value {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-bright);
+}
+.kpi__value small { font-size: 18px; font-weight: 500; margin-left: 5px; }
+.kpi__label {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-dim);
+  margin-top: 7px;
+}
+.kpi__delta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  margin-top: 4px;
+  color: var(--red);
+}
+.kpi__delta--good { color: var(--sage); }
+
+/* ---------- GAP PANEL ---------- */
+.gap-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.gap-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 26px;
+}
+.gap-card h4 {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-dim);
+  margin-bottom: 18px;
+}
+.chart-row {
+  display: grid;
+  grid-template-columns: 90px 1fr 62px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.chart-label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text);
+}
+.chart-track {
+  height: 18px;
+  background: var(--surface-warm);
+  border-radius: 4px;
+  position: relative;
+  overflow: visible;
+}
+.chart-fill {
+  height: 100%;
+  border-radius: 4px;
+  animation: growBar 0.8s ease-out both;
+  transform-origin: left;
+}
+.chart-marker {
+  position: absolute;
+  top: -3px; bottom: -3px;
+  width: 2px;
+  background: var(--text-dim);
+  border-radius: 1px;
+  opacity: 0.6;
+}
+.chart-marker::after {
+  content: 'state avg';
+  position: absolute;
+  top: -14px; left: -18px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--text-dim);
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+}
+.chart-row:first-of-type .chart-marker::after { display: block; }
+.chart-marker::after { display: none; }
+.chart-val {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: right;
+  color: var(--text-bright);
+}
+.chart-row--empty .chart-track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px dashed var(--border);
+}
+.chart-row--empty .chart-track span {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.dim { color: var(--text-dim); }
+
+/* ---------- TABLE ---------- */
+.table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.data-table th {
+  background: var(--surface-warm);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--text-dim);
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 2px solid var(--border-bright);
+  white-space: nowrap;
+}
+.data-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  color: var(--text);
+}
+.data-table td.num {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.data-table .dist-name {
+  font-weight: 600;
+  color: var(--text-bright);
+  white-space: nowrap;
+}
+.data-table .sector { font-size: 12px; color: var(--text-dim); min-width: 140px; }
+.data-table tbody tr:last-child td { border-bottom: none; }
+.data-table tbody tr { transition: background 0.15s ease; }
+.data-table tbody tr:hover { background: var(--accent-dim); }
+.pci-val { font-weight: 700; color: var(--text-bright); }
+.mini-bar {
+  width: 70px;
+  height: 4px;
+  background: var(--surface-warm);
+  border-radius: 2px;
+  margin-top: 4px;
+  margin-left: auto;
+  margin-right: auto;
+  overflow: hidden;
+}
+.mini-bar-fill { height: 100%; border-radius: 2px; }
+
+/* ---------- BADGES ---------- */
+.badge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.badge--full { background: var(--sage-dim); color: var(--sage); }
+.badge--new { background: rgba(8,145,178,0.1); color: #0891b2; }
+.badge--basic { background: var(--amber-dim); color: var(--amber); }
+.badge--split { background: var(--red-dim); color: var(--red); }
+
+/* ---------- VE CARDS (value chains) ---------- */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+.ve-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+  position: relative;
+  animation: fadeUp 0.45s ease-out both;
+  animation-delay: calc(var(--i, 0) * 0.06s);
+  min-width: 0;
+}
+.ve-card__label {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+  color: var(--accent);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.ve-card__label::before {
+  content: '';
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.vc-card h3, .corridor-card h3, .challenge-card h3 {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 400;
+  color: var(--text-bright);
+  margin-bottom: 8px;
+  letter-spacing: -0.2px;
+}
+.vc-card p, .corridor-card p, .challenge-card p {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.65;
+}
+.vc-districts {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--amber);
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+.vc-leverage {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-dim);
+}
+.vc-leverage span {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--sage);
+  display: block;
+  margin-bottom: 3px;
+}
+
+/* ---------- CORRIDORS ---------- */
+.corridor-card { border-top: 3px solid var(--amber); }
+.corridor-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.corridor-dists { display: flex; gap: 5px; flex-wrap: wrap; }
+.tag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--amber-dim);
+  color: var(--amber);
+  letter-spacing: 0.5px;
+}
+.corridor-status {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text);
+  margin: 10px 0 8px;
+  padding-left: 10px;
+  border-left: 2px solid var(--sage);
+  line-height: 1.5;
+}
+.corridor-impact { color: var(--text-dim); font-size: 12.5px; }
+
+/* ---------- CHALLENGES ---------- */
+.challenge-card { border-left: 3px solid var(--border-bright); }
+.challenge-card--critical { border-left-color: var(--red); background: linear-gradient(180deg, var(--red-dim), var(--surface) 40%); }
+.challenge-card--high { border-left-color: var(--amber); }
+.challenge-card--medium { border-left-color: var(--border-bright); }
+.challenge-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.sev-badge {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.sev--critical { background: var(--red-dim); color: var(--red); }
+.sev--high { background: var(--amber-dim); color: var(--amber); }
+.sev--medium { background: rgba(0,0,0,0.05); color: var(--text-dim); }
+.ch-stat {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--red);
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+
+/* ---------- FUND ALLOCATION ---------- */
+.fund-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+}
+.fund-row {
+  display: grid;
+  grid-template-columns: 220px 1fr 56px;
+  gap: 14px;
+  align-items: start;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.fund-row:last-child { border-bottom: none; }
+.fund-label {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--text-bright);
+  line-height: 1.4;
+}
+.fund-bar-zone {
+  height: 22px;
+  background: var(--surface-warm);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.fund-bar {
+  height: 100%;
+  border-radius: 5px;
+  animation: growBar 0.8s ease-out both;
+}
+.fund-bar--accent { background: var(--accent); }
+.fund-bar--amber { background: var(--amber); }
+.fund-bar--sage { background: var(--sage); }
+.fund-pct {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-bright);
+  text-align: right;
+}
+.fund-reason {
+  grid-column: 2 / 4;
+  font-size: 12px;
+  color: var(--text-dim);
+  line-height: 1.5;
+  margin-top: -6px;
+}
+
+/* ---------- DISTRICT CARDS ---------- */
+.dc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+.dc-card { border-top: 3px solid var(--sage); }
+.dc-card--new { border-top: 3px solid #0891b2; }
+.dc-card--basic { border-top-color: var(--amber); }
+.dc-card--split { border-top-color: var(--red); }
+.dc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.dc-header__link { width:16px; height:16px; opacity:0.35; flex-shrink:0; }
+.dc-header h3 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--text-bright);
+}
+.dc-sector {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.dc-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.dc-metrics span {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--surface-warm);
+  color: var(--text);
+  white-space: nowrap;
+}
+.dc-note {
+  font-size: 12.5px;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+/* ---------- CALLOUT ---------- */
+.callout {
+  padding: 20px 24px;
+  border-radius: 10px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-dim);
+  margin: 24px 0 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--text);
+}
+.callout strong { color: var(--accent); }
+
+/* ---------- FOOTER ---------- */
+.footer{position:relative; 
+  margin-top: 60px;
+  padding-top:32px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-dim);
+  line-height: 1.8;max-width:640px;margin-left:auto;margin-right:auto}
+.footer::before { content:''; position:absolute; top:0; left:-24px; right:-24px; height:4px; border-top:2px solid #E88B1A; background:#ffffff; border-bottom:2px solid #1F7A33; }
+.footer strong { color: var(--text); }
+
+/* ---------- ANIMATIONS ---------- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeScale {
+  from { opacity: 0; transform: scale(0.93); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes growBar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 800px) {
+  .gap-panel, .grid-2 { grid-template-columns: 1fr; }
+  .fund-row { grid-template-columns: 1fr 56px; }
+  .fund-bar-zone { grid-column: 1 / 3; order: 2; }
+  .fund-reason { grid-column: 1 / 3; }
+  .chart-row { grid-template-columns: 72px 1fr 56px; }
+  body { padding: 0 4px; }
+}
+html,body{overflow-x:hidden}
+/* ---- Karnataka state colours ---- */
+.hero { border-bottom: none; }
+
+
+  /* ---- doorway row: map, districts, cities (standard across region pages) ---- */
+  .ihome{margin:26px 0 32px;display:grid;
+    grid-template-columns:calc((100% - 56px) / 5 * 2 + 14px) minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch;
+    grid-auto-rows:minmax(0,430px)}
+  .panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;
+    display:flex;flex-direction:column;height:100%}
+  .panel__head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+    padding:12px 16px;border-bottom:1px solid var(--border)}
+  .panel__title{font-family:var(--font-mono);font-size:12.5px;letter-spacing:.8px;
+    text-transform:uppercase;color:#8a3d1c;font-weight:700}
+  .panel__body{flex:1 1 auto;min-height:0;overflow-y:auto;position:relative}
+  .panel--map .panel__body{overflow:hidden}
+  .rows .row{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:0 6px 0 16px;border-bottom:1px solid var(--border)}
+  .rows .row:hover{background:var(--surface-warm)}
+  .rows .row .nm{flex:1;padding:9px 0;font-size:13.5px;color:var(--text)}
+  .row .open{flex:none;display:inline-flex;align-items:center;justify-content:center;
+    width:26px;height:26px;border-radius:6px;opacity:.8;transition:opacity .12s,background .12s}
+  .row .open:hover{opacity:1;background:#e9e2d6}
+  .row .open .ico{width:15px;height:15px;display:block;color:var(--text)}
+  .imap__svg{width:100%;height:100%;display:block}
+  .inset{position:absolute;right:20px;bottom:20px;width:96px;height:110px;
+    background:#fff;border:1px solid #cccccc;border-radius:8px;
+    box-shadow:0 3px 10px rgba(0,0,0,.14);padding:5px}
+  .inset__svg{width:100%;height:100%;display:block}
+  @media (max-width:900px){ .ihome{grid-template-columns:1fr;grid-auto-rows:auto} }
+
+  /* summary band: the five numbers read as the region's totals, the cards below as its members */
+  .kpi{background:var(--surface-warm);border-color:rgba(0,0,0,.12)}
+  .kpi--hero{background:var(--surface-warm)}
+
+  /* section rhythm: a hairline above each section, more air above it than below */
+  .section{border-top:1px solid rgba(0,0,0,.10);padding-top:26px;margin-top:38px;margin-bottom:38px}
+  .section:first-of-type{border-top:none;padding-top:0;margin-top:0}
+  .dcard__list{list-style:none;margin:6px 0 0;padding:0;font-size:12px;line-height:1.45;color:var(--text-dim)}
+  .dcard__list li{position:relative;padding-left:11px;margin-bottom:1px}
+  .dcard__list li::before{content:'';position:absolute;left:0;top:.55em;width:3px;height:3px;border-radius:50%;background:#c2410c;opacity:.55}
+  .dcard__figs{font-size:25px;font-weight:700;letter-spacing:-.5px;color:var(--text-bright);margin-top:5px;white-space:nowrap}
+  .dcard__figs small{font-size:15px;font-weight:500;margin-left:2px}
+  .dcard__figs .slash{font-weight:400;color:#a8a29e;margin:0 4px}
+  .dcard__list{font-size:13.5px}
+  .vc-meta{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+  .vc-tag{font-family:var(--font-mono);font-size:9.5px;letter-spacing:1.4px;text-transform:uppercase;
+    color:#8a3d1c;background:rgba(194,65,12,.09);padding:2px 7px;border-radius:3px}
+  .vc-meta .vc-districts{margin:0;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.6px;color:#a8551f}
+
+  /* ---- layout carried over from the Malnad page ---- */
+  .section{border-top:1px solid rgba(0,0,0,.10);padding-top:26px;margin-top:38px;margin-bottom:38px}
+  .section:first-of-type{border-top:none;padding-top:0;margin-top:0}
+  .section-label--lg{font-size:18px;letter-spacing:2px;margin-bottom:14px}
+  .kpi{background:var(--surface-warm);border-color:rgba(0,0,0,.12)}
+  .kpi--hero{background:var(--surface-warm)}
+  .gap-panel{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .grid-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .dc-grid,.grid-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .ve-card .dc-note,.ve-card p{font-size:14.5px;line-height:1.65;color:#2b2620}
+  .ve-card h3,.gap-card h4,.fund-head h4{font-family:var(--font-display);font-size:23px;
+    font-weight:400 !important;font-style:normal;letter-spacing:0;text-transform:none;color:#0c0a09;
+    line-height:1.2;margin:0 0 10px;-webkit-font-smoothing:antialiased;font-synthesis:none}
+  .ihome--table{grid-template-columns:calc((100% - 56px) / 5 * 2 + 14px) minmax(0,1fr);gap:14px;grid-auto-rows:auto}
+  .panel__body--table{padding:0;overflow-x:auto;background:var(--surface-warm)}
+  .panel__body--table .data-table{font-size:12.5px}
+  .panel__body--table .data-table td{background:var(--surface)}
+  .panel__body--table .data-table th{font-family:var(--font-mono);font-size:12.5px;letter-spacing:.8px;
+    color:#8a3d1c;font-weight:700;padding-top:13px;padding-bottom:12px;text-align:center}
+  .panel__body--table .data-table th:first-child{text-align:left;padding-left:18px}
+  .panel__body--table .data-table td:first-child{padding-left:18px}
+  .panel__body--table .data-table th:last-child,.panel__body--table .data-table td:last-child{padding-right:18px}
+  .data-table th:first-child,.data-table td:first-child{width:20.5%;max-width:20.5%}
+  .data-table td:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .data-table tr.row-avg td{background:var(--surface);border-top:1px solid rgba(0,0,0,.16);
+    border-bottom:1px solid rgba(0,0,0,.16);font-weight:600;color:var(--text-dim)}
+  .data-table tr.row-avg .row-avg__label{color:var(--accent)}
+  .hero__brandline{font-size:13px;color:var(--text-dim);margin-top:10px;max-width:62ch;line-height:1.6}
+  .nature-strip{display:grid;grid-template-columns:repeat(4,max-content);justify-content:space-between;gap:0 28px;padding:16px 22px;border:1px solid rgba(31,122,51,.28);border-radius:6px;background:rgba(31,122,51,.055)}
+  .nature-item{display:flex;flex-direction:column;gap:3px}
+  .nature-k{font-family:var(--font-mono);font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:#1F7A33;font-weight:700}
+  .nature-v{font-family:var(--font-body);font-size:13.5px;color:#2b2620;line-height:1.4}
+  @media (max-width:760px){.nature-strip{grid-template-columns:repeat(2,max-content);gap:14px 28px}}
+  .sys-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .sys-card{background:rgba(31,122,51,.055);border-color:rgba(31,122,51,.28)}
+  .city-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .city-card{display:block;text-decoration:none;color:inherit;position:relative;padding-right:64px}
+  .city-card__mark{position:absolute;top:18px;right:18px;height:44px;width:auto;opacity:.85}
+  .city-card h3{display:flex;align-items:center;gap:7px}
+  .city-card__link{width:13px;height:13px;opacity:.55}
+  .city-card p{font-size:14.5px;line-height:1.65;color:#2b2620}
+  @media (max-width:760px){.city-grid{grid-template-columns:1fr}}
+  .city-card[data-city="bhubaneswar"]{background:#EDE4D6;border-color:#C9B79B}
+  .city-card[data-city="cuttack"]{background:#E7E9DC;border-color:#B9C2A2}
+  .city-card[data-city="puri"]{background:#F2E2D6;border-color:#D9AE92}
+  .city-card[data-city="paradip"]{background:#E1E6EA;border-color:#A8B6C2}
+  .city-card .dc-sector{color:#7a3b1d}
+  .city-card:hover{transform:translateY(-2px)}
+  /* districts as cards, and the map card matching their height (same rule as the Karnataka regions) */
+  .ihome--table{--h:auto;align-items:stretch}
+  .ihome--table .panel{height:var(--h)}
+  .panel--map .panel__body{display:flex;align-items:center;justify-content:center;padding:8px;background:#f7f3ec}
+  .panel--map .imap__svg{height:100%;width:100%;max-height:100%;max-width:none}
+  .panel--table.is-cards thead{display:none}
+  .panel--table.is-cards .panel__body{padding:12px}
+  .panel--table.is-cards tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .panel--table.is-cards tbody tr{display:block;border:1px solid var(--border);border-radius:10px;
+    background:var(--surface);padding:10px 12px}
+  .panel--table.is-cards tbody tr.t-state{grid-column:1/-1;background:var(--surface-warm);
+    display:flex;flex-wrap:wrap;align-items:center;gap:26px;padding:14px 18px;line-height:1.25}
+  .panel--table.is-cards tbody td{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    border:none;padding:2px 0;font-size:12.5px;background:transparent}
+  .panel--table.is-cards tbody td.dist-name{display:block;font-size:14.5px;font-weight:600;color:var(--text-bright);
+    border-bottom:1px solid var(--border);margin:0 0 6px;padding:0 0 6px;white-space:normal;overflow:visible;
+    text-overflow:clip;width:auto;max-width:none}
+  .panel--table.is-cards tbody td.dist-name a{white-space:normal}
+  .panel--table.is-cards tbody td[data-label]::before{content:attr(data-label);font-family:var(--font-mono);
+    font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim)}
+  .panel--table.is-cards tbody .mini-bar{display:none}
+  .panel--table.is-cards tbody td.num{text-align:right;font-family:var(--font-body);font-size:12.5px}
+  .panel--table.is-cards tbody tr.t-state td{display:inline-flex;gap:6px;border:none;padding:0 4px;background:none}
+  .panel--table.is-cards tbody tr.t-state td.dist-name{display:inline-block;border:none;margin:0;padding:0 4px;
+    font-size:13px;white-space:nowrap}
+  .panel--table.is-cards tbody tr.row-avg{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;
+    gap:26px;padding:14px 18px;line-height:1.25;background:var(--surface-warm)}
+  .panel--table.is-cards tbody tr.row-avg td{display:inline-flex;align-items:center;gap:6px;border:none;padding:0 4px;background:none}
+  .panel--table.is-cards tbody tr.row-avg td.dist-name{display:inline-block;border:none;margin:0;padding:0 4px;
+    font-size:13px;white-space:nowrap}
+  /* the state average sits in its own card, one line, centred vertically */
+  .panel--table.is-cards tbody tr.row-avg,
+  .panel--table.is-cards tbody tr.t-state{
+    grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;
+    gap:24px;background:#ffffff;border:1px solid var(--border);border-radius:10px;
+    padding:14px 14px;line-height:1.2;min-height:58px}
+  .panel--table.is-cards tbody tr.row-avg td,
+  .panel--table.is-cards tbody tr.t-state td{
+    display:inline-flex;align-items:center;gap:6px;border:none;padding:0;background:none;
+    box-shadow:none;font-size:12.5px;line-height:1.2}
+  .panel--table.is-cards tbody tr.row-avg td.dist-name,
+  .panel--table.is-cards tbody tr.t-state td.dist-name,
+  .panel--table.is-cards tbody tr.row-avg td.t-name,
+  .panel--table.is-cards tbody tr.t-state td.t-name{
+    display:inline-block;border:none;margin:0;padding:0;font-size:14px;font-weight:600;
+    color:var(--text-bright);white-space:nowrap}
+  .panel--table.is-cards tbody tr.row-avg{background:#ffffff !important}
+  .panel--table.is-cards tbody tr.t-state{background:#ffffff !important}
+  /* paint the average card with a pseudo-element: row backgrounds do not paint reliably here */
+  .panel--table.is-cards tbody tr.row-avg,
+  .panel--table.is-cards tbody tr.t-state{position:relative;background:none !important;border:none !important;
+    padding:10px 14px 18px;min-height:58px;display:flex;flex-wrap:wrap;align-items:center;gap:24px}
+  .panel--table.is-cards tbody tr.row-avg::before,
+  .panel--table.is-cards tbody tr.t-state::before{
+    content:'';position:absolute;inset:0;background:#ffffff;border:1px solid var(--border);
+    border-radius:10px;box-shadow:none;z-index:0}
+  .panel--table.is-cards tbody tr.row-avg > td,
+  .panel--table.is-cards tbody tr.t-state > td{position:relative;z-index:1}
+  .panel--table.is-cards tbody td:last-child,
+  .panel--table.is-cards tbody td:first-child{padding-right:0;padding-left:0}
+</style>
+<style>
+  .ihome--cards{grid-template-columns:minmax(0,3.4fr) minmax(0,6.6fr);grid-auto-rows:auto}
+  .dcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;align-content:start}
+  .dcard{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;
+    display:flex;flex-direction:column;gap:3px;text-decoration:none;color:inherit;
+    transition:border-color .12s,background .12s}
+  .dcard:hover{border-color:rgba(194,65,12,.35);background:var(--surface-warm)}
+  .dcard__top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .dcard__name{font-family:var(--font-display);font-size:19px;color:var(--text-bright);line-height:1.2}
+  .dcard__open{width:14px;height:14px;display:block;flex:none;color:#c2410c;opacity:.75}
+  .dcard__pci{font-size:23px;font-weight:700;letter-spacing:-.5px;color:var(--text-bright);margin-top:5px;white-space:nowrap}
+  .dcard__pci small{font-size:14px;font-weight:500;margin-left:4px}
+  .dcard__meta{font-family:var(--font-mono);font-size:10px;color:var(--text-dim);line-height:1.6;margin-top:2px}
+  .dcard__sector{font-size:11.5px;color:var(--text-dim);margin-top:auto;padding-top:8px;border-top:1px solid var(--border)}
+  .ucards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  @media (max-width:900px){ .ihome--cards{grid-template-columns:1fr} }
+
+/* hero text: one set of settings across the suite, from the Bengaluru South index */
+.hero .eyebrow,.hero .hero__eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.hero h1,.hero .hero__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.hero .hero__sub,.hero .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+.header .header__eyebrow,.header .eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.header h1,.header .header__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.header .header__sub,.header .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+
+/* the hero title in terracotta */
+.hero h1,.hero .hero__title,.header h1,.header .header__title{color:var(--accent,#b05529) !important}
+
+/* the first block under the hero starts 30px below it */
+.hero,.header{margin-bottom:30px !important}
+.hero + .grid,.header + .grid,.hero + .toprow,.header + .toprow,.hero + .toprow3,.header + .toprow3,.hero + .kpi-grid,.header + .kpi-grid,.hero + .camp-grid,.header + .camp-grid,.hero + .section,.header + .section,.hero + .tabbar,.header + .tabbar,.hero + .exportbar,.header + .exportbar,.hero + .panel,.header + .panel,.hero + .tablewrap,.header + .tablewrap,.hero + .wrap,.header + .wrap,.hero + .companions,.header + .companions,.hero + .reviewbar,.header + .reviewbar,.hero + .toolbar,.header + .toolbar,.hero + .ihome,.header + .ihome,.hero + .facts,.header + .facts,.hero + .cards,.header + .cards,.hero + .legend,.header + .legend,.hero + .note,.header + .note{padding-top:0 !important;margin-top:0 !important}
+
+/* logo heights: 104px for the two marks, 80px for Re Gen */
+.hero__logo,.header__logo{height:104px !important}
+
+/* the Re Gen mark sits a little smaller, bottom-aligned */
+.hero,.header{min-height:147px !important}
+.hero__logo,.header__logo{height:80px !important}
+/* the band matches the rest of the suite */
+.hero::after,.header::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;border-top:4px solid #E88B1A;border-bottom:4px solid #1F7A33;background:rgba(0,0,0,0.12)}
+
+/* no rule between sections: the headings carry the separation */
+.section{border-top:none !important;padding-top:0 !important;margin-top:34px !important;margin-bottom:34px !important}
+
+/* the footer carries the page width, so it does not run to the window edge */
+.footer{max-width:640px;margin:0 auto;padding:28px 24px 40px}
+</style>
+</head>
+<body data-biofocus="yes">
+<div class="page">
+<header class="hero">
+<div class="hero__text">
+<div class="hero__eyebrow">Re Gen · Strategic Development</div>
+<h1 class="hero__title">The Lion Landscape</h1>
+<p class="hero__sub">Junagadh, Gir Somnath, Amreli and Bhavnagar: the only wild population of the Asiatic lion, in the Saurashtra savanna</p>
+</div>
+<img alt="Re Gen" class="hero__logo" src="../../logos/regen-mark.svg"/>
+</header>
+<section class="section">
+<div class="section-label section-label--lg">Baseline</div>
+<div class="kpi-grid"><div class="kpi kpi--hero" style="--i:0"><div class="kpi__value">891<small></small></div><div class="kpi__label">Lions</div><span class="kpi__delta">May 2025, up 32% from 674 in 2020</span></div><div class="kpi kpi--hero" style="--i:1"><div class="kpi__value">66.5<small> L</small></div><div class="kpi__label">Population</div><span class="kpi__delta">four districts, 2011</span></div><div class="kpi kpi--hero" style="--i:2"><div class="kpi__value">868<small></small></div><div class="kpi__label">Of the 891</div><span class="kpi__delta">97% of the population in these four</span></div><div class="kpi kpi--hero" style="--i:3"><div class="kpi__value">4<small></small></div><div class="kpi__label">Constituent districts</div><span class="kpi__delta">the lion range core</span></div></div> </section>
+<section class="section">
+<div class="section-label section-label--lg">Systems</div>
+<div class="sys-grid"><div class="ve-card sys-card" style="--i:0"><div class="dc-sector">Forest</div><h3>Gir, and its satellite blocks</h3><p>Gir National Park and Gir Wildlife Sanctuary hold 384 lions in the core, with Barda and Girnar recolonised and nine satellite populations outside.</p></div><div class="ve-card sys-card" style="--i:1"><div class="dc-sector">Savanna</div><h3>Dry deciduous scrub and grassland</h3><p>Amreli and Bhavnagar hold lions in wasteland, farmland and Prosopis scrub, outside any protected area at all.</p></div><div class="ve-card sys-card" style="--i:2"><div class="dc-sector">Coast</div><h3>The Saurashtra shore</h3><p>Veraval, Somnath and the gulf coast, with the fishing economy and the pilgrimage that goes with it.</p></div><div class="ve-card sys-card" style="--i:3"><div class="dc-sector">Water</div><h3>The Shetrunji and the Narmada canal</h3><p>Rivers that run dry, tanks that silt, and a canal that reaches only part of the landscape.</p></div><div class="ve-card sys-card" style="--i:4"><div class="dc-sector">People</div><h3>The Maldharis and the villages</h3><p>Pastoral communities who have lived with lions for centuries, and whose grazing land is the lion habitat.</p></div><div aria-hidden="true" class="ve-card sys-card sys-card--blank"></div></div> </section>
+<section class="section">
+<div class="section-label section-label--lg">Nature Value and Risk</div>
+<div class="nature-strip"><div class="nature-item"><span class="nature-k">Lions outside forest</span><span class="nature-v">44% of the population</span></div><div class="nature-item"><span class="nature-k">Land use</span><span class="nature-v">wasteland and farmland</span></div><div class="nature-item"><span class="nature-k">Conflict</span><span class="nature-v">rising with the range</span></div><div class="nature-item"><span class="nature-k">Tourism</span><span class="nature-v">four months a year</span></div></div> </section>
+<section class="section">
+<div class="section-label section-label--lg">Cities as Anchors</div>
+<div class="city-grid"><div class="ve-card city-card"><img alt="City Latte" class="city-card__mark" src="../../logos/city-latte.png"/><div class="dc-sector">Junagadh</div><h3>Junagadh</h3><p>The old princely capital under Girnar, with 191 lions around it.</p></div><a class="ve-card city-card" data-city="gir-somnath" style="--i:1"><img alt="City Latte" class="city-card__mark" src="../../logos/city-latte.png"/><div class="dc-sector">Gir Somnath</div><h3>Veraval</h3><p>The fishing harbour and Somnath temple, with Gir on the district side.</p></div><a class="ve-card city-card" data-city="amreli" style="--i:2"><img alt="City Latte" class="city-card__mark" src="../../logos/city-latte.png"/><div class="dc-sector">Amreli</div><h3>Amreli</h3><p>The savanna town that now holds 339 lions, more than any other district.</p></div><a class="ve-card city-card" data-city="bhavnagar" style="--i:3"><img alt="City Latte" class="city-card__mark" src="../../logos/city-latte.png"/><div class="dc-sector">Bhavnagar</div><h3>Bhavnagar<img alt="" class="city-card__link" src="../../external-link.png"/></h3><p>The gulf port and Velavadar, with lions on the shore.</p></div></div>
+<div class="ihome ihome--table">
+<div class="panel panel--map">
+<div class="panel__head"><span class="panel__title">The districts</span></div>
+<div class="panel__body">
+<svg aria-label="The Koraput Plateau within Odisha" class="imap__svg" preserveaspectratio="xMidYMid meet" role="img" viewBox="0 0 400 292" viewbox="0 0 400 312"><path d="M199.7 245.8L189.2 250.2L188.5 251.5L184.7 251.6L184.2 252.8L182.4 253.2L179.2 252.5L178.0 253.7L174.0 252.4L171.5 253.3L171.2 254.9L169.3 254.7L168.3 255.8L149.8 248.5L136.2 240.7L119.5 226.8L91.3 196.4L88.1 194.6L66.0 175.2L51.0 159.0L50.5 157.4L49.6 157.3L48.1 152.6L50.8 146.8L51.1 146.9L52.0 146.9L52.2 146.8L51.0 146.9L51.2 146.2L56.5 141.9L57.5 142.3L55.4 144.6L54.7 144.1L54.5 147.7L57.4 147.8L59.2 146.4L60.3 147.3L59.9 148.6L63.4 145.6L64.6 145.7L64.1 146.9L65.0 147.0L62.9 148.7L63.7 148.9L62.6 150.3L62.0 156.7L60.7 158.3L60.9 160.0L61.6 160.1L63.5 158.9L63.6 158.0L64.3 157.0L65.7 159.1L67.3 158.3L67.0 156.6L68.3 155.5L70.0 155.3L70.0 155.5L70.0 155.5L70.0 155.6L70.0 155.7L70.0 155.9L70.0 156.0L70.1 156.1L70.2 156.2L70.2 156.3L70.8 154.2L73.6 153.1L73.3 151.6L79.1 152.4L82.9 151.2L83.9 149.2L86.5 148.5L87.9 149.8L89.0 149.1L90.2 150.5L91.4 150.5L91.7 148.8L93.8 149.6L94.2 147.3L96.8 147.1L96.4 143.8L98.6 141.7L99.4 143.3L98.8 144.3L99.6 145.3L100.4 144.3L102.4 146.2L102.9 146.7L102.5 148.1L102.5 148.3L102.8 148.5L105.1 144.0L107.5 145.6L108.6 143.6L111.7 143.0L111.9 141.8L114.4 142.7L114.9 140.0L116.4 140.7L120.4 139.5L121.5 140.2L121.2 141.1L123.1 140.6L123.2 141.5L123.4 141.5L123.6 139.9L127.4 139.3L127.1 136.4L132.5 130.9L133.4 126.4L142.0 120.4L145.1 119.6L146.9 115.9L149.7 114.5L150.0 113.6L146.2 112.9L143.2 111.0L146.2 110.5L150.1 111.5L151.4 107.0L154.0 106.7L153.6 105.0L155.7 104.9L159.8 101.2L164.3 99.6L164.5 98.2L166.0 98.4L165.7 99.3L167.5 98.4L167.5 100.2L168.7 100.7L168.3 103.8L168.8 101.8L170.2 100.6L168.3 98.9L169.5 99.2L169.6 98.1L173.0 98.0L176.6 96.5L174.1 96.3L172.3 97.3L170.5 96.6L171.2 95.9L170.3 95.6L172.4 94.6L168.6 93.0L167.3 94.2L164.5 93.2L161.7 95.0L161.8 95.8L157.0 94.6L156.9 96.7L152.5 97.6L147.5 97.6L142.9 95.0L143.4 94.0L142.7 93.8L139.0 94.9L134.9 94.7L132.7 97.5L131.6 97.6L129.0 98.7L128.9 100.9L125.2 106.5L127.7 104.2L129.1 104.1L130.3 110.6L129.4 112.3L126.2 112.8L123.4 111.2L125.8 106.8L125.1 106.7L123.2 109.4L118.0 111.9L116.8 114.0L113.3 115.6L111.1 115.5L109.3 117.1L103.1 118.4L97.5 121.2L93.6 121.9L93.2 121.0L90.7 121.4L88.8 120.5L82.5 121.9L81.3 120.7L78.7 120.9L82.1 123.1L83.6 122.9L82.2 123.3L76.4 120.4L64.7 119.2L64.5 118.3L60.5 117.0L40.3 105.2L44.0 107.1L41.8 105.9L42.2 105.2L40.9 105.2L40.5 104.0L40.3 105.1L36.9 103.8L36.3 103.3L37.2 103.3L37.3 103.9L37.6 104.0L38.1 103.9L38.3 103.6L37.8 103.9L37.0 102.5L38.5 101.2L36.6 101.1L36.1 101.9L33.9 99.3L32.1 99.2L32.1 97.7L30.6 96.3L31.5 96.0L31.2 95.0L28.1 95.8L30.2 94.2L33.3 93.6L34.1 92.1L34.7 92.7L34.7 91.9L33.5 91.7L33.9 90.6L33.1 90.8L34.0 88.7L32.0 89.0L32.2 88.0L30.7 86.8L30.1 89.6L29.4 88.3L30.2 87.5L29.1 87.3L28.1 85.1L23.2 82.2L22.4 80.6L23.4 79.3L22.3 80.3L19.4 74.0L20.0 70.4L21.5 69.4L21.1 68.2L22.3 68.4L22.6 67.6L21.8 67.6L23.2 67.3L24.8 65.3L23.5 64.9L24.1 63.3L25.1 63.0L26.0 64.2L26.6 62.8L27.6 63.2L28.9 62.6L27.8 62.7L28.0 61.9L29.9 61.9L29.0 60.5L30.0 58.5L32.0 58.3L33.7 55.8L32.4 55.1L27.0 56.1L25.3 56.9L22.2 61.5L15.4 62.3L13.8 70.7L6.4 73.3L0.7 71.9L0.5 71.0L0.9 71.6L1.9 71.6L0.0 69.8L0.5 67.8L1.9 67.5L0.3 67.2L1.8 66.3L0.2 63.0L1.6 60.1L2.1 53.1L6.5 49.7L9.8 50.0L10.2 47.4L12.1 46.3L13.5 47.4L36.5 47.1L37.3 26.5L41.2 25.1L43.6 31.8L44.6 31.5L46.3 27.5L48.7 26.0L51.2 30.8L52.5 31.1L58.2 27.8L64.5 30.3L72.1 27.4L83.6 28.3L90.0 26.7L98.6 34.4L117.3 34.4L120.0 32.6L122.7 26.5L136.4 22.9L139.1 23.0L152.1 18.4L154.0 19.3L151.4 22.7L152.8 26.8L152.0 29.3L158.1 31.3L166.9 31.2L173.3 28.8L171.3 26.6L175.9 23.2L178.4 22.1L181.9 22.9L184.4 20.3L187.0 19.5L187.2 18.6L185.8 17.6L179.1 17.0L179.6 12.0L178.4 10.7L179.1 5.7L185.4 1.5L197.5 6.1L201.3 3.3L202.0 5.2L203.2 5.5L209.7 2.1L217.8 2.3L220.8 4.6L229.5 2.2L230.7 3.6L230.4 5.4L233.3 6.5L234.6 1.9L237.6 2.5L237.4 4.0L238.9 5.0L242.0 3.5L242.3 1.1L246.6 0.0L248.1 0.4L248.4 3.4L250.6 4.7L252.3 4.4L253.2 5.8L255.2 6.2L257.4 4.5L262.1 6.0L264.8 5.3L264.0 7.2L260.3 6.7L258.4 8.0L261.5 10.5L263.6 10.2L263.7 9.1L265.2 9.4L267.4 13.0L270.7 12.5L270.1 14.7L271.8 18.9L274.5 18.8L274.1 16.1L276.9 12.2L279.3 14.8L286.1 15.8L286.5 19.1L289.1 22.1L296.7 21.6L300.6 23.8L304.7 21.8L303.0 20.0L305.0 17.7L304.2 16.6L305.7 14.9L308.5 15.8L311.8 13.6L312.8 17.7L311.1 20.1L315.9 22.8L318.7 21.4L320.0 21.9L318.8 24.2L317.4 23.8L317.0 26.2L314.8 25.7L310.5 32.9L314.2 37.3L319.8 40.3L318.5 42.7L321.7 45.1L326.4 41.9L327.0 38.3L329.2 38.6L329.2 40.1L331.9 42.7L331.5 46.0L332.6 46.2L333.0 49.7L330.8 50.6L329.2 53.4L329.6 57.1L328.6 58.6L329.8 60.2L331.7 59.0L332.8 59.5L336.3 64.0L338.5 64.2L337.8 67.6L338.5 67.9L337.6 68.7L339.5 70.3L342.6 67.3L345.3 67.4L347.9 69.4L346.4 75.3L347.9 76.6L346.1 80.4L347.4 81.1L350.5 79.8L352.0 82.8L354.2 80.0L356.2 81.5L358.9 80.4L362.9 87.6L365.7 87.3L365.8 85.5L367.0 84.7L368.2 85.3L368.6 87.4L371.6 87.8L371.8 89.4L372.6 89.2L372.2 90.2L376.1 90.2L378.2 92.0L377.5 97.7L381.1 99.5L382.5 96.8L385.0 97.1L388.0 101.4L387.5 103.0L389.5 104.2L390.2 106.3L391.7 107.3L393.0 110.4L391.3 111.9L394.7 115.5L398.1 113.9L400.0 118.1L399.3 120.6L397.3 121.1L393.8 132.1L386.5 131.5L383.1 136.6L381.4 136.4L381.8 137.3L379.3 139.3L374.5 137.4L372.1 138.5L371.9 141.3L373.2 140.1L375.0 140.2L374.5 142.9L376.4 142.9L376.1 144.6L377.3 145.8L379.2 143.5L379.9 145.1L381.4 144.4L381.9 142.2L382.5 144.8L385.8 144.9L388.2 147.4L386.0 147.1L385.2 148.6L384.0 148.3L384.0 149.8L382.7 149.2L381.8 152.1L377.9 151.3L376.4 148.8L373.9 149.9L374.3 151.1L373.1 153.8L375.3 157.0L374.3 158.5L377.5 159.0L377.5 161.8L378.2 162.3L377.6 166.2L379.4 165.7L381.1 167.0L378.1 169.4L378.6 169.9L375.6 171.5L376.0 172.6L379.3 173.3L379.0 175.9L372.8 177.2L364.7 181.3L356.8 183.6L358.8 184.6L359.5 185.9L358.6 187.8L362.9 192.1L362.6 194.5L355.8 196.1L357.9 197.8L360.4 204.4L363.7 202.7L366.7 203.5L366.9 201.7L368.6 202.8L368.1 201.5L369.6 201.8L370.1 200.9L378.4 201.3L380.3 199.9L382.2 202.2L384.3 200.8L384.7 201.7L386.5 201.7L387.3 200.3L389.0 200.1L389.0 200.9L390.8 200.9L390.1 204.4L385.8 206.3L383.3 205.4L382.3 206.9L377.7 206.4L376.1 207.6L373.7 205.9L372.6 209.4L369.9 209.3L367.2 210.9L365.9 210.3L366.1 217.0L362.1 219.2L358.5 218.8L358.0 225.0L356.1 224.4L355.3 225.6L353.2 225.2L352.8 227.0L351.9 227.2L348.7 226.2L346.5 227.1L344.8 226.0L344.8 224.7L342.9 225.2L343.0 226.5L345.5 227.0L345.5 228.5L350.0 229.7L350.9 228.5L352.6 229.7L353.5 228.7L352.6 230.8L355.8 232.0L357.5 230.7L357.1 233.6L361.4 237.0L363.5 237.2L363.9 238.6L362.6 240.3L364.5 241.9L364.9 245.5L366.0 246.3L365.4 251.2L366.1 252.5L364.5 253.6L361.8 253.3L360.5 255.6L357.8 255.6L359.5 257.8L359.5 260.2L355.5 261.5L353.5 263.7L350.4 262.9L347.7 263.7L344.3 259.2L341.2 258.4L339.3 256.5L337.3 258.0L336.4 253.8L334.8 254.1L334.5 256.3L331.2 258.6L333.0 259.9L333.5 261.8L336.3 262.5L336.4 265.1L337.6 265.4L336.1 266.6L332.9 273.4L330.4 274.6L330.6 276.0L332.0 275.2L332.8 278.6L332.7 287.1L330.9 287.4L330.5 286.2L329.4 287.2L328.9 286.1L328.1 287.0L325.3 286.3L324.2 287.1L324.0 290.1L322.1 291.9L320.5 291.8L320.6 290.7L319.6 292.0L318.2 291.5L318.3 289.2L320.1 287.8L317.5 287.4L316.9 286.4L314.7 286.6L315.2 288.4L313.6 290.0L311.3 288.6L310.3 289.6L309.3 286.9L310.0 285.5L312.4 285.1L315.5 281.3L316.8 281.4L315.8 279.4L312.8 280.5L313.3 278.2L312.3 276.7L311.1 279.1L308.9 278.9L308.4 281.1L306.6 279.8L306.9 281.1L305.0 281.3L304.4 282.6L302.3 280.9L300.7 282.2L301.8 284.1L304.0 285.2L303.9 286.3L297.3 285.4L297.4 286.5L296.0 286.4L295.9 287.7L294.6 287.9L295.1 290.6L292.8 290.2L293.2 291.8L289.7 291.1L289.9 284.3L292.2 278.4L295.8 275.9L299.7 275.5L298.8 274.4L300.1 273.3L297.2 273.0L298.3 271.3L299.6 271.4L299.0 270.3L297.2 270.1L299.0 268.0L299.8 262.4L296.9 251.5L294.8 249.2L296.0 248.5L292.3 241.1L294.8 240.7L294.8 239.1L290.7 240.0L288.6 233.7L288.8 232.2L290.3 232.4L289.8 231.3L287.8 231.0L287.3 230.0L286.2 230.8L285.3 228.8L283.5 230.7L282.1 229.7L283.3 222.6L284.5 221.8L282.2 220.6L280.9 217.6L280.9 211.4L285.9 208.1L286.4 207.3L281.7 210.6L279.5 209.7L284.4 206.2L287.4 202.6L290.4 202.5L291.6 200.3L291.0 200.4L290.6 200.1L293.7 198.7L295.5 196.1L295.3 194.7L297.8 195.2L298.4 193.3L303.9 193.2L297.5 192.3L293.6 194.2L289.6 192.1L288.0 192.9L281.3 192.3L277.2 194.1L276.5 190.4L281.3 188.2L281.5 185.8L280.4 184.9L282.1 183.3L281.5 182.7L282.3 179.9L283.9 179.0L286.6 179.9L286.7 176.2L288.4 176.3L290.3 174.5L288.8 172.7L287.7 175.4L283.4 175.2L277.4 178.1L276.3 176.5L277.5 174.7L276.4 175.3L276.1 175.0L277.0 174.9L276.3 173.6L277.6 173.0L277.2 164.4L279.6 159.8L284.0 158.8L284.6 159.8L292.4 162.5L292.4 160.2L297.0 157.3L296.5 155.0L287.1 159.8L282.4 157.6L277.3 158.3L261.8 170.4L259.8 174.3L256.2 174.9L255.7 179.4L258.1 183.3L257.7 184.4L255.6 184.0L260.7 191.7L262.2 196.3L259.9 199.7L257.7 207.1L249.6 216.8L248.0 220.5L249.9 223.4L243.9 226.3L243.4 227.5L242.5 227.0L241.1 228.3L236.3 229.1L235.0 230.4L230.9 231.8L229.9 232.6L230.4 233.6L224.7 234.7L222.5 236.3L220.3 236.4L219.7 237.3L220.4 237.7L218.4 238.2L217.8 237.5L218.1 238.1L215.1 239.3L212.0 239.4L211.4 241.2L207.2 244.4L203.6 244.0L203.0 244.5L203.6 245.2L199.7 245.8ZM73.8 147.9L73.3 148.8L72.7 148.2L73.8 147.9ZM91.8 143.3L93.9 145.4L92.6 146.7L89.7 145.1L91.8 143.3ZM61.7 142.6L61.4 143.8L61.2 143.0L59.3 143.0L59.1 144.7L57.6 145.6L58.2 143.2L60.7 142.2L61.7 142.6ZM118.3 137.3L119.5 138.3L118.6 139.2L117.9 138.4L118.3 137.3ZM132.1 98.0L132.0 97.8L132.1 97.8L132.1 98.0ZM132.0 97.7L131.8 98.0L131.6 97.6L132.0 97.7ZM22.1 65.0L22.4 65.9L22.9 65.3L23.5 66.0L22.3 66.0L21.9 67.3L22.1 65.0ZM195.4 248.0L195.5 247.9L195.6 248.0L195.4 248.0ZM195.9 247.8L195.9 247.7L195.9 247.7L195.9 247.8ZM196.4 247.4L196.4 247.6L196.3 247.4L196.4 247.4ZM198.5 246.8L198.4 246.8L198.6 246.7L198.5 246.8ZM198.8 246.7L198.9 246.7L198.9 246.7L198.8 246.7ZM198.5 246.6L198.5 246.6L198.5 246.6L198.5 246.6ZM208.2 243.8L208.4 243.8L208.2 243.9L208.2 243.8ZM213.2 242.3L213.2 242.2L213.3 242.2L213.2 242.3ZM211.4 242.2L212.3 242.1L213.0 242.2L211.4 242.2ZM213.9 241.7L213.9 241.6L214.1 241.6L213.9 241.7ZM212.3 241.6L212.3 241.6L212.3 241.6L212.3 241.6ZM213.8 241.6L213.9 241.5L213.9 241.5L213.8 241.6ZM265.7 198.2L264.9 197.5L265.0 197.4L265.7 198.2ZM306.8 285.1L304.6 285.7L305.6 284.5L306.8 285.1ZM282.5 196.1L294.5 194.6L295.2 195.7L293.2 197.3L286.9 198.6L283.5 202.2L279.3 202.2L279.6 198.8L280.9 199.3L280.8 201.2L281.9 201.3L281.3 198.7L282.5 196.1Z" fill="#efe9df" stroke="#cfc6b8" stroke-width="1"></path><path d="M195.5 248.0L195.4 247.9L195.6 248.0L195.5 248.0ZM195.9 247.8L195.9 247.7L195.9 247.7L195.9 247.8ZM196.3 247.4L196.4 247.6L196.3 247.5L196.3 247.4ZM198.5 246.8L198.4 246.8L198.6 246.7L198.5 246.8ZM198.5 246.6L198.5 246.6L198.5 246.6L198.5 246.6ZM199.7 245.8L189.2 250.2L188.5 251.5L184.7 251.6L184.2 252.8L182.4 253.2L179.2 252.5L178.0 253.7L174.0 252.4L171.5 253.3L171.2 254.9L169.3 254.7L168.3 255.8L149.8 248.5L136.2 240.7L121.6 228.9L114.6 221.6L117.5 218.2L116.5 218.4L115.5 217.1L114.2 217.3L114.3 214.7L113.0 214.2L112.1 211.2L115.5 210.6L114.4 208.6L117.1 207.8L117.6 205.8L115.5 205.9L114.6 202.4L115.9 201.5L113.5 198.4L114.8 197.8L115.1 199.2L117.7 197.8L120.2 198.9L120.1 197.2L118.2 197.2L119.3 195.6L122.6 195.0L122.3 193.9L123.3 192.8L125.2 193.9L125.4 194.6L123.8 195.2L124.6 197.2L130.2 195.5L131.3 197.1L132.6 197.1L133.0 199.5L131.4 200.0L131.8 202.4L132.4 202.6L134.5 201.3L134.2 199.8L135.0 198.6L138.9 198.1L139.1 195.4L143.4 194.2L143.7 193.2L144.9 194.8L146.7 194.8L147.9 193.7L150.8 193.3L150.9 194.9L150.3 195.0L151.4 196.6L152.6 195.8L154.4 196.6L156.5 194.6L157.3 194.8L159.3 195.7L160.0 197.6L160.8 197.5L162.8 195.0L162.4 193.7L163.7 193.0L165.1 193.9L166.3 193.5L166.2 191.7L167.1 190.8L165.0 191.5L164.5 190.9L166.6 188.9L171.6 189.5L172.7 187.1L174.2 187.5L174.8 188.6L177.0 188.4L177.8 189.9L181.1 189.0L182.2 188.0L182.2 183.7L184.6 183.8L186.2 181.9L185.9 180.7L182.9 182.1L181.4 180.9L183.3 179.7L182.8 178.6L186.7 177.6L187.4 175.9L192.0 174.3L191.6 171.6L195.2 171.8L195.7 175.1L197.9 174.9L198.2 174.0L196.9 171.3L198.5 169.8L200.2 170.5L201.1 173.6L203.5 173.2L204.8 175.6L207.3 175.5L208.4 176.3L208.5 179.1L206.2 178.1L205.7 180.3L206.1 179.7L208.0 180.7L207.7 181.9L208.4 182.3L208.2 183.5L209.1 185.2L210.9 185.0L212.0 186.5L213.5 186.8L214.4 188.5L217.4 189.8L216.7 191.1L217.8 192.1L219.8 191.1L218.1 188.7L219.4 188.2L219.6 186.8L217.3 186.4L217.4 184.4L218.4 184.0L218.4 183.0L219.9 183.1L221.4 182.2L221.4 181.0L222.7 180.7L223.1 178.2L222.2 176.0L223.7 175.5L225.9 171.8L229.3 172.0L230.3 171.1L234.3 171.9L235.0 170.9L234.3 169.6L233.2 169.6L231.9 168.8L232.6 168.2L234.1 168.8L234.7 167.3L235.9 167.0L235.9 165.8L237.4 165.6L237.7 164.2L244.1 165.8L244.8 164.8L246.5 165.9L247.8 169.0L250.6 168.8L253.9 173.1L256.6 173.6L257.5 173.1L257.1 172.2L258.2 172.8L258.1 174.0L256.2 174.9L255.6 178.0L258.1 183.7L257.7 184.4L255.6 184.0L260.7 191.7L262.2 196.3L259.9 199.7L257.7 207.1L249.6 216.8L248.0 220.5L249.9 223.4L243.9 226.3L243.4 227.5L242.5 227.0L241.1 228.3L236.3 229.1L235.0 230.4L230.9 231.8L229.9 232.6L230.4 233.6L228.8 233.6L229.0 234.2L227.6 234.8L224.7 234.7L222.5 236.3L220.3 236.4L219.7 237.3L220.4 237.7L218.4 238.2L217.8 237.5L218.1 238.1L215.1 239.3L212.0 239.4L211.4 241.2L207.2 244.4L204.5 244.6L203.6 244.0L203.0 244.5L203.6 245.2L199.7 245.8ZM166.6 186.9L164.4 188.4L163.9 187.3L164.9 185.0L166.6 186.9ZM198.8 246.7L198.8 246.7L198.9 246.7L198.8 246.7ZM208.2 243.8L208.4 243.8L208.2 243.9L208.2 243.8ZM213.2 242.3L213.2 242.2L213.3 242.2L213.2 242.3ZM211.4 242.2L212.3 242.1L213.0 242.2L211.4 242.2ZM214.0 241.7L213.9 241.6L214.1 241.6L214.0 241.7ZM212.3 241.6L212.3 241.6L212.3 241.6L212.3 241.6ZM213.9 241.6L213.9 241.5L213.9 241.5L213.9 241.6ZM265.7 198.2L264.9 197.5L265.0 197.4L265.7 198.2Z" fill="#e8c9a8" stroke="#b05529" stroke-width="1.2"></path></svg>
+</div>
+</div>
+<div class="panel">
+<div class="panel__head"><span class="panel__title">4 districts</span></div>
+<div class="panel__body">
+<table class="data-table">
+<thead><tr><th>District</th><th class="num">Lions</th><th class="num">Pop</th><th class="num">Area</th></tr></thead>
+<tbody><tr><td class="nm">Amreli</td><td class="num">339</td><td class="num">1.5 L</td><td class="num">7,339</td></tr><tr><td class="nm">Gir Somnath</td><td class="num">222</td><td class="num">1.2 L</td><td class="num">2,653</td></tr><tr><td class="nm">Junagadh</td><td class="num">191</td><td class="num">1.5 L</td><td class="num">6,172</td></tr><tr><td class="nm">Bhavnagar</td><td class="num">116</td><td class="num">2.4 L</td><td class="num">6,800</td></tr><tr><td class="nm">Gujarat</td><td class="num">891</td><td class="num">604 L</td><td class="num">1,96,024</td></tr></tbody>
+</table>
+</div>
+</div>
+</div>
+<section class="section">
+<div class="section-label section-label--lg">Cross-District Value Chains</div>
+<div class="grid-3"><div class="ve-card ve-card--accent vc-card" style="--i:0"><div class="dc-sector">Lion tourism</div><h3>Sighting to stay</h3><p>Almost every visitor stays at Sasan for a night or two, and the rest of the landscape, which holds most of the lions, is not sold at all.</p></div><div class="ve-card ve-card--accent vc-card" style="--i:1"><div class="dc-sector">Milk and pastoralism</div><h3>Maldhari to market</h3><p>The pastoral economy that keeps the savanna open produces milk sold into co-operatives, with the grazing itself unrewarded.</p></div><div class="ve-card ve-card--accent vc-card" style="--i:2"><div class="dc-sector">Groundnut and cotton</div><h3>Farm to crush</h3><p>Groundnut and cotton from Amreli and Junagadh leave as raw seed and lint, with crushing and ginning local but branding absent.</p></div></div>
+</section>
+</section></div>
+<script></script>
+<script src="../../shared-footer-region.js"></script>
+</body>
+</html>

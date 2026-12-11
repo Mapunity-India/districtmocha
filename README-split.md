@@ -1,0 +1,26 @@
+# District Mocha — the district layer
+
+District Mocha is the district layer of the Mapunity work: a page per district, the Meghalaya set
+built with its own maps and doorways, and the regional dashboards.
+
+## What is here
+
+- `<state>/` — **192 district pages**, one per district, moved out of the combined suite on
+  11 December 2026.
+- `meghalaya/` — the 12 Meghalaya districts, their regions and ULBs; `meghalai.html`; `regen.html`;
+  `publicai.html`.
+- `<state>/regions/` — 6 regional dashboards.
+
+225 pages in all.
+
+## What is not here
+
+**City Latte** holds the cities layer: `github.com/appinmahesh/citylatte` — 419 city pages, the
+national index and the shared shell.
+
+## Known gap
+
+The district pages link to city pages by relative path (`ulbs/…`), and those pages now live in the
+City Latte repository, so **250 links in this tree point at files that are not here**. The intended
+fix is what Ashwin described: District Mocha carries full URL links to CL pages rather than its own
+copies. Until that is done, those links will not resolve.

@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<!-- rayalaseema | built 2026-11-07 20:55 IST -->
+
+<!-- koraput-plateau | built 2026-11-07 19:54 IST -->
+<!-- mahanadi-delta | built 2026-11-06 21:22 IST -->
+<html lang="en">
+<head>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Rayalaseema</title>
+<style>
+:root {
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+
+  --bg: #faf9f7;
+  --surface: #ffffff;
+  --surface-warm: #f5f0ec;
+  --border: rgba(0, 0, 0, 0.09);
+  --border-bright: rgba(0, 0, 0, 0.18);
+  --text: #1c1917;
+  --text-dim: #78716c;
+  --text-bright: #0c0a09;
+
+  --accent: #b05529;
+  --accent-dim: rgba(194, 65, 12, 0.09);
+  --sage: #65a30d;
+  --sage-dim: rgba(101, 163, 13, 0.1);
+  --amber: #d97706;
+  --amber-dim: rgba(217, 119, 6, 0.1);
+  --red: #dc2626;
+  --red-dim: rgba(220, 38, 38, 0.08);
+
+  --max-w: 1190px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+.page {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+/* ---------- HERO ---------- */
+.hero { padding: 20px 0 21px;
+  border-bottom: 1px solid rgba(0,0,0,0.16);
+  margin-bottom: 20px;
+  position: relative;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 28px;
+}
+.hero__logo { height: 83px; width: auto; margin: 0; mix-blend-mode: multiply; flex-shrink: 0; position: relative; top: -2px; }
+.hero__text { min-width: 0; }
+@media (max-width: 640px) { .hero { flex-direction: column-reverse; align-items: flex-start; gap: 12px; } .hero__logo { width: 84px; } }
+
+/* no tint behind the hero: the page background shows through */
+.hero::before{content:none !important}
+.hero__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.5px;
+  color: var(--text-bright);
+  margin-bottom: 2px;
+}
+.hero__sub {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--text-dim);
+  margin-bottom: 0;
+}
+.hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+.hero__meta span::before {
+  content: '—';
+  color: var(--accent);
+  margin-right: 6px;
+}
+
+/* ---------- SECTIONS ---------- */
+.section {
+  margin-bottom: 32px;
+}
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.section-label::before {
+  content: '';
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--text-bright);
+  margin-bottom: 4px;
+  letter-spacing: -0.3px;
+}
+.section-intro {
+  font-size: 13px;
+  color: var(--text-dim);
+  max-width: 820px;
+  margin-bottom: 14px;
+}
+
+/* ---------- KPI CARDS ---------- */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+}
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 18px;
+  animation: fadeScale 0.4s ease-out both;
+  animation-delay: calc(var(--i, 0) * 0.07s);
+}
+.kpi--hero {
+  background: linear-gradient(135deg, var(--surface) 92%, var(--accent-dim));
+  border-color: rgba(194,65,12,0.25);
+}
+.kpi__value {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-bright);
+}
+.kpi__value small { font-size: 18px; font-weight: 500; margin-left: 5px; }
+.kpi__label {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-dim);
+  margin-top: 7px;
+}
+.kpi__delta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  margin-top: 4px;
+  color: var(--red);
+}
+.kpi__delta--good { color: var(--sage); }
+
+/* ---------- GAP PANEL ---------- */
+.gap-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.gap-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 26px;
+}
+.gap-card h4 {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-dim);
+  margin-bottom: 18px;
+}
+.chart-row {
+  display: grid;
+  grid-template-columns: 90px 1fr 62px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.chart-label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text);
+}
+.chart-track {
+  height: 18px;
+  background: var(--surface-warm);
+  border-radius: 4px;
+  position: relative;
+  overflow: visible;
+}
+.chart-fill {
+  height: 100%;
+  border-radius: 4px;
+  animation: growBar 0.8s ease-out both;
+  transform-origin: left;
+}
+.chart-marker {
+  position: absolute;
+  top: -3px; bottom: -3px;
+  width: 2px;
+  background: var(--text-dim);
+  border-radius: 1px;
+  opacity: 0.6;
+}
+.chart-marker::after {
+  content: 'state avg';
+  position: absolute;
+  top: -14px; left: -18px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--text-dim);
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+}
+.chart-row:first-of-type .chart-marker::after { display: block; }
+.chart-marker::after { display: none; }
+.chart-val {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: right;
+  color: var(--text-bright);
+}
+.chart-row--empty .chart-track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px dashed var(--border);
+}
+.chart-row--empty .chart-track span {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.dim { color: var(--text-dim); }
+
+/* ---------- TABLE ---------- */
+.table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.data-table th {
+  background: var(--surface-warm);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--text-dim);
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 2px solid var(--border-bright);
+  white-space: nowrap;
+}
+.data-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  color: var(--text);
+}
+.data-table td.num {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.data-table .dist-name {
+  font-weight: 600;
+  color: var(--text-bright);
+  white-space: nowrap;
+}
+.data-table .sector { font-size: 12px; color: var(--text-dim); min-width: 140px; }
+.data-table tbody tr:last-child td { border-bottom: none; }
+.data-table tbody tr { transition: background 0.15s ease; }
+.data-table tbody tr:hover { background: var(--accent-dim); }
+.pci-val { font-weight: 700; color: var(--text-bright); }
+.mini-bar {
+  width: 70px;
+  height: 4px;
+  background: var(--surface-warm);
+  border-radius: 2px;
+  margin-top: 4px;
+  margin-left: auto;
+  margin-right: auto;
+  overflow: hidden;
+}
+.mini-bar-fill { height: 100%; border-radius: 2px; }
+
+/* ---------- BADGES ---------- */
+.badge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.badge--full { background: var(--sage-dim); color: var(--sage); }
+.badge--new { background: rgba(8,145,178,0.1); color: #0891b2; }
+.badge--basic { background: var(--amber-dim); color: var(--amber); }
+.badge--split { background: var(--red-dim); color: var(--red); }
+
+/* ---------- VE CARDS (value chains) ---------- */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+.ve-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+  position: relative;
+  animation: fadeUp 0.45s ease-out both;
+  animation-delay: calc(var(--i, 0) * 0.06s);
+  min-width: 0;
+}
+.ve-card__label {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+  color: var(--accent);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.ve-card__label::before {
+  content: '';
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.vc-card h3, .corridor-card h3, .challenge-card h3 {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 400;
+  color: var(--text-bright);
+  margin-bottom: 8px;
+  letter-spacing: -0.2px;
+}
+.vc-card p, .corridor-card p, .challenge-card p {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.65;
+}
+.vc-districts {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--amber);
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+.vc-leverage {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-dim);
+}
+.vc-leverage span {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--sage);
+  display: block;
+  margin-bottom: 3px;
+}
+
+/* ---------- CORRIDORS ---------- */
+.corridor-card { border-top: 3px solid var(--amber); }
+.corridor-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.corridor-dists { display: flex; gap: 5px; flex-wrap: wrap; }
+.tag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--amber-dim);
+  color: var(--amber);
+  letter-spacing: 0.5px;
+}
+.corridor-status {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text);
+  margin: 10px 0 8px;
+  padding-left: 10px;
+  border-left: 2px solid var(--sage);
+  line-height: 1.5;
+}
+.corridor-impact { color: var(--text-dim); font-size: 12.5px; }
+
+/* ---------- CHALLENGES ---------- */
+.challenge-card { border-left: 3px solid var(--border-bright); }
+.challenge-card--critical { border-left-color: var(--red); background: linear-gradient(180deg, var(--red-dim), var(--surface) 40%); }
+.challenge-card--high { border-left-color: var(--amber); }
+.challenge-card--medium { border-left-color: var(--border-bright); }
+.challenge-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.sev-badge {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.sev--critical { background: var(--red-dim); color: var(--red); }
+.sev--high { background: var(--amber-dim); color: var(--amber); }
+.sev--medium { background: rgba(0,0,0,0.05); color: var(--text-dim); }
+.ch-stat {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--red);
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+
+/* ---------- FUND ALLOCATION ---------- */
+.fund-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+}
+.fund-row {
+  display: grid;
+  grid-template-columns: 220px 1fr 56px;
+  gap: 14px;
+  align-items: start;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.fund-row:last-child { border-bottom: none; }
+.fund-label {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--text-bright);
+  line-height: 1.4;
+}
+.fund-bar-zone {
+  height: 22px;
+  background: var(--surface-warm);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.fund-bar {
+  height: 100%;
+  border-radius: 5px;
+  animation: growBar 0.8s ease-out both;
+}
+.fund-bar--accent { background: var(--accent); }
+.fund-bar--amber { background: var(--amber); }
+.fund-bar--sage { background: var(--sage); }
+.fund-pct {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-bright);
+  text-align: right;
+}
+.fund-reason {
+  grid-column: 2 / 4;
+  font-size: 12px;
+  color: var(--text-dim);
+  line-height: 1.5;
+  margin-top: -6px;
+}
+
+/* ---------- DISTRICT CARDS ---------- */
+.dc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+.dc-card { border-top: 3px solid var(--sage); }
+.dc-card--new { border-top: 3px solid #0891b2; }
+.dc-card--basic { border-top-color: var(--amber); }
+.dc-card--split { border-top-color: var(--red); }
+.dc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.dc-header__link { width:16px; height:16px; opacity:0.35; flex-shrink:0; }
+.dc-header h3 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--text-bright);
+}
+.dc-sector {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.dc-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.dc-metrics span {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--surface-warm);
+  color: var(--text);
+  white-space: nowrap;
+}
+.dc-note {
+  font-size: 12.5px;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+/* ---------- CALLOUT ---------- */
+.callout {
+  padding: 20px 24px;
+  border-radius: 10px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-dim);
+  margin: 24px 0 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--text);
+}
+.callout strong { color: var(--accent); }
+
+/* ---------- FOOTER ---------- */
+.footer{position:relative; 
+  margin-top: 60px;
+  padding-top:32px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-dim);
+  line-height: 1.8;max-width:640px;margin-left:auto;margin-right:auto}
+.footer::before { content:''; position:absolute; top:0; left:-24px; right:-24px; height:4px; border-top:2px solid #E88B1A; background:#ffffff; border-bottom:2px solid #1F7A33; }
+.footer strong { color: var(--text); }
+
+/* ---------- ANIMATIONS ---------- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeScale {
+  from { opacity: 0; transform: scale(0.93); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes growBar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 800px) {
+  .gap-panel, .grid-2 { grid-template-columns: 1fr; }
+  .fund-row { grid-template-columns: 1fr 56px; }
+  .fund-bar-zone { grid-column: 1 / 3; order: 2; }
+  .fund-reason { grid-column: 1 / 3; }
+  .chart-row { grid-template-columns: 72px 1fr 56px; }
+  body { padding: 0 4px; }
+}
+html,body{overflow-x:hidden}
+/* ---- Karnataka state colours ---- */
+.hero { border-bottom: none; }
+
+
+  /* ---- doorway row: map, districts, cities (standard across region pages) ---- */
+  .ihome{margin:26px 0 32px;display:grid;
+    grid-template-columns:calc((100% - 56px) / 5 * 2 + 14px) minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch;
+    grid-auto-rows:minmax(0,430px)}
+  .panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;
+    display:flex;flex-direction:column;height:100%}
+  .panel__head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+    padding:12px 16px;border-bottom:1px solid var(--border)}
+  .panel__title{font-family:var(--font-mono);font-size:12.5px;letter-spacing:.8px;
+    text-transform:uppercase;color:#8a3d1c;font-weight:700}
+  .panel__body{flex:1 1 auto;min-height:0;overflow-y:auto;position:relative}
+  .panel--map .panel__body{overflow:hidden}
+  .rows .row{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:0 6px 0 16px;border-bottom:1px solid var(--border)}
+  .rows .row:hover{background:var(--surface-warm)}
+  .rows .row .nm{flex:1;padding:9px 0;font-size:13.5px;color:var(--text)}
+  .row .open{flex:none;display:inline-flex;align-items:center;justify-content:center;
+    width:26px;height:26px;border-radius:6px;opacity:.8;transition:opacity .12s,background .12s}
+  .row .open:hover{opacity:1;background:#e9e2d6}
+  .row .open .ico{width:15px;height:15px;display:block;color:var(--text)}
+  .imap__svg{width:100%;height:100%;display:block}
+  .inset{position:absolute;right:20px;bottom:20px;width:96px;height:110px;
+    background:#fff;border:1px solid #cccccc;border-radius:8px;
+    box-shadow:0 3px 10px rgba(0,0,0,.14);padding:5px}
+  .inset__svg{width:100%;height:100%;display:block}
+  @media (max-width:900px){ .ihome{grid-template-columns:1fr;grid-auto-rows:auto} }
+
+  /* summary band: the five numbers read as the region's totals, the cards below as its members */
+  .kpi{background:var(--surface-warm);border-color:rgba(0,0,0,.12)}
+  .kpi--hero{background:var(--surface-warm)}
+
+  /* section rhythm: a hairline above each section, more air above it than below */
+  .section{border-top:1px solid rgba(0,0,0,.10);padding-top:26px;margin-top:38px;margin-bottom:38px}
+  .section:first-of-type{border-top:none;padding-top:0;margin-top:0}
+  .dcard__list{list-style:none;margin:6px 0 0;padding:0;font-size:12px;line-height:1.45;color:var(--text-dim)}
+  .dcard__list li{position:relative;padding-left:11px;margin-bottom:1px}
+  .dcard__list li::before{content:'';position:absolute;left:0;top:.55em;width:3px;height:3px;border-radius:50%;background:#c2410c;opacity:.55}
+  .dcard__figs{font-size:25px;font-weight:700;letter-spacing:-.5px;color:var(--text-bright);margin-top:5px;white-space:nowrap}
+  .dcard__figs small{font-size:15px;font-weight:500;margin-left:2px}
+  .dcard__figs .slash{font-weight:400;color:#a8a29e;margin:0 4px}
+  .dcard__list{font-size:13.5px}
+  .vc-meta{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+  .vc-tag{font-family:var(--font-mono);font-size:9.5px;letter-spacing:1.4px;text-transform:uppercase;
+    color:#8a3d1c;background:rgba(194,65,12,.09);padding:2px 7px;border-radius:3px}
+  .vc-meta .vc-districts{margin:0;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.6px;color:#a8551f}
+
+  /* ---- layout carried over from the Malnad page ---- */
+  .section{border-top:1px solid rgba(0,0,0,.10);padding-top:26px;margin-top:38px;margin-bottom:38px}
+  .section:first-of-type{border-top:none;padding-top:0;margin-top:0}
+  .section-label--lg{font-size:18px;letter-spacing:2px;margin-bottom:14px}
+  .kpi{background:var(--surface-warm);border-color:rgba(0,0,0,.12)}
+  .kpi--hero{background:var(--surface-warm)}
+  .gap-panel{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .grid-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .dc-grid,.grid-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .ve-card .dc-note,.ve-card p{font-size:14.5px;line-height:1.65;color:#2b2620}
+  .ve-card h3,.gap-card h4,.fund-head h4{font-family:var(--font-display);font-size:23px;
+    font-weight:400 !important;font-style:normal;letter-spacing:0;text-transform:none;color:#0c0a09;
+    line-height:1.2;margin:0 0 10px;-webkit-font-smoothing:antialiased;font-synthesis:none}
+  .ihome--table{grid-template-columns:calc((100% - 56px) / 5 * 2 + 14px) minmax(0,1fr);gap:14px;grid-auto-rows:auto}
+  .panel__body--table{padding:0;overflow-x:auto;background:var(--surface-warm)}
+  .panel__body--table .data-table{font-size:12.5px}
+  .panel__body--table .data-table td{background:var(--surface)}
+  .panel__body--table .data-table th{font-family:var(--font-mono);font-size:12.5px;letter-spacing:.8px;
+    color:#8a3d1c;font-weight:700;padding-top:13px;padding-bottom:12px;text-align:center}
+  .panel__body--table .data-table th:first-child{text-align:left;padding-left:18px}
+  .panel__body--table .data-table td:first-child{padding-left:18px}
+  .panel__body--table .data-table th:last-child,.panel__body--table .data-table td:last-child{padding-right:18px}
+  .data-table th:first-child,.data-table td:first-child{width:20.5%;max-width:20.5%}
+  .data-table td:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .data-table tr.row-avg td{background:var(--surface);border-top:1px solid rgba(0,0,0,.16);
+    border-bottom:1px solid rgba(0,0,0,.16);font-weight:600;color:var(--text-dim)}
+  .data-table tr.row-avg .row-avg__label{color:var(--accent)}
+  .hero__brandline{font-size:13px;color:var(--text-dim);margin-top:10px;max-width:62ch;line-height:1.6}
+  .nature-strip{display:grid;grid-template-columns:repeat(4,max-content);justify-content:space-between;gap:0 28px;padding:16px 22px;border:1px solid rgba(31,122,51,.28);border-radius:6px;background:rgba(31,122,51,.055)}
+  .nature-item{display:flex;flex-direction:column;gap:3px}
+  .nature-k{font-family:var(--font-mono);font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:#1F7A33;font-weight:700}
+  .nature-v{font-family:var(--font-body);font-size:13.5px;color:#2b2620;line-height:1.4}
+  @media (max-width:760px){.nature-strip{grid-template-columns:repeat(2,max-content);gap:14px 28px}}
+  .sys-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .sys-card{background:rgba(31,122,51,.055);border-color:rgba(31,122,51,.28)}
+  .city-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .city-card{display:block;text-decoration:none;color:inherit;position:relative;padding-right:64px}
+  .city-card__mark{position:absolute;top:18px;right:18px;height:44px;width:auto;opacity:.85}
+  .city-card h3{display:flex;align-items:center;gap:7px}
+  .city-card__link{width:13px;height:13px;opacity:.55}
+  .city-card p{font-size:14.5px;line-height:1.65;color:#2b2620}
+  @media (max-width:760px){.city-grid{grid-template-columns:1fr}}
+  .city-card[data-city="bhubaneswar"]{background:#EDE4D6;border-color:#C9B79B}
+  .city-card[data-city="cuttack"]{background:#E7E9DC;border-color:#B9C2A2}
+  .city-card[data-city="puri"]{background:#F2E2D6;border-color:#D9AE92}
+  .city-card[data-city="paradip"]{background:#E1E6EA;border-color:#A8B6C2}
+  .city-card .dc-sector{color:#7a3b1d}
+  .city-card:hover{transform:translateY(-2px)}
+  /* districts as cards, and the map card matching their height (same rule as the Karnataka regions) */
+  .ihome--table{--h:auto;align-items:stretch}
+  .ihome--table .panel{height:var(--h)}
+  .panel--map .panel__body{display:flex;align-items:center;justify-content:center;padding:8px;background:#f7f3ec}
+  .panel--map .imap__svg{height:100%;width:100%;max-height:100%;max-width:none}
+  .panel--table.is-cards thead{display:none}
+  .panel--table.is-cards .panel__body{padding:12px}
+  .panel--table.is-cards tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .panel--table.is-cards tbody tr{display:block;border:1px solid var(--border);border-radius:10px;
+    background:var(--surface);padding:10px 12px}
+  .panel--table.is-cards tbody tr.t-state{grid-column:1/-1;background:var(--surface-warm);
+    display:flex;flex-wrap:wrap;align-items:center;gap:26px;padding:14px 18px;line-height:1.25}
+  .panel--table.is-cards tbody td{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    border:none;padding:2px 0;font-size:12.5px;background:transparent}
+  .panel--table.is-cards tbody td.dist-name{display:block;font-size:14.5px;font-weight:600;color:var(--text-bright);
+    border-bottom:1px solid var(--border);margin:0 0 6px;padding:0 0 6px;white-space:normal;overflow:visible;
+    text-overflow:clip;width:auto;max-width:none}
+  .panel--table.is-cards tbody td.dist-name a{white-space:normal}
+  .panel--table.is-cards tbody td[data-label]::before{content:attr(data-label);font-family:var(--font-mono);
+    font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim)}
+  .panel--table.is-cards tbody .mini-bar{display:none}
+  .panel--table.is-cards tbody td.num{text-align:right;font-family:var(--font-body);font-size:12.5px}
+  .panel--table.is-cards tbody tr.t-state td{display:inline-flex;gap:6px;border:none;padding:0 4px;background:none}
+  .panel--table.is-cards tbody tr.t-state td.dist-name{display:inline-block;border:none;margin:0;padding:0 4px;
+    font-size:13px;white-space:nowrap}
+  .panel--table.is-cards tbody tr.row-avg{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;
+    gap:26px;padding:14px 18px;line-height:1.25;background:var(--surface-warm)}
+  .panel--table.is-cards tbody tr.row-avg td{display:inline-flex;align-items:center;gap:6px;border:none;padding:0 4px;background:none}
+  .panel--table.is-cards tbody tr.row-avg td.dist-name{display:inline-block;border:none;margin:0;padding:0 4px;
+    font-size:13px;white-space:nowrap}
+  /* the state average sits in its own card, one line, centred vertically */
+  .panel--table.is-cards tbody tr.row-avg,
+  .panel--table.is-cards tbody tr.t-state{
+    grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;
+    gap:24px;background:#ffffff;border:1px solid var(--border);border-radius:10px;
+    padding:14px 14px;line-height:1.2;min-height:58px}
+  .panel--table.is-cards tbody tr.row-avg td,
+  .panel--table.is-cards tbody tr.t-state td{
+    display:inline-flex;align-items:center;gap:6px;border:none;padding:0;background:none;
+    box-shadow:none;font-size:12.5px;line-height:1.2}
+  .panel--table.is-cards tbody tr.row-avg td.dist-name,
+  .panel--table.is-cards tbody tr.t-state td.dist-name,
+  .panel--table.is-cards tbody tr.row-avg td.t-name,
+  .panel--table.is-cards tbody tr.t-state td.t-name{
+    display:inline-block;border:none;margin:0;padding:0;font-size:14px;font-weight:600;
+    color:var(--text-bright);white-space:nowrap}
+  .panel--table.is-cards tbody tr.row-avg{background:#ffffff !important}
+  .panel--table.is-cards tbody tr.t-state{background:#ffffff !important}
+  /* paint the average card with a pseudo-element: row backgrounds do not paint reliably here */
+  .panel--table.is-cards tbody tr.row-avg,
+  .panel--table.is-cards tbody tr.t-state{position:relative;background:none !important;border:none !important;
+    padding:10px 14px 18px;min-height:58px;display:flex;flex-wrap:wrap;align-items:center;gap:24px}
+  .panel--table.is-cards tbody tr.row-avg::before,
+  .panel--table.is-cards tbody tr.t-state::before{
+    content:'';position:absolute;inset:0;background:#ffffff;border:1px solid var(--border);
+    border-radius:10px;box-shadow:none;z-index:0}
+  .panel--table.is-cards tbody tr.row-avg > td,
+  .panel--table.is-cards tbody tr.t-state > td{position:relative;z-index:1}
+  .panel--table.is-cards tbody td:last-child,
+  .panel--table.is-cards tbody td:first-child{padding-right:0;padding-left:0}
+</style>
+<style>
+  .ihome--cards{grid-template-columns:minmax(0,3.4fr) minmax(0,6.6fr);grid-auto-rows:auto}
+  .dcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;align-content:start}
+  .dcard{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;
+    display:flex;flex-direction:column;gap:3px;text-decoration:none;color:inherit;
+    transition:border-color .12s,background .12s}
+  .dcard:hover{border-color:rgba(194,65,12,.35);background:var(--surface-warm)}
+  .dcard__top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .dcard__name{font-family:var(--font-display);font-size:19px;color:var(--text-bright);line-height:1.2}
+  .dcard__open{width:14px;height:14px;display:block;flex:none;color:#c2410c;opacity:.75}
+  .dcard__pci{font-size:23px;font-weight:700;letter-spacing:-.5px;color:var(--text-bright);margin-top:5px;white-space:nowrap}
+  .dcard__pci small{font-size:14px;font-weight:500;margin-left:4px}
+  .dcard__meta{font-family:var(--font-mono);font-size:10px;color:var(--text-dim);line-height:1.6;margin-top:2px}
+  .dcard__sector{font-size:11.5px;color:var(--text-dim);margin-top:auto;padding-top:8px;border-top:1px solid var(--border)}
+  .ucards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  @media (max-width:900px){ .ihome--cards{grid-template-columns:1fr} }
+
+/* hero text: one set of settings across the suite, from the Bengaluru South index */
+.hero .eyebrow,.hero .hero__eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.hero h1,.hero .hero__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.hero .hero__sub,.hero .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+.header .header__eyebrow,.header .eyebrow{font-family:var(--font-mono) !important;font-size:11px !important;line-height:1.55 !important;letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
+.header h1,.header .header__title{font-family:var(--font-display) !important;font-size:40px !important;line-height:1.15 !important;font-weight:400 !important;margin:2px 0 !important;letter-spacing:0 !important}
+.header .header__sub,.header .sub{font-family:var(--font-body) !important;font-size:16px !important;line-height:1.55 !important;font-style:normal !important;margin:0 !important;color:#2b2620 !important}
+
+/* the hero title in terracotta */
+.hero h1,.hero .hero__title,.header h1,.header .header__title{color:var(--accent,#b05529) !important}
+
+/* the first block under the hero starts 30px below it */
+.hero,.header{margin-bottom:30px !important}
+.hero + .grid,.header + .grid,.hero + .toprow,.header + .toprow,.hero + .toprow3,.header + .toprow3,.hero + .kpi-grid,.header + .kpi-grid,.hero + .camp-grid,.header + .camp-grid,.hero + .section,.header + .section,.hero + .tabbar,.header + .tabbar,.hero + .exportbar,.header + .exportbar,.hero + .panel,.header + .panel,.hero + .tablewrap,.header + .tablewrap,.hero + .wrap,.header + .wrap,.hero + .companions,.header + .companions,.hero + .reviewbar,.header + .reviewbar,.hero + .toolbar,.header + .toolbar,.hero + .ihome,.header + .ihome,.hero + .facts,.header + .facts,.hero + .cards,.header + .cards,.hero + .legend,.header + .legend,.hero + .note,.header + .note{padding-top:0 !important;margin-top:0 !important}
+
+/* logo heights: 104px for the two marks, 80px for Re Gen */
+.hero__logo,.header__logo{height:104px !important}
+
+/* the Re Gen mark sits a little smaller, bottom-aligned */
+.hero,.header{min-height:147px !important}
+.hero__logo,.header__logo{height:80px !important}
+/* the band matches the rest of the suite */
+.hero::after,.header::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;border-top:4px solid #E88B1A;border-bottom:4px solid #1F7A33;background:rgba(0,0,0,0.12)}
+
+/* no rule between sections: the headings carry the separation */
+.section{border-top:none !important;padding-top:0 !important;margin-top:34px !important;margin-bottom:34px !important}
+
+/* the footer carries the page width, so it does not run to the window edge */
+.footer{max-width:640px;margin:0 auto;padding:28px 24px 40px}
+</style>
+</head>
+<body data-biofocus="yes">
+<div class="page">
+<header class="hero">
+<div class="hero__text">
+<div class="hero__eyebrow">Re Gen · Strategic Development</div>
+<h1 class="hero__title">Rayalaseema</h1>
+<p class="hero__sub">The four southern districts that became eight: dry uplands, the Tungabhadra and the roads to Bengaluru and Chennai</p>
+</div>
+<img alt="Re Gen" class="hero__logo" src="../../logos/regen-mark.svg"/>
+</header>
+<section class="section">
+<div class="section-label section-label--lg">Baseline</div>
+<div class="kpi-grid"><div class="kpi kpi--hero" style="--i:0"><div class="kpi__value">₹2.45<small> L</small></div><div class="kpi__label">Weighted PCI</div><span class="kpi__delta">82% of state (₹2.94L)</span></div><div class="kpi kpi--hero" style="--i:1"><div class="kpi__value">171.5<small> L</small></div><div class="kpi__label">Population</div><span class="kpi__delta">35% of Andhra Pradesh</span></div><div class="kpi kpi--hero" style="--i:2"><div class="kpi__value">₹5,06,503<small> Cr</small></div><div class="kpi__label">Regional GDDP</div><span class="kpi__delta">2025-26 FAE</span></div><div class="kpi kpi--hero" style="--i:3"><div class="kpi__value">8<small></small></div><div class="kpi__label">Constituent districts</div><span class="kpi__delta">four since the 2022 splits</span></div></div> </section>
+<section class="section">
+<div class="section-label section-label--lg">Systems</div>
+<div class="sys-grid"><div class="ve-card sys-card" style="--i:0"><div class="dc-sector">Water</div><h3>The Tungabhadra and the KC canal</h3><p>The Tungabhadra and the Kurnool-Cuddapah canal water the northern districts, and the Telugu Ganga reaches the south. Everything else is tank and borewell.</p></div><div class="ve-card sys-card" style="--i:1"><div class="dc-sector">Dryland</div><h3>Groundnut, cotton and the dry belt</h3><p>Rain-fed groundnut, cotton, pulses and chilli across a plateau that gets less than 700 mm in a good year.</p></div><div class="ve-card sys-card" style="--i:2"><div class="dc-sector">Minerals</div><h3>Barytes, limestone and granite</h3><p>The Kadapa basin and the Kurnool belt: barytes, asbestos, limestone and the black stone that gives Kadapa its name.</p></div><div class="ve-card sys-card" style="--i:3"><div class="dc-sector">Renewables</div><h3>Wind and solar on the plateau</h3><p>Some of the best wind and solar resources in southern India, on land that is already dry and cheap.</p></div><div class="ve-card sys-card" style="--i:4"><div class="dc-sector">Heritage</div><h3>Temples and the forts</h3><p>Tirumala at the southern edge, Srisailam and Mahanandi on the Krishna, Gandikota on the Pennar, and the forts at Penukonda and Rayadurg.</p></div><div aria-hidden="true" class="ve-card sys-card sys-card--blank"></div></div> </section>
+<section class="section">
+<div class="section-label section-label--lg">Nature Value and Risk</div>
+<div class="nature-strip"><div class="nature-item"><span class="nature-k">Drought</span><span class="nature-v">eight districts, one dry year after another</span></div><div class="nature-item"><span class="nature-k">Groundwater</span><span class="nature-v">falling across the plateau</span></div><div class="nature-item"><span class="nature-k">Outmigration</span><span class="nature-v">the young leave for Bengaluru and Hyderabad</span></div><div class="nature-item"><span class="nature-k">Renewables</span><span class="nature-v">the largest non-farm employer</span></div></div> </section>
+<section class="section">
+<div class="section-label section-label--lg">Cities as Anchors</div>
+<div class="city-grid"><a class="ve-card city-card" data-city="anantapur" href="../ulbs/anantapur/index.html" style="--i:0"><img alt="City Latte" class="city-card__mark" src="../../logos/city-latte.png"/><div class="dc-sector">Anantapur</div><h3>Anantapur<img alt="" class="city-card__link" src="../../external-link.png"/></h3><p>The driest district in the state, and its largest renewable cluster.</p></a><div class="ve-card city-card"><img alt="City Latte" class="city-card__mark" src="../../logos/city-latte.png"/><div class="dc-sector">Kurnool</div><h3>Kurnool</h3><p>The administrative gateway, with the high court bench and the Tungabhadra.</p></div><a class="ve-card city-card" data-city="tirupati" style="--i:2"><img alt="City Latte" class="city-card__mark" src="../../logos/city-latte.png"/><div class="dc-sector">Tirupati</div><h3>Tirupati</h3><p>The temple city, and the visitor economy that carries the region.</p></div><a class="ve-card city-card" data-city="ysr-kadapa" style="--i:3"><img alt="City Latte" class="city-card__mark" src="../../logos/city-latte.png"/><div class="dc-sector">Kadapa</div><h3>Y.S.R. Kadapa</h3><p>The mineral basin, with the Gandikota gorge on the Pennar.</p></div></div>
+<div class="ihome ihome--table">
+<div class="panel panel--map">
+<div class="panel__head"><span class="panel__title">The districts</span></div>
+<div class="panel__body">
+<svg aria-label="The Koraput Plateau within Odisha" class="imap__svg" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 400 312"><path d="M138.8 291.3L133.7 290.6L133.5 291.4L131.9 291.7L132.1 292.3L131.1 292.7L131.4 293.3L134.2 293.2L133.6 294.5L132.4 294.9L132.9 296.1L133.8 296.1L133.5 296.7L134.6 296.3L133.9 298.8L130.7 298.7L131.3 299.3L130.4 299.6L131.0 300.1L129.8 300.0L130.0 302.0L129.2 302.1L129.0 301.4L127.3 302.9L126.7 302.7L127.6 301.9L126.2 302.1L126.0 300.6L124.8 300.2L124.2 301.3L123.7 299.7L122.5 300.8L123.6 301.2L123.7 302.9L121.0 304.0L121.6 304.8L120.9 305.2L121.6 305.4L121.0 305.8L121.6 305.9L120.1 307.2L117.7 306.2L116.0 306.9L115.1 305.6L111.7 303.9L108.2 304.2L107.1 305.8L108.4 305.9L109.0 306.4L108.8 306.7L106.5 306.6L106.5 303.4L104.1 304.3L102.6 303.8L101.7 304.9L99.5 305.5L97.7 304.8L97.2 307.4L94.8 306.6L94.7 307.4L93.0 308.6L94.8 311.6L93.6 311.6L91.6 319.1L89.7 320.4L89.8 323.2L88.8 323.7L88.4 322.7L89.2 322.7L86.6 320.8L87.9 322.6L87.1 322.4L87.0 324.4L85.4 324.4L85.2 327.0L83.3 326.4L80.9 327.0L77.0 324.9L75.6 323.0L74.2 322.9L73.8 323.9L71.9 323.4L74.0 321.7L73.5 320.2L74.6 315.2L77.6 315.3L77.6 314.4L78.8 314.1L78.0 313.8L78.1 313.1L79.2 312.8L79.7 311.2L81.4 312.9L84.2 312.6L85.2 314.9L85.3 312.9L83.9 311.8L82.9 312.1L82.5 310.9L83.9 310.0L83.7 309.2L85.3 309.5L85.1 306.0L87.7 305.1L87.4 303.6L88.9 302.9L87.8 301.6L89.2 301.1L89.5 300.0L90.9 299.8L90.8 298.9L89.5 298.2L90.9 297.6L90.3 297.2L91.3 294.2L90.2 292.6L90.0 293.8L88.9 293.8L88.6 294.9L85.9 293.1L86.1 292.2L84.2 292.8L84.0 291.8L82.0 292.4L80.8 291.6L82.4 291.1L80.2 290.1L81.0 288.4L80.7 282.8L82.1 278.8L74.9 279.1L73.8 278.3L71.6 280.0L72.2 276.8L70.4 276.6L70.3 275.4L66.3 276.1L66.5 275.3L65.3 274.4L65.4 273.3L67.6 273.6L68.0 272.5L66.5 271.1L68.3 268.9L67.7 265.1L66.1 265.2L65.9 264.2L64.4 263.4L64.3 265.1L62.0 264.6L60.8 266.7L59.6 266.9L59.4 263.9L61.2 263.4L61.3 260.4L60.3 260.2L58.3 263.0L56.8 262.2L56.7 261.2L53.3 261.0L52.6 262.5L53.8 264.7L51.1 266.0L51.0 267.3L47.9 268.2L47.8 271.2L47.1 269.7L45.6 270.2L46.0 268.9L44.5 269.0L42.9 270.1L44.1 270.8L43.5 271.4L42.0 270.7L40.0 272.1L39.3 270.6L38.2 270.6L38.8 271.7L38.4 273.6L37.6 273.4L37.7 272.6L36.2 272.5L36.6 273.7L34.7 274.1L35.2 267.9L33.1 268.3L33.6 266.1L31.1 266.3L30.1 265.5L28.2 266.6L27.5 264.9L24.8 265.9L24.4 263.2L23.7 263.0L23.0 264.8L22.6 263.9L22.0 265.1L21.0 264.7L21.2 262.0L20.1 262.9L20.4 265.0L18.4 265.4L20.4 266.7L19.8 267.9L20.9 269.1L20.6 270.1L16.5 269.9L16.3 271.1L15.2 271.0L14.1 269.3L13.2 269.3L12.8 271.3L11.9 270.9L10.9 266.9L12.7 265.2L13.1 263.1L14.3 262.9L14.1 261.5L11.7 260.1L12.0 258.8L8.5 256.7L8.6 255.5L10.6 255.3L10.8 254.7L8.2 251.4L6.3 251.3L6.7 249.8L9.1 249.6L9.3 248.3L10.0 249.1L13.1 249.4L12.7 253.2L13.5 253.8L13.4 255.1L15.9 256.1L18.3 255.9L19.4 258.2L24.2 257.6L25.5 256.5L25.7 257.7L28.1 256.7L28.8 258.5L30.0 258.7L29.4 260.3L30.5 260.6L29.4 262.4L29.8 263.1L31.9 262.9L31.9 263.8L33.7 262.5L32.6 260.9L33.7 260.8L33.9 259.4L33.3 258.9L31.1 259.4L31.5 257.4L28.6 256.7L29.0 255.2L30.0 255.1L32.0 252.3L31.5 251.9L29.3 253.0L29.6 251.7L30.9 251.4L31.7 249.5L37.1 250.4L37.8 249.1L36.6 246.7L36.9 244.3L35.9 243.6L34.5 244.2L34.3 242.4L33.5 242.6L32.3 241.3L30.8 242.8L32.9 246.9L32.9 247.8L31.6 248.3L29.9 246.5L30.2 244.4L26.1 244.1L26.3 241.2L23.9 242.4L18.9 241.2L17.5 244.8L17.8 246.9L17.0 247.4L16.0 247.5L14.6 246.0L9.0 246.0L8.2 244.5L9.8 243.5L6.2 240.9L6.2 238.4L7.8 237.2L9.1 238.3L9.2 235.7L10.0 235.7L10.7 234.0L7.0 233.8L5.4 234.5L4.8 232.8L2.3 231.7L1.1 228.4L0.2 228.1L0.7 224.2L2.1 221.1L1.1 218.9L3.8 218.7L3.8 217.7L4.7 217.8L4.2 213.8L5.2 213.5L5.5 211.4L5.3 209.7L3.4 210.4L0.3 209.5L0.0 208.7L1.5 207.2L0.8 204.3L2.0 203.4L3.8 204.3L5.3 205.3L5.8 206.7L7.9 206.5L11.2 207.5L12.2 206.5L14.4 206.6L14.2 207.7L16.1 207.9L16.2 206.7L17.6 206.5L18.5 203.2L19.8 202.1L19.8 201.2L18.7 200.8L20.4 199.7L19.4 197.0L18.2 196.9L20.3 194.8L19.3 194.6L19.5 193.6L17.9 193.5L17.6 191.6L15.2 191.8L14.1 190.1L14.3 188.7L13.4 188.0L13.6 186.6L10.7 183.3L10.7 182.7L13.5 183.1L13.5 176.5L16.1 175.3L18.0 176.7L18.4 175.0L15.9 173.5L16.0 171.9L14.3 171.2L15.3 168.9L15.2 166.8L13.2 166.4L15.5 162.8L19.7 160.8L24.4 160.0L30.9 161.3L33.4 160.8L42.5 162.4L44.9 164.0L48.2 163.5L52.1 164.5L54.9 164.1L56.4 162.9L62.4 165.2L63.6 162.9L66.1 166.2L68.7 166.4L68.7 165.5L70.7 165.3L71.2 162.8L74.5 161.5L75.0 157.0L77.6 157.7L78.3 156.4L82.4 154.5L89.5 156.1L93.3 153.9L96.0 156.5L98.7 157.8L101.1 157.2L103.8 154.7L103.7 151.0L105.6 151.1L106.7 154.0L108.1 153.0L107.2 149.1L111.2 147.7L112.4 146.2L117.0 147.1L117.9 146.7L119.8 147.8L122.8 146.9L123.7 141.6L122.5 140.3L122.5 135.9L123.6 135.3L122.7 133.9L124.8 130.0L132.9 129.3L134.3 127.3L139.1 126.7L141.9 124.6L143.6 125.2L146.0 123.5L148.1 123.8L150.7 121.7L152.8 123.7L154.5 123.0L155.8 123.4L157.5 126.6L160.1 126.1L161.8 123.2L164.7 121.0L165.5 118.2L164.3 115.6L161.9 115.0L162.8 112.5L164.0 112.4L164.7 109.7L166.5 109.9L166.7 108.7L169.0 108.7L171.3 107.3L171.8 106.1L172.5 107.8L176.6 108.5L177.8 110.8L178.0 114.3L180.7 115.6L181.0 117.4L182.3 115.9L180.9 115.7L181.2 115.0L185.2 117.3L185.2 118.5L190.5 119.9L192.6 118.6L190.1 116.6L190.4 114.8L191.7 114.0L191.3 113.1L192.0 112.3L188.7 110.2L188.3 110.9L186.9 110.5L186.6 111.9L184.4 110.5L180.1 109.5L182.3 107.5L181.2 104.9L182.4 103.7L183.9 106.4L185.2 106.8L185.5 105.8L187.2 104.8L187.7 102.2L190.1 101.6L191.0 100.6L195.5 103.2L194.6 104.8L198.9 104.3L204.2 106.3L205.8 104.7L205.3 102.1L205.9 100.2L208.1 100.4L207.9 97.3L213.5 98.8L214.7 97.0L215.9 97.5L220.6 96.8L221.5 92.0L225.6 92.4L228.1 89.5L227.6 87.8L222.2 85.8L221.6 86.5L220.6 85.8L220.7 85.1L219.4 85.1L219.9 84.1L219.1 83.8L218.3 82.0L216.8 83.1L212.7 82.2L210.4 78.4L211.2 77.0L212.3 77.2L212.2 75.8L208.9 76.6L206.0 75.9L206.7 73.1L206.2 71.5L208.3 70.2L210.6 69.3L211.5 70.8L214.9 71.6L217.2 69.7L216.2 68.4L216.6 67.8L220.3 65.4L225.3 67.8L229.7 67.7L231.5 68.6L231.8 67.3L232.7 67.6L235.6 66.4L236.4 67.6L240.7 66.4L242.8 67.2L245.4 64.0L246.9 63.2L247.4 64.7L248.2 64.3L251.4 62.2L252.4 60.7L260.1 58.3L262.4 56.8L262.3 55.5L263.6 54.8L265.0 55.5L265.8 54.5L268.6 55.3L268.8 56.1L270.4 55.7L271.3 57.5L275.2 58.4L275.6 55.4L277.0 54.8L276.9 55.5L277.9 56.0L278.1 55.3L279.1 55.4L278.9 50.9L280.1 51.5L280.6 50.9L277.7 49.1L277.5 48.1L278.8 47.1L278.2 46.7L279.2 44.3L280.8 44.3L281.6 43.4L281.4 41.9L279.7 42.5L278.9 42.0L281.2 39.9L280.2 37.2L286.1 30.9L287.2 32.6L288.5 32.7L288.6 34.4L287.9 35.0L288.9 36.1L289.1 35.4L290.0 35.9L288.7 38.0L291.7 38.8L293.0 40.3L292.0 40.7L292.4 41.9L291.0 42.5L291.9 43.1L291.3 44.5L293.8 46.5L294.6 45.8L294.1 43.2L295.3 43.4L300.6 41.3L301.9 38.0L301.0 36.8L302.1 35.8L304.6 37.3L306.7 37.1L306.6 39.2L308.9 40.2L310.5 40.3L313.0 38.7L314.7 39.3L315.8 38.1L314.8 37.3L315.3 36.8L314.1 37.1L313.0 35.5L316.7 31.0L314.2 31.1L313.4 29.6L314.6 28.3L313.1 28.8L312.0 27.9L312.6 26.0L314.8 25.0L315.6 23.0L318.9 19.0L322.3 20.7L322.6 21.8L323.2 19.5L325.5 20.1L326.2 18.4L328.5 18.0L330.3 16.1L330.9 16.8L332.2 16.2L332.7 14.5L331.0 13.7L331.5 12.8L329.9 12.6L329.6 11.1L330.4 11.2L330.5 12.0L331.3 11.6L329.7 9.9L329.4 12.0L328.3 11.7L328.9 10.7L327.5 8.4L328.9 8.4L329.1 7.4L330.3 7.5L330.6 8.2L332.0 7.8L335.0 10.6L335.3 8.7L334.4 7.8L335.9 7.9L336.1 6.6L335.0 5.1L335.9 4.3L335.3 3.6L336.1 3.7L337.0 5.3L337.5 4.8L337.9 6.3L336.8 6.5L337.0 7.3L338.8 7.8L339.8 5.5L339.4 4.3L339.9 3.9L340.1 5.4L341.2 5.4L341.2 4.0L342.5 3.5L341.9 1.8L343.2 0.2L346.9 7.0L348.4 7.2L347.4 8.2L348.6 8.9L349.6 12.0L351.3 12.5L349.2 8.9L351.7 7.4L353.3 12.5L354.2 12.6L354.2 14.8L356.6 17.6L357.7 16.9L359.4 18.0L363.9 17.5L366.4 20.5L373.2 18.4L375.0 19.1L376.4 18.1L378.0 19.0L379.2 18.2L378.5 17.4L380.1 16.4L378.6 15.3L378.5 14.1L380.6 15.2L381.1 14.6L380.6 14.4L379.9 13.6L381.5 14.5L381.8 13.8L381.2 13.5L380.9 13.1L382.8 13.4L382.9 12.4L383.8 12.3L383.1 10.9L383.5 9.8L384.5 9.5L383.5 8.5L383.0 7.2L385.9 8.9L386.6 6.8L390.6 4.6L391.0 6.8L392.0 7.1L392.8 5.0L395.0 5.1L395.5 4.5L394.9 3.6L393.2 4.1L391.7 1.7L395.3 1.8L395.5 0.0L397.5 0.4L397.1 2.4L400.0 4.3L397.9 7.5L392.1 13.8L389.5 18.8L380.3 28.6L379.7 30.5L369.5 39.4L368.3 41.1L368.3 42.6L355.0 49.6L352.4 50.5L351.7 49.9L352.2 50.6L342.2 56.4L340.4 57.7L338.5 60.7L334.9 63.2L332.3 66.2L332.5 67.8L329.7 70.5L329.3 72.0L326.8 73.6L326.7 74.6L322.8 78.5L313.6 82.6L310.7 85.0L298.3 90.5L290.0 95.2L277.9 105.4L276.4 107.5L275.2 111.3L275.5 111.2L275.6 110.9L275.8 110.7L275.8 110.7L275.5 111.2L274.3 112.4L274.1 112.4L274.0 112.9L274.4 114.4L274.9 114.0L277.7 116.0L280.0 115.5L279.8 110.8L278.3 108.9L279.7 109.9L280.3 112.7L280.2 114.5L279.0 121.8L278.6 122.4L279.2 123.0L278.3 124.0L279.6 123.0L279.3 122.5L280.2 122.9L277.8 125.2L278.4 127.5L277.9 129.4L277.6 124.9L277.5 126.9L277.3 126.3L276.2 127.0L276.9 128.9L275.1 130.1L276.8 129.9L276.0 130.3L276.5 130.5L276.9 130.4L276.9 129.7L277.0 130.1L277.5 129.9L277.6 130.0L277.6 130.3L273.7 131.0L259.8 138.6L255.9 139.1L248.0 142.9L246.5 141.9L236.3 140.5L231.6 141.1L227.2 143.1L224.3 145.3L222.6 147.9L221.5 153.1L219.2 157.6L219.3 159.6L212.2 166.4L213.0 168.6L212.5 168.2L212.7 169.7L211.9 169.8L212.4 170.6L208.8 172.5L203.0 172.8L202.4 172.2L202.4 171.5L201.9 171.1L201.4 170.4L201.3 170.0L201.5 169.8L201.9 169.4L201.5 170.6L202.5 171.5L202.5 171.9L202.8 172.4L203.1 172.7L202.8 170.8L200.9 166.5L202.0 168.0L202.7 167.7L202.3 166.2L200.6 164.9L196.0 164.0L185.2 167.2L177.3 172.6L174.1 176.7L173.8 178.2L173.6 178.0L173.3 178.0L173.0 178.2L173.7 178.3L173.2 178.5L173.1 179.1L173.2 178.6L173.7 178.7L173.2 181.6L171.7 183.0L172.5 183.6L172.0 184.9L167.5 190.8L166.2 194.1L166.4 197.6L164.3 204.1L166.8 219.3L169.1 223.1L170.5 227.6L171.7 228.9L170.5 239.6L168.5 246.7L168.3 250.0L169.4 256.6L174.6 268.9L173.6 275.3L175.4 280.0L174.0 284.7L172.7 283.7L169.2 283.6L168.9 283.0L165.9 283.8L166.0 280.7L164.8 281.4L161.9 281.1L162.0 281.9L164.4 282.6L164.3 283.5L162.7 283.3L162.3 284.3L160.6 284.8L160.6 286.7L158.7 287.4L160.1 288.6L158.6 290.6L157.8 290.2L155.1 292.4L152.4 292.4L151.5 293.5L150.0 292.3L149.8 293.4L148.5 294.1L151.7 296.1L151.7 296.9L149.7 297.9L148.8 296.4L147.8 297.4L147.1 297.0L147.4 295.7L146.2 296.0L145.9 295.1L146.7 294.8L146.1 293.4L145.2 294.3L144.1 293.7L143.5 294.7L142.2 293.8L141.5 295.2L140.7 295.3L138.7 294.4L138.8 291.3Z" fill="#efe9df" stroke="#cfc6b8" stroke-width="1"></path><path d="M137.5 291.2L136.8 291.6L136.9 290.8L134.8 291.3L133.7 290.6L133.5 291.4L131.9 291.7L132.1 292.3L131.1 292.7L131.4 293.3L132.6 293.2L133.0 293.7L134.2 293.2L133.6 294.5L132.4 294.9L132.9 296.1L133.8 296.1L133.5 296.7L134.6 296.3L134.6 297.4L133.8 297.2L133.9 298.8L130.7 298.7L131.3 299.3L130.4 299.6L131.0 300.1L129.8 300.0L130.0 302.0L129.2 302.1L129.0 301.4L127.3 302.9L126.7 302.7L127.6 301.9L126.2 302.1L126.0 300.6L125.1 300.8L124.8 300.2L124.2 301.3L123.7 299.7L122.5 300.8L123.6 301.2L123.7 302.9L121.9 304.1L121.0 304.0L121.6 304.8L120.9 305.2L121.6 305.4L121.0 305.8L121.6 305.9L120.1 307.2L117.7 306.2L116.0 306.9L115.1 305.6L111.7 303.9L110.5 304.5L108.2 304.2L107.1 305.8L108.4 305.9L109.0 306.4L108.8 306.7L106.5 306.6L106.5 303.4L104.1 304.3L102.6 303.8L101.7 304.9L99.5 305.5L97.7 304.8L97.2 307.4L94.8 306.6L94.7 307.4L93.0 308.6L94.3 309.9L93.9 310.0L94.8 311.6L93.6 311.6L92.0 315.7L92.3 317.1L91.6 319.1L89.7 320.4L90.2 321.3L89.8 323.2L88.8 323.7L88.4 322.7L89.2 322.7L86.6 320.8L87.9 322.6L87.1 322.4L87.0 324.4L85.4 324.4L85.7 325.8L85.2 327.0L83.3 326.4L80.9 327.0L77.0 324.9L75.6 323.0L74.2 322.9L73.8 323.9L71.9 323.4L74.0 321.7L73.5 320.2L74.2 318.8L74.6 315.2L77.6 315.3L77.6 314.4L78.8 314.1L78.0 313.8L78.1 313.1L79.2 312.8L79.7 311.2L81.4 312.9L81.9 312.3L82.6 313.0L84.2 312.6L85.2 314.9L85.3 312.9L83.9 311.8L82.9 312.1L82.5 310.9L83.9 310.0L83.7 309.2L85.3 309.5L85.7 308.6L85.1 306.0L87.7 305.1L87.4 303.6L88.9 302.9L87.8 301.6L89.2 301.1L89.5 300.0L90.9 299.8L90.8 298.9L89.4 298.7L89.5 298.2L90.9 297.6L90.3 297.2L91.3 294.2L90.2 292.6L90.0 293.8L88.9 293.8L88.6 294.9L87.7 293.7L85.9 293.1L86.1 292.2L84.2 292.8L84.0 291.8L82.0 292.4L80.8 291.6L81.1 291.0L81.6 291.5L82.4 291.1L80.2 290.1L81.0 288.4L80.7 282.8L82.1 278.8L78.3 278.5L74.9 279.1L73.8 278.3L71.6 280.0L72.2 276.8L70.4 276.6L70.3 275.4L67.7 275.3L66.3 276.1L66.5 275.3L65.3 274.4L65.4 273.3L67.6 273.6L68.0 272.5L66.5 271.1L68.3 268.9L67.7 267.8L68.2 266.6L67.7 265.1L66.1 265.2L65.9 264.2L64.4 263.4L64.3 265.1L62.0 264.6L60.8 266.7L59.6 266.9L59.4 263.9L61.2 263.4L61.3 260.4L60.3 260.2L58.3 263.0L56.8 262.2L56.7 261.2L53.9 261.4L53.3 261.0L52.6 262.5L53.8 264.7L52.6 265.8L51.1 266.0L51.0 267.3L47.9 268.2L47.8 271.2L47.1 269.7L45.6 270.2L46.0 268.9L44.5 269.0L42.9 270.1L44.1 270.8L43.5 271.4L42.0 270.7L40.0 272.1L39.3 270.6L38.2 270.6L38.8 271.7L38.4 273.6L37.6 273.4L37.7 272.6L36.2 272.5L36.6 273.7L34.7 274.1L34.5 272.7L35.2 272.7L35.5 270.3L34.8 268.8L35.2 267.9L34.2 267.7L33.8 268.4L33.1 268.3L33.4 267.9L32.8 267.8L33.6 266.1L31.1 266.3L30.1 265.5L28.2 266.6L27.5 264.9L26.4 265.8L24.8 265.9L24.4 263.2L23.7 263.0L23.0 264.8L22.6 263.9L22.0 265.1L21.0 264.7L21.2 262.0L20.1 262.9L20.4 265.0L18.4 265.4L20.4 266.7L19.8 267.9L20.9 269.1L20.6 270.1L16.5 269.9L16.3 271.1L15.2 271.0L14.1 269.3L13.2 269.3L12.8 271.3L11.9 270.9L10.9 266.9L12.7 265.2L13.1 263.1L14.3 262.9L14.1 261.5L11.7 260.1L12.0 258.8L8.5 256.7L8.6 255.5L10.6 255.3L10.8 254.7L9.4 253.6L9.3 252.3L8.2 251.4L7.6 251.8L6.3 251.3L6.7 249.8L9.1 249.6L9.3 248.3L10.0 249.1L13.1 249.4L13.3 252.0L12.7 253.2L13.5 253.8L13.4 255.1L15.8 255.6L15.9 256.1L18.3 255.9L19.4 258.2L20.6 258.2L20.7 257.6L24.2 257.6L25.5 256.5L25.7 257.7L28.1 256.7L28.8 258.5L30.0 258.7L29.4 260.3L30.5 260.6L29.4 262.4L29.8 263.1L31.9 262.9L31.9 263.8L33.7 262.5L32.8 262.0L32.6 260.9L33.7 260.8L33.9 259.4L33.3 258.9L31.1 259.4L31.5 257.4L28.6 256.7L29.0 255.2L30.0 255.1L32.0 252.3L31.5 251.9L29.3 253.0L29.6 251.7L30.9 251.4L31.7 249.5L35.3 249.6L37.1 250.4L37.8 249.1L36.6 246.7L36.9 244.3L35.9 243.6L34.5 244.2L34.3 242.4L33.5 242.6L33.4 241.8L32.3 241.3L31.4 241.6L30.8 242.8L32.9 246.9L32.9 247.8L31.6 248.3L30.9 246.9L29.9 246.5L30.2 244.4L26.1 244.1L26.3 241.2L23.9 242.4L21.8 242.2L20.3 241.1L18.9 241.2L17.5 244.8L18.0 245.1L17.8 246.9L17.0 247.4L16.0 247.5L14.6 246.0L12.3 246.4L11.3 245.9L9.0 246.0L8.2 244.5L9.8 243.5L9.3 242.6L7.1 242.1L6.2 240.9L6.2 238.4L7.8 237.2L9.1 238.3L9.2 235.7L10.0 235.7L10.7 234.0L7.0 233.8L5.4 234.5L4.8 232.8L3.5 231.7L2.3 231.7L1.1 228.4L0.2 228.1L0.7 224.2L2.1 221.1L1.1 218.9L3.8 218.7L3.8 217.7L4.7 217.8L4.1 216.4L4.7 216.1L4.8 214.8L4.2 213.8L5.2 213.5L5.5 211.4L5.3 209.7L3.4 210.4L2.9 209.8L0.3 209.5L0.0 208.7L0.7 208.6L1.5 207.2L0.8 204.3L2.0 203.4L3.8 204.3L5.3 205.3L5.8 206.7L7.9 206.5L11.2 207.5L12.2 206.5L14.4 206.6L14.2 207.7L16.1 207.9L16.2 206.7L17.6 206.5L18.5 203.2L19.8 202.1L19.8 201.2L18.7 200.8L20.1 200.4L20.4 199.7L19.4 197.0L18.2 196.9L18.3 196.2L19.2 195.4L20.4 195.3L20.3 194.8L19.3 194.6L19.5 193.6L17.9 193.5L17.6 191.6L15.2 191.8L15.2 191.1L14.1 190.1L14.3 188.7L13.4 188.0L13.6 186.6L10.7 183.3L10.7 182.7L13.5 183.1L13.5 176.5L16.1 175.3L18.0 176.7L18.4 175.0L15.9 173.5L16.3 172.5L16.0 171.9L14.4 171.7L14.3 171.2L15.3 168.9L15.2 166.8L13.2 166.4L15.6 162.7L19.7 160.8L24.4 160.0L30.9 161.3L33.4 160.8L39.4 162.3L42.5 162.4L44.9 164.0L48.2 163.5L52.1 164.5L54.9 164.1L56.4 162.9L58.8 164.1L60.7 164.1L62.4 165.2L63.6 162.9L64.2 163.0L64.3 164.5L66.1 166.2L68.7 166.4L68.7 165.5L70.7 165.3L71.5 163.6L71.2 162.8L74.5 161.5L75.1 156.9L77.6 157.7L78.3 156.4L82.5 154.5L89.5 156.1L93.0 153.9L94.5 154.3L96.0 156.5L99.0 157.8L101.5 157.1L103.8 154.7L103.7 151.0L105.6 151.1L106.4 154.0L108.0 153.1L108.1 151.9L108.5 153.6L107.5 159.9L103.8 163.0L102.4 165.0L100.5 175.0L100.5 187.3L98.8 191.9L99.1 199.2L100.8 198.3L107.9 198.9L108.3 196.8L108.8 196.8L109.3 196.8L109.8 199.4L111.0 200.0L112.5 199.9L112.8 199.3L116.1 199.6L115.6 201.0L116.4 205.8L116.0 209.2L117.1 213.1L118.6 214.9L121.3 222.7L120.7 224.1L121.4 227.4L122.9 228.8L123.4 228.1L124.0 228.6L126.6 234.0L127.8 234.4L128.5 236.9L130.2 239.3L130.3 240.7L131.4 241.2L133.1 244.3L133.7 246.1L133.1 247.9L133.4 249.0L138.4 249.6L143.5 252.9L144.1 252.4L144.0 250.6L144.8 250.5L145.4 252.2L147.3 252.8L148.7 251.9L150.1 249.5L152.0 249.1L151.7 247.7L150.7 247.0L151.9 244.9L152.8 245.4L152.8 246.9L154.4 247.8L154.8 249.4L158.6 251.1L159.0 250.2L159.6 250.6L160.7 249.9L161.3 248.6L161.4 249.2L162.7 248.3L163.1 249.0L163.5 248.0L164.3 248.3L164.8 247.2L165.2 247.8L165.5 247.0L167.1 246.5L167.0 245.4L168.9 245.3L168.3 249.6L168.7 253.9L174.6 268.9L173.6 275.3L175.4 280.0L174.0 284.7L172.7 283.7L169.2 283.6L168.9 283.0L167.6 282.9L167.4 283.8L165.9 283.8L165.8 281.9L166.4 281.4L166.0 280.7L164.8 281.4L161.9 281.1L162.0 281.9L162.8 281.7L163.3 282.5L164.4 282.6L164.3 283.5L162.7 283.3L162.3 284.3L160.6 284.8L160.6 286.7L158.7 287.4L159.2 288.4L160.1 288.6L159.9 289.3L159.2 289.1L158.6 290.6L157.8 290.2L157.7 290.8L156.1 292.0L155.4 291.7L155.1 292.4L152.4 292.4L151.5 293.5L150.0 292.3L149.8 293.4L148.5 294.1L151.7 296.1L151.7 296.9L149.7 297.9L148.8 296.4L147.9 297.4L147.1 297.1L147.6 296.0L147.0 295.6L146.8 296.3L146.2 296.0L145.9 295.1L146.7 294.8L145.9 293.3L145.2 294.3L145.1 293.7L144.1 293.7L143.5 294.7L141.7 294.0L141.1 295.3L138.7 294.5L139.0 291.6L137.5 291.2Z" fill="#e8c9a8" stroke="#b05529" stroke-width="1.2"></path></svg>
+</div>
+</div>
+<div class="panel">
+<div class="panel__head"><span class="panel__title">8 districts</span></div>
+<div class="panel__body">
+<table class="data-table">
+<thead><tr><th>District</th><th class="num">PCI</th><th class="num">GDDP</th><th class="num">Pop</th></tr></thead>
+<tbody><tr><td class="nm">Anantapur</td><td class="num">₹2.62 L</td><td class="num">₹76,849 Cr</td><td class="num">22.5 L</td></tr><tr><td class="nm">Chittoor</td><td class="num">₹2.24 L</td><td class="num">₹49,303 Cr</td><td class="num">20.0 L</td></tr><tr><td class="nm">Kurnool</td><td class="num">₹2.01 L</td><td class="num">₹54,452 Cr</td><td class="num">24.4 L</td></tr><tr><td class="nm">Tirupati</td><td class="num">₹3.54 L</td><td class="num">₹98,526 Cr</td><td class="num">23.6 L</td></tr><tr><td class="nm">Y.S.R. Kadapa</td><td class="num">₹2.50 L</td><td class="num">₹79,617 Cr</td><td class="num">22.1 L</td></tr><tr><td class="nm">Nandyal</td><td class="num">₹2.02 L</td><td class="num">₹48,531 Cr</td><td class="num">19.1 L</td></tr><tr><td class="nm">Sri Sathya Sai</td><td class="num">₹2.65 L</td><td class="num">₹63,190 Cr</td><td class="num">19.8 L</td></tr><tr><td class="nm">Annamayya</td><td class="num">—</td><td class="num">₹36,035 Cr</td><td class="num">18.2 L</td></tr><tr><td class="nm">Andhra Pradesh</td><td class="num">₹2.94 L</td><td class="num">₹17.62 L Cr</td><td class="num">533 L</td></tr></tbody>
+</table>
+</div>
+</div>
+</div>
+<section class="section">
+<div class="section-label section-label--lg">Cross-District Value Chains</div>
+<div class="grid-3"><div class="ve-card ve-card--accent vc-card" style="--i:0"><div class="dc-sector">Groundnut</div><h3>Plot to oil</h3><p>Groundnut grown across the plateau is crushed in small expellers and sold as oil and cake, with almost no branded or packaged trade.</p></div><div class="ve-card ve-card--accent vc-card" style="--i:1"><div class="dc-sector">Minerals</div><h3>Quarry to slab</h3><p>Barytes from Mangampeta and black stone from Kadapa leave largely as raw material, with cutting and polishing done nearer the ports.</p></div><div class="ve-card ve-card--accent vc-card" style="--i:2"><div class="dc-sector">Renewables</div><h3>Land to grid</h3><p>Wind and solar capacity that is built, owned and billed outside the region, with little local manufacturing or maintenance base.</p></div></div>
+</section>
+</section></div>
+<script></script>
+<script src="../../shared-footer-region.js"></script>
+</body>
+</html>
