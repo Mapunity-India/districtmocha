@@ -18,7 +18,12 @@ built with its own maps and doorways, and the regional dashboards.
 **City Latte** holds the cities layer: `github.com/appinmahesh/citylatte` — 419 city pages, the
 national index and the shared shell.
 
-## Known gap
+## Known gap — accepted for now
+
+Ashwin's call, 11 December 2026: these links stay broken until the pages are hosted, and then both
+sides will point at each other by full URL. A missing city page is expected, not a fault.
+
+
 
 The district pages link to city pages by relative path (`ulbs/…`), and those pages now live in the
 City Latte repository, so **250 links in this tree point at files that are not here**. The intended
