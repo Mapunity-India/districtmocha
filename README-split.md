@@ -25,7 +25,8 @@ sides will point at each other by full URL. A missing city page is expected, not
 
 
 
-The district pages link to city pages by relative path (`ulbs/…`), and those pages now live in the
-City Latte repository, so **250 links in this tree point at files that are not here**. The intended
+The district pages used to link to city pages by relative path (`ulbs/…`), and those pages now live
+in the City Latte repository. Those links are now **plain text**: a district still names its cities,
+but does not point at them. The intended
 fix is what Ashwin described: District Mocha carries full URL links to CL pages rather than its own
 copies. Until that is done, those links will not resolve.
