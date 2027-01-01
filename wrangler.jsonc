@@ -3,5 +3,9 @@
   "compatibility_date": "2027-01-01",
   "assets": {
     "directory": "./"
-  }
+  },
+  "routes": [
+    { "pattern": "districtmocha.in", "custom_domain": true },
+    { "pattern": "www.districtmocha.in", "custom_domain": true }
+  ]
 }
