@@ -34,7 +34,7 @@
     "hdi": {
      "value": "0.629",
      "period": "2022",
-     "note": "rank 12/30 · medium"
+     "note": "rank 12 of 30 ranked · medium"
     },
     "sector_mix": {
      "value": "16/28/56",
@@ -82,7 +82,7 @@
      "detail": "₹2.79 lakh (2024-25) vs Karnataka avg ₹3.86 lakh — wealth from GDDP doesn't translate to incomes"
     },
     {
-     "heading": "HDI 0.629 — Rank 12/30, Lagging Southern Districts",
+     "heading": "HDI 0.629 — Rank 12 of 30 ranked, Lagging Southern Districts",
      "detail": "Medium HDI but far behind Bengaluru Urban (0.738), Dakshina Kannada (0.687)"
     },
     {
@@ -175,7 +175,7 @@
     "hdi": {
      "value": "0.612",
      "period": "2022",
-     "note": "rank 18/30 · medium-low"
+     "note": "rank 18 of 30 ranked · medium-low"
     },
     "sector_mix": {
      "value": "12/28/60",
@@ -223,7 +223,7 @@
      "detail": "₹3.24 lakh (2024-25) vs Karnataka avg ₹3.86 lakh — mining wealth doesn't reach residents equitably"
     },
     {
-     "heading": "HDI 0.612 — Rank 18/30, Medium-Low",
+     "heading": "HDI 0.612 — Rank 18 of 30 ranked, Medium-Low",
      "detail": "MYS index 0.363 and education index 0.523 drag overall HDI down; low among Kalyana Karnataka districts"
     },
     {
@@ -316,7 +316,7 @@
     "hdi": {
      "value": "0.643",
      "period": "2022",
-     "note": "rank 7/30 · above state avg"
+     "note": "rank 7 of 30 ranked · above state avg"
     },
     "sector_mix": {
      "value": "16/28/57",
@@ -330,7 +330,7 @@
      "detail": "Spillover from Bengaluru Urban; peri-urban industrialisation and logistics hub potential"
     },
     {
-     "heading": "HDI Rank 7/30 — Above State Average",
+     "heading": "HDI Rank 7 of 30 ranked — Above State Average",
      "detail": "0.643 HDI places it among Karnataka's top-tier districts; strong health and education indices"
     },
     {
@@ -431,7 +431,7 @@
    "name": "Bengaluru Urban",
    "slug": "bengaluru-urban",
    "url": "https://districtmocha.in/karnataka/bangalore-urban.html",
-   "updated": "2026-12-22",
+   "updated": "2027-01-01",
    "tagline": "India's Silicon Valley — IT, biotech, aerospace, and 40% of Karnataka's GSDP",
    "baseline": {
     "population": {
@@ -457,7 +457,7 @@
     "hdi": {
      "value": "0.738",
      "period": "2022",
-     "note": "rank 1/30 · highest"
+     "note": "rank 1 of 30 ranked · highest"
     },
     "sector_mix": {
      "value": "2/14/85",
@@ -479,7 +479,7 @@
      "detail": "Per capita income far exceeds any other district; ₹8.56 lakh vs state avg ₹3.86 lakh"
     },
     {
-     "heading": "Highest HDI 0.738 — Rank 1/30",
+     "heading": "Highest HDI 0.738 — Rank 1 of 30 ranked",
      "detail": "Best human development outcomes in Karnataka; high health, education and income indices"
     },
     {
@@ -598,7 +598,7 @@
     "hdi": {
      "value": "0.601",
      "period": "2022",
-     "note": "rank 20/30 · low-medium"
+     "note": "rank 20 of 30 ranked · low-medium"
     },
     "sector_mix": {
      "value": "20/23/58",
@@ -646,7 +646,7 @@
      "detail": "Despite 3rd largest GDDP, PCI is bottom 3 in Karnataka; large population dilutes economic output"
     },
     {
-     "heading": "HDI 0.601 — Rank 20/30, Low-Medium",
+     "heading": "HDI 0.601 — Rank 20 of 30 ranked, Low-Medium",
      "detail": "Income index only 0.529 — weakest component; wealth from sugar and trade not translating to development"
     },
     {
@@ -713,7 +713,7 @@
    "name": "Bidar",
    "slug": "bidar",
    "url": "https://districtmocha.in/karnataka/bidar.html",
-   "updated": "2026-12-11",
+   "updated": "2027-01-01",
    "tagline": "Crown of the Deccan — Bahmani heritage, aerospace SEZ, and Karnataka's northernmost frontier",
    "baseline": {
     "population": {
@@ -739,7 +739,7 @@
     "hdi": {
      "value": "0.600",
      "period": "2022",
-     "note": "rank 22/30 · low"
+     "note": "rank 22 of 30 ranked · low"
     },
     "sector_mix": {
      "value": "17/17/66",
@@ -787,7 +787,7 @@
      "detail": "₹1.85 lakh (2024-25) vs Karnataka avg ₹3.86 lakh — less than half the state average"
     },
     {
-     "heading": "HDI 0.600 — Rank 22/30, Low",
+     "heading": "HDI 0.600 — Rank 22 of 30 ranked, Low",
      "detail": "Education index 0.532 and income index 0.527 both weak; low human development outcomes"
     },
     {
@@ -854,7 +854,7 @@
    "name": "Chamarajanagar",
    "slug": "chamarajanagar",
    "url": "https://districtmocha.in/karnataka/chamarajanagar.html",
-   "updated": "2026-12-11",
+   "updated": "2027-01-01",
    "tagline": "Gateway to the Western Ghats — wildlife, forests, and Karnataka's southernmost frontier",
    "baseline": {
     "population": {
@@ -880,7 +880,7 @@
     "hdi": {
      "value": "0.601",
      "period": "2022",
-     "note": "rank 21/30 · low"
+     "note": "rank 21 of 30 ranked · low"
     },
     "sector_mix": {
      "value": "29/18/53",
@@ -924,7 +924,7 @@
    ],
    "challenges": [
     {
-     "heading": "HDI 0.601 — Rank 21/30, Low",
+     "heading": "HDI 0.601 — Rank 21 of 30 ranked, Low",
      "detail": "MYS index 0.344 very low; education index 0.488 drags HDI into the low category"
     },
     {
@@ -1021,7 +1021,7 @@
     "hdi": {
      "value": "0.628",
      "period": "2022",
-     "note": "rank 13/30 · medium"
+     "note": "rank 13 of 30 ranked · medium"
     },
     "sector_mix": {
      "value": "22/21/57",
@@ -1069,7 +1069,7 @@
      "detail": "₹2.53 lakh (2024-25) vs Karnataka avg ₹3.86 lakh — despite proximity to Bengaluru"
     },
     {
-     "heading": "HDI 0.628 — Rank 13/30, Medium",
+     "heading": "HDI 0.628 — Rank 13 of 30 ranked, Medium",
      "detail": "Income index 0.558 weak; MYS index 0.516 below state average; moderate but lagging"
     },
     {
@@ -1136,7 +1136,7 @@
    "name": "Chikkamagaluru",
    "slug": "chikkamagaluru",
    "url": "https://districtmocha.in/karnataka/chikmagalur.html",
-   "updated": "2026-12-11",
+   "updated": "2027-01-01",
    "tagline": "Coffee Land of Karnataka — Western Ghats, Hoysala heritage, and the birthplace of Indian coffee",
    "baseline": {
     "population": {
@@ -1162,7 +1162,7 @@
     "hdi": {
      "value": "0.668",
      "period": "2022",
-     "note": "rank 3/30 · high"
+     "note": "rank 3 of 30 ranked · high"
     },
     "sector_mix": {
      "value": "15/31/55",
@@ -1176,7 +1176,7 @@
      "detail": "Karnataka produces 92.7% of India's coffee; Chikmagalur is the heartland; Baba Budan Giri = origin of Indian coffee"
     },
     {
-     "heading": "HDI Rank 3/30 — Top-Tier Human Development",
+     "heading": "HDI Rank 3 of 30 ranked — Top-Tier Human Development",
      "detail": "0.668 HDI among Karnataka's best; strong health (0.77) and income (0.672) indices"
     },
     {
@@ -1277,7 +1277,7 @@
    "name": "Chitradurga",
    "slug": "chitradurga",
    "url": "https://districtmocha.in/karnataka/chitradurga.html",
-   "updated": "2026-12-11",
+   "updated": "2027-01-01",
    "tagline": "Land of Seven Hills — historic fort, gold & copper mines, and the solar energy frontier",
    "baseline": {
     "population": {
@@ -1303,7 +1303,7 @@
     "hdi": {
      "value": "0.597",
      "period": "2022",
-     "note": "rank 24/30 · low"
+     "note": "rank 24 of 30 ranked · low"
     },
     "sector_mix": {
      "value": "28/16/56",
@@ -1347,7 +1347,7 @@
    ],
    "challenges": [
     {
-     "heading": "HDI 0.597 — Rank 24/30, Lowest Among Target Districts",
+     "heading": "HDI 0.597 — Rank 24 of 30 ranked, Lowest Among Target Districts",
      "detail": "Below Chamarajanagar (0.601) and Bidar (0.600); education index 0.519 and income 0.541 both weak"
     },
     {
@@ -1444,7 +1444,7 @@
     "hdi": {
      "value": "0.687",
      "period": "2022",
-     "note": "rank 2/30 · only district near Bengaluru"
+     "note": "rank 2 of 30 ranked · only district near Bengaluru"
     },
     "sector_mix": {
      "value": "7/37/56",
@@ -1577,7 +1577,7 @@
     "hdi": {
      "value": "0.589",
      "period": "2022",
-     "note": "rank 26/30 · low dev."
+     "note": "rank 26 of 30 ranked · low dev."
     },
     "sector_mix": {
      "value": "26/22/52",
@@ -1621,7 +1621,7 @@
    ],
    "challenges": [
     {
-     "heading": "HDI 0.589 — Rank 26/30, Bottom-Five Cluster",
+     "heading": "HDI 0.589 — Rank 26 of 30 ranked, Bottom-Five Cluster",
      "detail": "Sits alongside Haveri (0.566) and Raichur (0.562) despite literacy gains; education index 0.508 is the weakest component"
     },
     {
@@ -1714,7 +1714,7 @@
     "hdi": {
      "value": "0.610",
      "period": "2022",
-     "note": "rank 19/30 · below state 0.644"
+     "note": "rank 19 of 30 ranked · below state 0.644"
     },
     "sector_mix": {
      "value": "8/24/68",
@@ -1758,7 +1758,7 @@
    ],
    "challenges": [
     {
-     "heading": "HDI 0.610 — Rank 19/30 Despite Economic Size",
+     "heading": "HDI 0.610 — Rank 19 of 30 ranked Despite Economic Size",
      "detail": "Health index 0.708 is among the state’s weakest — growth hasn’t converted into human development"
     },
     {
@@ -1851,7 +1851,7 @@
     "hdi": {
      "value": "0.623",
      "period": "2022",
-     "note": "rank 16/30 · below state 0.644"
+     "note": "rank 16 of 30 ranked · below state 0.644"
     },
     "sector_mix": {
      "value": "14/19/67",
@@ -1869,7 +1869,7 @@
      "detail": "Operating wind farms on the ridge; the same hills hold known gold mineralisation"
     },
     {
-     "heading": "Best HDI of the Northern Five at 0.623 (Rank 16/30)",
+     "heading": "Best HDI of the Northern Five at 0.623 (Rank 16 of 30 ranked)",
      "detail": "Ahead of Dharwad (0.610), Davanagere (0.589) and Haveri (0.566) on the composite index"
     },
     {
@@ -1988,7 +1988,7 @@
     "hdi": {
      "value": "0.624",
      "period": "2022",
-     "note": "rank 15/30 · below state 0.644"
+     "note": "rank 15 of 30 ranked · below state 0.644"
     },
     "sector_mix": {
      "value": "20/16/64",
@@ -2032,7 +2032,7 @@
    ],
    "challenges": [
     {
-     "heading": "HDI 0.624 — Rank 15/30, Middling Despite Income",
+     "heading": "HDI 0.624 — Rank 15 of 30 ranked, Middling Despite Income",
      "detail": "Education index 0.528 and health gaps hold the district back; income hasn’t fully converted into capabilities"
     },
     {
@@ -2125,7 +2125,7 @@
     "hdi": {
      "value": "0.566",
      "period": "2022",
-     "note": "rank 27/30 · bottom-five cluster"
+     "note": "rank 27 of 30 ranked · bottom-five cluster"
     },
     "sector_mix": {
      "value": "18/18/64",
@@ -2169,7 +2169,7 @@
    ],
    "challenges": [
     {
-     "heading": "HDI 0.566 — Rank 27/30, Bottom Five",
+     "heading": "HDI 0.566 — Rank 27 of 30 ranked, Bottom Five",
      "detail": "Only Raichur (0.562), Kalaburagi (0.539) and Yadgir (0.538) rank lower; Savanur taluk is in the state’s bottom-10 talukas"
     },
     {
@@ -2247,7 +2247,7 @@
     "income_per_person": {
      "value": "₹1.44 lakh",
      "period": "2024-25",
-     "note": "rank 30/30 in Karnataka"
+     "note": "lowest in Karnataka"
     },
     "economy_size": {
      "value": "₹50,039 crore",
@@ -2262,7 +2262,7 @@
     "hdi": {
      "value": "0.539",
      "period": "2022",
-     "note": "rank 29/30 · low dev."
+     "note": "rank 29 of 30 ranked · low dev."
     },
     "sector_mix": {
      "value": "13/22/65",
@@ -2407,7 +2407,7 @@
     "hdi": {
      "value": "0.664",
      "period": "2022",
-     "note": "rank 5/30 · above state 0.644"
+     "note": "rank 5 of 30 ranked · above state 0.644"
     },
     "sector_mix": {
      "value": "41/13/46",
@@ -2421,7 +2421,7 @@
      "detail": "Karnataka grows the bulk of India's coffee and Kodagu's estates lead it — shade-grown arabica and robusta anchoring a ~41% primary-sector share"
     },
     {
-     "heading": "HDI 0.664 — Rank 5 of 30",
+     "heading": "HDI 0.664 — Rank 5 of 30 ranked",
      "detail": "Top development bracket in Karnataka, above the state average of 0.644; health index 0.768 among the best"
     },
     {
@@ -2536,7 +2536,7 @@
     "hdi": {
      "value": "0.640",
      "period": "2022",
-     "note": "rank 9/30 · just below state 0.644"
+     "note": "rank 9 of 30 ranked · just below state 0.644"
     },
     "sector_mix": {
      "value": "21/23/56",
@@ -2673,7 +2673,7 @@
     "hdi": {
      "value": "0.593",
      "period": "2022",
-     "note": "rank 25/30 · low dev. cluster"
+     "note": "rank 25 of 30 ranked · low dev. cluster"
     },
     "sector_mix": {
      "value": "28/19/54",
@@ -2717,7 +2717,7 @@
      "detail": "Only 47% of the state average of ₹3.86 lakh; the Kalyana Karnataka income deficit persists"
     },
     {
-     "heading": "HDI 0.593 — Rank 25 of 30",
+     "heading": "HDI 0.593 — Rank 25 of 30 ranked",
      "detail": "Education index 0.520 and income index 0.524; gender inequality index rank 25"
     },
     {
@@ -2802,7 +2802,7 @@
     "hdi": {
      "value": "0.644",
      "period": "2022",
-     "note": "rank 6/30 · equals state avg"
+     "note": "rank 6 of 30 ranked · equals state avg"
     },
     "sector_mix": {
      "value": "15/22/63",
@@ -2824,7 +2824,7 @@
      "detail": "Shivanasamudra (1902) — the very first hydel power project in India"
     },
     {
-     "heading": "HDI 0.644 — Rank 6 of 30",
+     "heading": "HDI 0.644 — Rank 6 of 30 ranked",
      "detail": "Matches the state average exactly; health index 0.764 among the best"
     },
     {
@@ -2939,7 +2939,7 @@
     "hdi": {
      "value": "0.625",
      "period": "2022",
-     "note": "rank 14/30 · below state 0.644"
+     "note": "rank 14 of 30 ranked · below state 0.644"
     },
     "sector_mix": {
      "value": "16/16/67",
@@ -3050,7 +3050,7 @@
    "name": "Raichur",
    "slug": "raichur",
    "url": "https://districtmocha.in/karnataka/raichur.html",
-   "updated": "2026-12-22",
+   "updated": "2027-01-01",
    "tagline": "Cotton Bowl of Karnataka — thermal power, gold mines, and the Aspirational District that ranked #1",
    "baseline": {
     "population": {
@@ -3076,7 +3076,7 @@
     "hdi": {
      "value": "0.562",
      "period": "2022",
-     "note": "rank 28/30 · low dev."
+     "note": "rank 28 of 30 ranked · low dev."
     },
     "sector_mix": {
      "value": "21/18/61",
@@ -3132,7 +3132,7 @@
      "detail": "₹1.79 lakh (2024-25) vs Karnataka avg ₹3.86 lakh. Power and mining wealth don't reach residents"
     },
     {
-     "heading": "HDI 0.562 — Rank 28/30, Bottom Cluster",
+     "heading": "HDI 0.562 — Rank 28 of 30 ranked, Bottom Cluster",
      "detail": "Yadgir (0.538), Kalaburagi (0.539), Raichur (0.562) — region's development deficit is shared"
     },
     {
@@ -3237,7 +3237,7 @@
     "hdi": {
      "value": "0.642",
      "period": "2022",
-     "note": "rank 8/30 · high band"
+     "note": "rank 8 of 30 ranked · high band"
     },
     "sector_mix": {
      "value": "18/30/53",
@@ -3370,7 +3370,7 @@
     "hdi": {
      "value": "0.636",
      "period": "2022",
-     "note": "rank 10/30 · mid-high band"
+     "note": "rank 10 of 30 ranked · mid-high band"
     },
     "sector_mix": {
      "value": "20/23/57",
@@ -3636,7 +3636,7 @@
     "hdi": {
      "value": "0.665",
      "period": "2022",
-     "note": "rank 4/30 · high band"
+     "note": "rank 4 of 30 ranked · high band"
     },
     "sector_mix": {
      "value": "14/26/60",
@@ -4035,7 +4035,7 @@
     "hdi": {
      "value": "0.599",
      "period": "2022",
-     "note": "rank 23/30 · low band"
+     "note": "rank 23 of 30 ranked · low band"
     },
     "sector_mix": {
      "value": "29/19/52",
@@ -4087,7 +4087,7 @@
      "detail": "Among the bottom four; less than half the state average — farm incomes are low and volatile"
     },
     {
-     "heading": "HDI 0.599 — Rank 23/30",
+     "heading": "HDI 0.599 — Rank 23 of 30 ranked",
      "detail": "Education and health deficits hold back the district despite horticulture success"
     },
     {
@@ -4168,7 +4168,7 @@
     "hdi": {
      "value": "0.538",
      "period": "2022",
-     "note": "rank 30/30 · lowest in Karnataka"
+     "note": "rank 30 of 30 ranked · lowest in Karnataka"
     },
     "sector_mix": {
      "value": "24/18/58",
