@@ -1,0 +1,7 @@
+.git
+.wrangler
+.assetsignore
+wrangler.jsonc
+wrangler.toml
+.env
+.env.*
