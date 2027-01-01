@@ -12,6 +12,7 @@ page; it reads them and writes the export.
 """
 import datetime
 import glob
+import hashlib
 import html
 import json
 import os
@@ -129,7 +130,8 @@ def district_pages(state_slug):
 def main():
     os.makedirs(OUT, exist_ok=True)
     today = datetime.date.today().isoformat()
-    index = {'format': 1, 'updated': today, 'states': []}
+    index = {'format': 1, 'updated': '', 'states': []}
+    latest = ''
     seen = set()
 
     for state_slug, (state_name, expected) in STATES.items():
@@ -143,17 +145,26 @@ def main():
                 raise SystemExit(f"duplicate slug {d['slug']}")
             seen.add(d['slug'])
 
+        # The state's date is the latest of its districts' dates, and the hash covers the
+        # districts alone: re-running the export on a day when nothing changed must leave
+        # both unchanged, or the consuming site refetches for nothing.
+        state_date = max(d['updated'] for d in districts)
+        blob = json.dumps({'format': 1, 'state': state_name, 'slug': state_slug,
+                           'updated': state_date, 'districts': districts},
+                          ensure_ascii=False, indent=1) + '\n'
         with open(os.path.join(OUT, f'{state_slug}.json'), 'w', encoding='utf-8') as fh:
-            json.dump({'format': 1, 'state': state_name, 'slug': state_slug,
-                       'updated': today, 'districts': districts},
-                      fh, ensure_ascii=False, indent=1)
-            fh.write('\n')
+            fh.write(blob)
 
+        content = json.dumps(districts, ensure_ascii=False, sort_keys=True)
         index['states'].append({'name': state_name, 'slug': state_slug,
                                 'districts': len(districts),
-                                'data': f'{SITE}/data/{state_slug}.json'})
+                                'data': f'{SITE}/data/{state_slug}.json',
+                                'updated': state_date,
+                                'hash': hashlib.sha256(content.encode('utf-8')).hexdigest()[:16]})
+        latest = max(latest, state_date)
         print(f'{state_name}: {len(districts)} districts -> data/{state_slug}.json')
 
+    index['updated'] = latest or today
     with open(os.path.join(OUT, 'index.json'), 'w', encoding='utf-8') as fh:
         json.dump(index, fh, ensure_ascii=False, indent=1)
         fh.write('\n')

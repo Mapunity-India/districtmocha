@@ -7,12 +7,20 @@ The export India Together reads, at `https://districtmocha.in/data/`. Written by
 
 | file | what it holds |
 |---|---|
-| `index.json` | the states that are ready: name, slug, district count, the address of the state file |
+| `index.json` | the states that are ready: name, slug, district count, the address of the state file, its date and its `hash` |
 | `<state>.json` | that state's districts: name, slug, url, updated, tagline, the six baseline figures, and the Strengths, Challenges and Opportunities in page order |
 
 The layout follows the consuming agent's spec (`district-mocha-export-spec.md`, 1 January 2027):
 plain text only, the six baseline keys by name, lakh and crore written in full, one spelling of
 each place name.
+
+## Reading it cheaply
+
+`index.json` is small and is the only file worth fetching on a schedule. Each state entry carries
+`updated` (the latest district date) and `hash` — a SHA-256 of that state's districts, first 16
+hex characters — which change only when a district's content changes. Fetch a state file only when
+its `hash` differs from the one already held. Re-running the exporter on a day when nothing changed
+leaves both the date and the hash as they were, so an unchanged quarter costs one small request.
 
 A state is listed only when every one of its districts has a page — `STATES` in the exporter holds
 the expected count, and the script refuses to write a state that falls short.
