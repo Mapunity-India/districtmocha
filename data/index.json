@@ -1,0 +1,12 @@
+{
+ "format": 1,
+ "updated": "2027-01-01",
+ "states": [
+  {
+   "name": "Karnataka",
+   "slug": "karnataka",
+   "districts": 31,
+   "data": "https://districtmocha.in/data/karnataka.json"
+  }
+ ]
+}
