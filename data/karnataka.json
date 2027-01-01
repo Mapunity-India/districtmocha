@@ -7,8 +7,9 @@
   {
    "name": "Bagalkot",
    "slug": "bagalkot",
+   "lgd": "524",
    "url": "https://districtmocha.in/karnataka/bagalkot.html",
-   "updated": "2026-12-11",
+   "updated": "2027-01-01",
    "tagline": "Land of Chalukyan Temples — cotton, limestone, and the cradle of Indian architecture",
    "baseline": {
     "population": {
@@ -148,8 +149,9 @@
   {
    "name": "Ballari",
    "slug": "ballari",
+   "lgd": "528",
    "url": "https://districtmocha.in/karnataka/ballari.html",
-   "updated": "2026-12-11",
+   "updated": "2027-01-01",
    "tagline": "Iron Ore Capital of Karnataka — Hampi's Vijayanagara legacy, steel, and mining wealth",
    "baseline": {
     "population": {
@@ -289,8 +291,9 @@
   {
    "name": "Bengaluru Rural",
    "slug": "bengaluru-rural",
+   "lgd": "526",
    "url": "https://districtmocha.in/karnataka/bangalore-rural.html",
-   "updated": "2026-12-11",
+   "updated": "2027-01-01",
    "tagline": "Silk, granite, and agriculture on Bengaluru's peri-urban frontier",
    "baseline": {
     "population": {
@@ -430,6 +433,7 @@
   {
    "name": "Bengaluru Urban",
    "slug": "bengaluru-urban",
+   "lgd": "525",
    "url": "https://districtmocha.in/karnataka/bangalore-urban.html",
    "updated": "2027-01-01",
    "tagline": "India's Silicon Valley — IT, biotech, aerospace, and 40% of Karnataka's GSDP",
@@ -571,8 +575,9 @@
   {
    "name": "Belagavi",
    "slug": "belagavi",
+   "lgd": "527",
    "url": "https://districtmocha.in/karnataka/belagavi.html",
-   "updated": "2026-12-22",
+   "updated": "2027-01-01",
    "tagline": "Sugar Bowl of Karnataka — second-largest district, foundry hub, and border trade gateway",
    "baseline": {
     "population": {
@@ -712,6 +717,7 @@
   {
    "name": "Bidar",
    "slug": "bidar",
+   "lgd": "529",
    "url": "https://districtmocha.in/karnataka/bidar.html",
    "updated": "2027-01-01",
    "tagline": "Crown of the Deccan — Bahmani heritage, aerospace SEZ, and Karnataka's northernmost frontier",
@@ -853,6 +859,7 @@
   {
    "name": "Chamarajanagar",
    "slug": "chamarajanagar",
+   "lgd": "531",
    "url": "https://districtmocha.in/karnataka/chamarajanagar.html",
    "updated": "2027-01-01",
    "tagline": "Gateway to the Western Ghats — wildlife, forests, and Karnataka's southernmost frontier",
@@ -994,8 +1001,9 @@
   {
    "name": "Chikkaballapura",
    "slug": "chikkaballapura",
+   "lgd": "630",
    "url": "https://districtmocha.in/karnataka/chikkaballapura.html",
-   "updated": "2026-12-11",
+   "updated": "2027-01-01",
    "tagline": "Birthplace of Sir M. Visvesvaraya — Nandi Hills, grapes, and the horticulture frontier",
    "baseline": {
     "population": {
@@ -1135,6 +1143,7 @@
   {
    "name": "Chikkamagaluru",
    "slug": "chikkamagaluru",
+   "lgd": "532",
    "url": "https://districtmocha.in/karnataka/chikmagalur.html",
    "updated": "2027-01-01",
    "tagline": "Coffee Land of Karnataka — Western Ghats, Hoysala heritage, and the birthplace of Indian coffee",
@@ -1276,6 +1285,7 @@
   {
    "name": "Chitradurga",
    "slug": "chitradurga",
+   "lgd": "533",
    "url": "https://districtmocha.in/karnataka/chitradurga.html",
    "updated": "2027-01-01",
    "tagline": "Land of Seven Hills — historic fort, gold & copper mines, and the solar energy frontier",
@@ -1417,8 +1427,9 @@
   {
    "name": "Dakshina Kannada",
    "slug": "dakshina-kannada",
+   "lgd": "534",
    "url": "https://districtmocha.in/karnataka/dakshina-kannada.html",
-   "updated": "2026-12-22",
+   "updated": "2027-01-01",
    "tagline": "Cradle of Indian banking and Karnataka's education coast — Mangaluru's port, refinery and medical city",
    "baseline": {
     "population": {
@@ -1550,8 +1561,9 @@
   {
    "name": "Davanagere",
    "slug": "davanagere",
+   "lgd": "535",
    "url": "https://districtmocha.in/karnataka/davanagere.html",
-   "updated": "2026-12-11",
+   "updated": "2027-01-01",
    "tagline": "Manchester of Karnataka — cotton, rice mills, wind farms, and the educational heart of the central districts",
    "baseline": {
     "population": {
@@ -1687,8 +1699,9 @@
   {
    "name": "Dharwad",
    "slug": "dharwad",
+   "lgd": "536",
    "url": "https://districtmocha.in/karnataka/dharwad.html",
-   "updated": "2026-12-22",
+   "updated": "2027-01-01",
    "tagline": "Twin-city growth engine — IIT, IIIT, KIMS and the second-largest urban economy in the state",
    "baseline": {
     "population": {
@@ -1824,8 +1837,9 @@
   {
    "name": "Gadag",
    "slug": "gadag",
+   "lgd": "537",
    "url": "https://districtmocha.in/karnataka/gadag.html",
-   "updated": "2026-12-11",
+   "updated": "2027-01-01",
    "tagline": "Chalukya heartland — Lakkundi step-wells, handlooms, groundnut fields and wind on Kappatagudda",
    "baseline": {
     "population": {
@@ -1961,8 +1975,9 @@
   {
    "name": "Hassan",
    "slug": "hassan",
+   "lgd": "539",
    "url": "https://districtmocha.in/karnataka/hassan.html",
-   "updated": "2026-12-11",
+   "updated": "2027-01-01",
    "tagline": "Poor Man’s Ooty — UNESCO Hoysala temples, Jain heritage, and coffee–coconut Malnad country",
    "baseline": {
     "population": {
@@ -2098,8 +2113,9 @@
   {
    "name": "Haveri",
    "slug": "haveri",
+   "lgd": "540",
    "url": "https://districtmocha.in/karnataka/haveri.html",
-   "updated": "2026-12-11",
+   "updated": "2027-01-01",
    "tagline": "Kanakadasa’s land — Byadgi chilli, cotton fields, and India’s first Folklore University",
    "baseline": {
     "population": {
@@ -2235,6 +2251,7 @@
   {
    "name": "Kalaburagi",
    "slug": "kalaburagi",
+   "lgd": "538",
    "url": "https://districtmocha.in/karnataka/kalaburagi.html",
    "updated": "2027-01-01",
    "tagline": "Pulses capital of India — PM MITRA textiles, cement boom, and the regional gateway",
@@ -2380,8 +2397,9 @@
   {
    "name": "Kodagu",
    "slug": "kodagu",
+   "lgd": "541",
    "url": "https://districtmocha.in/karnataka/kodagu.html",
-   "updated": "2026-12-11",
+   "updated": "2027-01-01",
    "tagline": "Coffee Cup of India — Western Ghats plantations, birthplace of the Cauvery, and Karnataka's high-HDI hill district",
    "baseline": {
     "population": {
@@ -2509,8 +2527,9 @@
   {
    "name": "Kolar",
    "slug": "kolar",
+   "lgd": "542",
    "url": "https://districtmocha.in/karnataka/kolar.html",
-   "updated": "2026-12-11",
+   "updated": "2027-01-01",
    "tagline": "Land of Silk, Milk and Gold — the Narasapura auto corridor, KGF's mining legacy, and one of India's most groundwater-stressed districts",
    "baseline": {
     "population": {
@@ -2646,8 +2665,9 @@
   {
    "name": "Koppal",
    "slug": "koppal",
+   "lgd": "543",
    "url": "https://districtmocha.in/karnataka/koppal.html",
-   "updated": "2026-12-11",
+   "updated": "2027-01-01",
    "tagline": "Rice Bowl of the Tungabhadra — Gangavathi paddy, a steel-cluster frontier, and the Hampi-gateway heritage belt",
    "baseline": {
     "population": {
@@ -2775,8 +2795,9 @@
   {
    "name": "Mandya",
    "slug": "mandya",
+   "lgd": "544",
    "url": "https://districtmocha.in/karnataka/mandya.html",
-   "updated": "2026-12-11",
+   "updated": "2027-01-01",
    "tagline": "Sugar Bowl of Karnataka — Cauvery irrigation, India's first hydroelectric station, and a rising food-processing zone",
    "baseline": {
     "population": {
@@ -2912,8 +2933,9 @@
   {
    "name": "Mysuru",
    "slug": "mysuru",
+   "lgd": "545",
    "url": "https://districtmocha.in/karnataka/mysuru.html",
-   "updated": "2026-12-22",
+   "updated": "2027-01-01",
    "tagline": "Cultural Capital of Karnataka — palaces and Dasara, Mysore Silk, and the state's second IT destination",
    "baseline": {
     "population": {
@@ -3049,6 +3071,7 @@
   {
    "name": "Raichur",
    "slug": "raichur",
+   "lgd": "546",
    "url": "https://districtmocha.in/karnataka/raichur.html",
    "updated": "2027-01-01",
    "tagline": "Cotton Bowl of Karnataka — thermal power, gold mines, and the Aspirational District that ranked #1",
@@ -3210,8 +3233,9 @@
   {
    "name": "Ramanagara",
    "slug": "ramanagara",
+   "lgd": "631",
    "url": "https://districtmocha.in/karnataka/ramanagara.html",
-   "updated": "2026-12-11",
+   "updated": "2027-01-01",
    "tagline": "Silk City of Karnataka — Asia's largest cocoon market, Bidadi auto cluster, and the Sholay badlands",
    "baseline": {
     "population": {
@@ -3343,8 +3367,9 @@
   {
    "name": "Shivamogga",
    "slug": "shivamogga",
+   "lgd": "547",
    "url": "https://districtmocha.in/karnataka/shivamogga.html",
-   "updated": "2026-12-11",
+   "updated": "2027-01-01",
    "tagline": "Gateway to the Malnad — arecanut capital, Jog Falls, and the literary home of Kuvempu",
    "baseline": {
     "population": {
@@ -3476,6 +3501,7 @@
   {
    "name": "Tumakuru",
    "slug": "tumakuru",
+   "lgd": "548",
    "url": "https://districtmocha.in/karnataka/tumkur.html",
    "updated": "2026-12-11",
    "tagline": "Land of coconuts and engineers — Pavagada solar park, Siddaganga Math, and the Mumbai–Bengaluru industrial corridor",
@@ -3609,8 +3635,9 @@
   {
    "name": "Udupi",
    "slug": "udupi",
+   "lgd": "549",
    "url": "https://districtmocha.in/karnataka/udupi.html",
-   "updated": "2026-12-11",
+   "updated": "2027-01-01",
    "tagline": "Temple town and education capital — Manipal's universities, the land of banks, and Mattu Gulla country",
    "baseline": {
     "population": {
@@ -3742,6 +3769,7 @@
   {
    "name": "Uttara Kannada",
    "slug": "uttara-kannada",
+   "lgd": "550",
    "url": "https://districtmocha.in/karnataka/uttara-kannada.html",
    "updated": "2026-12-11",
    "tagline": "Karnataka's green coast — 79% forest, Asia's largest naval base, Jog Falls and Gokarna's beaches",
@@ -3875,6 +3903,7 @@
   {
    "name": "Vijayanagara",
    "slug": "vijayanagara",
+   "lgd": "738",
    "url": "https://districtmocha.in/karnataka/vijayanagara.html",
    "updated": "2026-12-11",
    "tagline": "World Heritage Hampi and the steel city of Hospet — Tungabhadra dam heartland of the east",
@@ -4008,8 +4037,9 @@
   {
    "name": "Vijayapura",
    "slug": "vijayapura",
+   "lgd": "530",
    "url": "https://districtmocha.in/karnataka/vijayapura.html",
-   "updated": "2026-12-11",
+   "updated": "2027-01-01",
    "tagline": "City of Gol Gumbaz — India's pomegranate and grape capital rising from the dry Deccan plateau",
    "baseline": {
     "population": {
@@ -4141,8 +4171,9 @@
   {
    "name": "Yadgir",
    "slug": "yadgir",
+   "lgd": "635",
    "url": "https://districtmocha.in/karnataka/yadgir.html",
-   "updated": "2026-12-11",
+   "updated": "2027-01-01",
    "tagline": "Daal Bowl of Karnataka — India's most improved Aspirational District rebuilding from the lowest baseline",
    "baseline": {
     "population": {

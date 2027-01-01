@@ -40,6 +40,21 @@ BASELINE_KEYS = {
     'Agri/Ind/Ser %': 'sector_mix',
 }
 
+# LGD district codes, from the Bharatlas lgd_districts layer (field dist_lgd).
+# Kept exactly as LGD gives them; never renumbered.
+LGD = {
+    'bagalkot': '524', 'ballari': '528', 'belagavi': '527',
+    'bengaluru-rural': '526', 'bengaluru-urban': '525', 'bidar': '529',
+    'chamarajanagar': '531', 'chikkaballapura': '630', 'chikkamagaluru': '532',
+    'chitradurga': '533', 'dakshina-kannada': '534', 'davanagere': '535',
+    'dharwad': '536', 'gadag': '537', 'hassan': '539', 'haveri': '540',
+    'kalaburagi': '538', 'kodagu': '541', 'kolar': '542', 'koppal': '543',
+    'mandya': '544', 'mysuru': '545', 'raichur': '546', 'ramanagara': '631',
+    'shivamogga': '547', 'tumakuru': '548', 'udupi': '549',
+    'uttara-kannada': '550', 'vijayanagara': '738', 'vijayapura': '530',
+    'yadgir': '635',
+}
+
 # The page still uses the older spelling of this name.
 RENAMED = {'Chikmagalur': 'Chikkamagaluru'}
 
@@ -107,6 +122,7 @@ def read_district(path):
     return {
         'name': name,
         'slug': slug_of(name),
+        'lgd': LGD[slug_of(name)],
         'url': f'{SITE}/{state_dir}/{filename}',
         'updated': last_changed(path),
         'tagline': clean(text(soup.select_one('.header__sub'))),
@@ -144,6 +160,11 @@ def main():
             if d['slug'] in seen:
                 raise SystemExit(f"duplicate slug {d['slug']}")
             seen.add(d['slug'])
+            if not d.get('lgd'):
+                raise SystemExit(f"{d['slug']}: no LGD code")
+        codes = [d['lgd'] for d in districts]
+        if len(set(codes)) != len(codes):
+            raise SystemExit('two districts share an LGD code')
 
         # The state's date is the latest of its districts' dates, and the hash covers the
         # districts alone: re-running the export on a day when nothing changed must leave
